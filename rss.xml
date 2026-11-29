@@ -6,7 +6,31 @@
     <atom:link href="https://semenitwasted.web.id/rss.xml" rel="self" type="application/rss+xml" />
     <description>Ruang catatan digital seputar desain antarmuka, rekayasa kode frontend, keamanan web, dan refleksi berkarya oleh I Putu Dicky Adi Pranatha.</description>
     <language>id-ID</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Kenapa Menambah Warna Justru Bikin Desain Web Berantakan dan Cara Membangun Hierarki Monokrom</title>
+      <link>https://semenitwasted.web.id/blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Design Systems</category>
+      <description>Desain web berantakan bukan karena kurang warna, melainkan hierarki lemah. Pelajari kontras WCAG 2.2, tipografi 65ch, ritme spasi, dan batas monokrom.</description>
+    </item>
+    <item>
+      <title>Kenapa Tombol Web Sering Terasa Mati dan Cara Memberi Rasa Tekan Taktil dengan CSS</title>
+      <link>https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Frontend &amp; Code</category>
+      <description>Tombol web datar sering terasa mati saat diklik. Pelajari 4 status fisik CSS, kurva cubic-bezier, pencegahan sticky hover mobile, dan aksesibilitas.</description>
+    </item>
+    <item>
+      <title>Melihat Antarmuka dari Kacamata Dukungan Pelanggan agar Desain Tidak Runtuh Saat Pengguna Panik</title>
+      <link>https://semenitwasted.web.id/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Product &amp; Support</category>
+      <description>Desain rapi di Figma sering macet saat pengguna tertekan. Pelajari pola Support-Driven UX, stress cases, dan audit antarmuka dari tiket pelanggan.</description>
+    </item>
     <item>
       <title>Kenapa Desain Website yang Sudah Jelas Tetap Bikin Pengunjung Bingung dan Pelajaran Playtesting dari Extra Credits</title>
       <link>https://semenitwasted.web.id/blog/cara-playtesting-dan-usability-testing-desain-website</link>
@@ -29,7 +53,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-menjadi-developer-berpikir-algoritmis-dan-kerja-tim</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
       <category>Frontend &amp; Code</category>
-      <description>Hafal sintaks saja belum cukup untuk jadi developer andal. Bedah pola pikir algoritmis, baca kode, estimasi proyek, dan kerja tim ala dua video Extra Credits.</description>
+      <description>Hafal sintaks saja belum cukup untuk jadi developer andal. Bedah pola pikir algoritmis, baca kode, estimasi proyek, dan kerja tim ala Extra Credits.</description>
     </item>
     <item>
       <title>Producer Bukan Bos yang Hobi Menyuruh dan Pelajaran Memimpin Tim Developer dari Extra Credits</title>
@@ -37,7 +61,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-menjadi-producer-dan-memimpin-tim-developer</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
       <category>Product &amp; Support</category>
-      <description>Proyek web sering macet saat producer bertingkah jadi bos. Bedah peran servant leadership, Iron Triangle, dan cara memimpin tim developer ala Extra Credits.</description>
+      <description>Proyek web sering macet saat producer bertingkah jadi bos. Bedah peran servant leadership, Iron Triangle, dan cara memimpin tim developer Extra Credits.</description>
     </item>
     <item>
       <title>Kenapa Proyek Website Sering Terjebak Revisi Panjang dan Pelajaran Praproduksi dari Extra Credits</title>
@@ -69,7 +93,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/kenapa-miliarder-dunia-memperlambat-ai-dan-faktor-china</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
       <category>Reflections</category>
-      <description>Bedah alasan miliarder teknologi (Anthropic &amp; OpenAI) sepakat memperlambat AI dari video Bennix, insiden Hugging Face, motif IPO Wall Street, dan faktor China.</description>
+      <description>Bedah alasan miliarder teknologi (Anthropic &amp; OpenAI) sepakat memperlambat AI dari video Bennix, insiden Hugging Face, motif IPO, dan faktor China.</description>
     </item>
     <item>
       <title>Dark Pattern Adalah Jebakan Desain yang Sengaja Dibikin agar Pengguna Salah Klik dan Susah Berhenti Langganan</title>
@@ -77,7 +101,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/dark-pattern-adalah-jebakan-desain-dan-contohnya</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
       <category>Design Systems</category>
-      <description>Pahami apa itu dark pattern dengan bahasa sederhana. Simak sejarah Harry Brignull 2010, 5 contoh jebakan desain di aplikasi harian, dan cara menghindarinya.</description>
+      <description>Pahami apa itu dark pattern dengan bahasa sederhana. Simak sejarah Harry Brignull 2010, 5 contoh jebakan desain aplikasi harian, dan cara menghindar.</description>
     </item>
     <item>
       <title>API Adalah Pelayan Tak Terlihat di Balik Aplikasi Harian Kita serta Sejarah dan Cara Kerjanya untuk Pemula</title>
@@ -85,7 +109,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/api-adalah-sejarah-dan-cara-kerjanya</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
       <category>Frontend &amp; Code</category>
-      <description>Pahami apa itu API dengan bahasa sederhana. Simak analogi pelayan restoran, sejarah dari komputer EDSAC 1951 hingga REST API, contoh nyata, dan keamanannya.</description>
+      <description>Pahami apa itu API dengan bahasa sederhana. Simak analogi pelayan restoran, sejarah komputer EDSAC 1951 hingga REST API, contoh nyata, dan keamanannya.</description>
     </item>
     <item>
       <title>Belajar dari Kasus Bank Diretas Rp2 Triliun dan Bagaimana Nasib Uang Nasabah di Indonesia</title>
@@ -93,7 +117,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/bank-diretas-dan-nasib-uang-nasabah-indonesia</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <category>Reflections</category>
-      <description>Bedah fakta kasus bank diretas Rp2 triliun (Crédit Mutuel Arkéa) dari video Bennix, aturan ganti rugi OJK vs syarat 3T LPS, serta cara mengamankan tabungan.</description>
+      <description>Bedah fakta kasus bank diretas Rp2 triliun (Crédit Mutuel Arkéa) dari video Bennix, aturan ganti rugi OJK vs syarat 3T LPS, dan cara mengamankan saldo.</description>
     </item>
     <item>
       <title>Cara Berpikir dan Menganalisis Website seperti Desainer Lewat Pelajaran dari Dua Video Extra Credits</title>
@@ -101,7 +125,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-berpikir-dan-menganalisis-desain-website</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
       <category>Design Systems</category>
-      <description>Pelajari cara menganalisis desain website lewat dua video Extra Credits (Playing Like a Designer I &amp; II), kerangka MDA, dan kebiasaan membedah sistem UI/UX.</description>
+      <description>Pelajari cara menganalisis desain website lewat dua video Extra Credits (Playing Like a Designer I &amp; II), kerangka MDA, dan kebiasaan membedah UI/UX.</description>
     </item>
     <item>
       <title>Belajar dari Bocornya Jutaan Data Aplikasi Kopi serta Apa Itu Database dan Sejarah Awal Dibuatnya</title>
@@ -117,7 +141,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/sejarah-password-dan-kesalahan-keamanan-akun</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
       <category>Product &amp; Support</category>
-      <description>Pelajari sejarah awal password dibuat di MIT tahun 1961, evolusi cara kerjanya dari hashing hingga 2FA dan Passkey, serta 5 kesalahan yang bikin akun jebol.</description>
+      <description>Pelajari sejarah awal password di MIT tahun 1961, evolusi cara kerjanya dari hashing hingga 2FA dan Passkey, serta 5 kesalahan yang bikin akun jebol.</description>
     </item>
     <item>
       <title>Kenapa Terlalu Banyak Pilihan di Website Bikin Pengunjung Kabur dan Cara Melatih Mata Melihat Desain</title>
@@ -125,7 +149,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/choice-paralysis-dan-cara-melihat-desain-website</guid>
       <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
       <category>Design Systems</category>
-      <description>Pahami apa itu choice paralysis dan Hukum Hick dalam desain website. Pelajari cara merapikan menu, mencegah pengunjung bingung, dan melatih mata menganalisis UX.</description>
+      <description>Pahami apa itu choice paralysis dan Hukum Hick dalam desain website. Pelajari cara merapikan menu, mencegah bingung, dan melatih mata menganalisis UX.</description>
     </item>
     <item>
       <title>Apa Itu UI dan UX serta Bedanya Tampilan Cantik dengan Pengalaman yang Nyaman</title>
@@ -133,7 +157,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/apa-itu-ui-dan-ux-serta-perbedaannya</guid>
       <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
       <category>Design Systems</category>
-      <description>Pahami apa itu UI dan UX dengan bahasa sederhana. Simak bedanya, konsep affordance, sejarah siapa yang mengerjakannya dulu, hingga 3 sudut pandang developer.</description>
+      <description>Pahami apa itu UI dan UX dengan bahasa sederhana. Simak perbedaannya, konsep affordance, sejarah awal profesi ini, hingga 3 sudut pandang developer.</description>
     </item>
     <item>
       <title>Bingung Beda Website dan Landing Page? Arti, Sejarah Awal Dibuat, dan Panduan Memilihnya untuk Pemula</title>
@@ -141,7 +165,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/perbedaan-website-dan-landing-page</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
       <category>Product &amp; Support</category>
-      <description>Pahami apa itu website dan apa itu landing page dengan bahasa sederhana. Simak sejarah awal dibuatnya di CERN dan Microsoft, bedanya, serta panduan memilihnya.</description>
+      <description>Pahami beda website dan landing page dengan bahasa sederhana. Simak sejarah awalnya di CERN dan Microsoft, fungsi keduanya, serta panduan memilihnya.</description>
     </item>
     <item>
       <title>Benarkah 90 Persen Internet Indonesia Bisa Diputus Singapura dan Mengapa Kedaulatan Jaringan Kita Belum Tuntas</title>
@@ -149,7 +173,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/kedaulatan-internet-indonesia-dan-sejarah-jaringan</guid>
       <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
       <category>Reflections</category>
-      <description>Bedah polemik ancaman putus 90% kabel internet RI dari Singapura, paradoks ekspor energi murah vs data center, sejarah Paguyuban Network hingga Gojek Tokopedia, dan solusi Token AI.</description>
+      <description>Bedah polemik ancaman putus 90% kabel internet RI dari Singapura, paradoks energi vs data center, sejarah jaringan lokal, hingga solusi AI berdaulat.</description>
     </item>
     <item>
       <title>Sisi Gelap Vibe Coding dan Cara Membangun Pagar Pembatas agar Kode Tidak Hancur</title>
@@ -157,7 +181,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/sisi-gelap-vibe-coding-dan-kebutuhan-pagar-pembatas</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
       <category>Frontend &amp; Code</category>
-      <description>Vibe coding itu seperti menyuruh robot menyusun istana mainan secepat kilat: seru dan instan, tapi rawan ambruk kalau tidak dipasangi pagar pengaman yang kokoh.</description>
+      <description>Vibe coding seperti menyuruh robot menyusun istana mainan secepat kilat: seru dan instan, tetapi rawan ambruk tanpa pagar pengaman kode yang terukur.</description>
     </item>
     <item>
       <title>Kenapa Chatbot AI Sering Membuat Pelanggan Frustrasi dan Kapan Harus Menyerahkannya ke Manusia</title>
@@ -165,7 +189,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/kenapa-chatbot-ai-sering-membuat-pelanggan-frustrasi</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
       <category>Product &amp; Support</category>
-      <description>Chatbot AI sering bikin kesal bukan karena bodoh, melainkan karena robot tanpa perasaan dipaksa menyelesaikan masalah genting saat orang sedang panik. Simak ulasan sederhana dan solusinya.</description>
+      <description>Chatbot AI sering bikin kesal saat robot tanpa empati dipaksa menangani masalah genting pelanggan yang panik. Simak akar masalah dan kapan eskalasi.</description>
     </item>
     <item>
       <title>Jualan Laris di Medsos tapi Belum Punya Website: Kapan Waktu yang Tepat Punya Toko Sendiri?</title>
@@ -173,7 +197,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/jualan-laris-di-medsos-tapi-belum-punya-website</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
       <category>Product &amp; Support</category>
-      <description>Jualan di medsos itu seperti numpang jualan di halaman orang lain. Pelajari kenapa kamu butuh website toko sendiri dan kapan waktu yang tepat untuk memulainya.</description>
+      <description>Jualan di medsos itu seperti numpang di halaman orang lain. Pelajari kenapa kamu butuh website toko sendiri dan kapan waktu yang tepat memulainya.</description>
     </item>
     <item>
       <title>Bahaya Desain Serba Instan Ketika Pengguna Justru Butuh Jeda untuk Berpikir</title>
@@ -205,7 +229,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/php2shell-dan-sejarah-php</guid>
       <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
       <category>Frontend &amp; Code</category>
-      <description>Bedah tuntas krisis PHP2Shell, bagaimana celah RCE mesin PHP ditemukan, konsekuensinya bagi jutaan server, serta akar sejarah 30 tahun PHP.</description>
+      <description>Bedah tuntas krisis PHP2Shell (CVE-2026-109618), bagaimana celah RCE mesin PHP ditemukan, dampaknya bagi jutaan server, serta akar sejarah 30 tahun PHP.</description>
     </item>
     <item>
       <title>Kenapa Pesan Error yang Terlihat Cantik Justru Membuat Pengguna Makin Panik</title>
@@ -213,7 +237,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/kenapa-pesan-error-cantik-membuat-pengguna-panik</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
       <category>Product &amp; Support</category>
-      <description>Pesan error visual yang estetik sering gagal menenangkan pengguna. Pelajari cara merancang pesan kesalahan yang jelas, solutif, dan mengurangi tiket komplain.</description>
+      <description>Pesan error visual yang estetik sering gagal menenangkan pengguna. Pelajari cara merancang pesan kesalahan yang jelas, solutif, dan kurangi komplain.</description>
     </item>
     <item>
       <title>Memilih Karakter Visual Website di Tahun 2026 Tanpa Terjebak Tren yang Cepat Usang</title>
@@ -221,7 +245,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/memilih-karakter-visual-website-2026</guid>
       <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
       <category>Design Systems</category>
-      <description>Pelajari arah gaya visual website terbaik di tahun 2026. Temukan cara memilih desain berkarakter kuat tanpa mengorbankan kecepatan akses dan kenyamanan baca.</description>
+      <description>Pelajari arah gaya visual website terbaik tahun 2026. Temukan cara memilih desain berkarakter kuat tanpa mengorbankan kecepatan akses dan kenyamanan.</description>
     </item>
     <item>
       <title>Membangun Sistem Desain Taktil: Dari Figma ke CSS Tokens</title>
@@ -229,15 +253,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/membangun-sistem-desain-taktil</guid>
       <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
       <category>Design Systems</category>
-      <description>Bagaimana merancang efek tactile surface dan neumorphism yang tetap kontras, fungsional, dan memiliki hierarki tajam tanpa terjebak estetika artifisial berlebihan.</description>
-    </item>
-    <item>
-      <title>Melihat Antarmuka dari Kacamata Dukungan Pelanggan</title>
-      <link>https://semenitwasted.web.id/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan</link>
-      <guid isPermaLink="true">https://semenitwasted.web.id/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan</guid>
-      <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
-      <category>Product &amp; Support</category>
-      <description>Pelajaran berharga dari ribuan sesi troubleshooting teknis: antarmuka terbaik bukan yang paling banyak fitur animasi, melainkan yang tidak membingungkan pengguna saat mereka tertekan.</description>
+      <description>Cara merancang efek tactile surface dan neumorphism yang kontras, fungsional, dan berhierarki tajam dengan CSS Tokens tanpa terjebak estetika buram.</description>
     </item>
     <item>
       <title>Mengapa Web Pribadi Perlu Kembali ke Prinsip Sederhana &amp; Cepat</title>
@@ -245,23 +261,7 @@
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/mengapa-web-pribadi-perlu-kembali-ke-prinsip-sederhana</guid>
       <pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>
       <category>Reflections</category>
-      <description>Refleksi atas tren web modern yang semakin sarat dependensi berat. Mengapa HTML, CSS terukur, dan RSS feed kembali menjadi ruang digital paling menyenangkan untuk dirawat.</description>
-    </item>
-    <item>
-      <title>Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web</title>
-      <link>https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web</link>
-      <guid isPermaLink="true">https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web</guid>
-      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
-      <category>Frontend &amp; Code</category>
-      <description>Eksperimen detail transisi cubic-bezier dan perubahan bayangan ganda untuk menghasilkan sensasi klik fisik yang lembut namun tegas pada elemen antarmuka.</description>
-    </item>
-    <item>
-      <title>Eksplorasi Monokrom: Menggali Kontras Tanpa Warna Dekoratif</title>
-      <link>https://semenitwasted.web.id/blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif</link>
-      <guid isPermaLink="true">https://semenitwasted.web.id/blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif</guid>
-      <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
-      <category>Design Systems</category>
-      <description>Membatasi palet warna ke dua spektrum utama memaksa kita mengasah senjata paling fundamental dalam desain grafis: bobot tipografi, ritme spasi, dan kejelasan struktur.</description>
+      <description>Refleksi atas tren web modern yang sarat dependensi berat. Mengapa HTML, CSS terukur, dan RSS feed kembali menjadi ruang digital paling menyenangkan.</description>
     </item>
   </channel>
 </rss>

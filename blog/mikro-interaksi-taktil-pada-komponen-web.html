@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web (Coming Soon) — semenitwasted</title>
+  <title>Mikro-Interaksi Taktil Tombol Web dengan CSS | semenitwasted</title>
   <meta name="description"
-    content="Eksperimen detail transisi cubic-bezier dan perubahan bayangan ganda untuk menghasilkan sensasi klik fisik yang lembut namun tegas pada elemen antarmuka.">
+    content="Tombol web datar sering terasa mati saat diklik. Pelajari 4 status fisik CSS, kurva cubic-bezier, pencegahan sticky hover mobile, dan aksesibilitas.">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-nav.svg">
   <link rel="canonical" href="https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web">
   <link rel="alternate" type="application/rss+xml" title="semenitwasted Blog RSS Feed"
@@ -14,16 +14,17 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="semenitwasted">
   <meta property="og:url" content="https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web">
-  <meta property="og:title" content="Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web (Coming Soon) — semenitwasted">
+  <meta property="og:title" content="Mikro-Interaksi Taktil Tombol Web dengan CSS | semenitwasted">
   <meta property="og:description"
-    content="Eksperimen detail transisi cubic-bezier dan perubahan bayangan ganda untuk menghasilkan sensasi klik fisik yang lembut namun tegas pada elemen antarmuka.">
-  <meta property="og:image" content="https://semenitwasted.web.id/assets/blog/cover-micro-interactions.svg">
+    content="Tombol web datar sering terasa mati saat diklik. Pelajari 4 status fisik CSS, kurva cubic-bezier, pencegahan sticky hover mobile, dan aksesibilitas.">
+  <meta property="og:image" content="https://semenitwasted.web.id/assets/blog/cover-micro-interactions.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web (Coming Soon) — semenitwasted">
+  <meta name="twitter:title" content="Mikro-Interaksi Taktil Tombol Web dengan CSS | semenitwasted">
   <meta name="twitter:description"
-    content="Eksperimen detail transisi cubic-bezier dan perubahan bayangan ganda untuk menghasilkan sensasi klik fisik yang lembut namun tegas pada elemen antarmuka.">
-  <meta name="twitter:image" content="https://semenitwasted.web.id/assets/blog/cover-micro-interactions.svg">
+    content="Tombol web datar sering terasa mati saat diklik. Pelajari 4 status fisik CSS, kurva cubic-bezier, pencegahan sticky hover mobile, dan aksesibilitas.">
+  <meta name="twitter:image" content="https://semenitwasted.web.id/assets/blog/cover-micro-interactions.webp">
 
   <!-- Structured Data: Schema.org @graph (BlogPosting, BreadcrumbList, FAQPage, Person) -->
   <script type="application/ld+json">
@@ -65,14 +66,33 @@
           "https://stock.adobe.com/contributor/207802543/dicky",
           "https://thenounproject.com/creator/ReionDesign/",
           "https://www.flaticon.com/authors/reion"
+        ],
+        "email": "mailto:semenitwasted@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bali, Indonesia"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "ITB STIKOM Bali"
+        },
+        "knowsAbout": [
+          "UI/UX Design",
+          "Design Systems",
+          "Usability Testing",
+          "Product Support",
+          "Customer Support",
+          "Frontend Development",
+          "Web Accessibility",
+          "Vector Icon Design"
         ]
       },
       {
         "@type": "WebPage",
         "@id": "https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web#webpage",
         "url": "https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web",
-        "name": "Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web",
-        "description": "Eksperimen detail transisi cubic-bezier dan perubahan bayangan ganda untuk menghasilkan sensasi klik fisik yang lembut namun tegas pada elemen antarmuka.",
+        "name": "Kenapa Tombol Web Sering Terasa Mati dan Cara Memberi Rasa Tekan Taktil dengan CSS",
+        "description": "Tombol web datar sering terasa mati saat diklik. Pelajari 4 status fisik CSS, kurva cubic-bezier, pencegahan sticky hover mobile, dan aksesibilitas.",
         "inLanguage": "id-ID",
         "isPartOf": {
           "@id": "https://semenitwasted.web.id/#website"
@@ -93,24 +113,24 @@
         "mainEntityOfPage": {
           "@id": "https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web#webpage"
         },
-        "headline": "Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web",
-        "description": "Eksperimen detail transisi cubic-bezier dan perubahan bayangan ganda untuk menghasilkan sensasi klik fisik yang lembut namun tegas pada elemen antarmuka.",
+        "headline": "Kenapa Tombol Web Sering Terasa Mati dan Cara Memberi Rasa Tekan Taktil dengan CSS",
+        "description": "Tombol web datar sering terasa mati saat diklik. Pelajari 4 status fisik CSS, kurva cubic-bezier, pencegahan sticky hover mobile, dan aksesibilitas.",
         "image": {
           "@type": "ImageObject",
           "@id": "https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web#primaryimage",
-          "url": "https://semenitwasted.web.id/assets/blog/cover-micro-interactions.svg",
-          "contentUrl": "https://semenitwasted.web.id/assets/blog/cover-micro-interactions.svg",
-          "width": 800,
-          "height": 450,
-          "caption": "Diagram tiga status tombol: default, hover, dan pressed dengan kurva easing"
+          "url": "https://semenitwasted.web.id/assets/blog/cover-micro-interactions.webp",
+          "contentUrl": "https://semenitwasted.web.id/assets/blog/cover-micro-interactions.webp",
+          "width": 1376,
+          "height": 768,
+          "caption": "Ilustrasi seni kertas 3D monokrom berlapis menampilkan potongan melintang tombol mekanikal kertas putih gading di atas pegas kertas terpilin dan riak gelombang kertas melingkar pada kanvas lavender tenang."
         },
-        "datePublished": "2026-07-22T08:00:00+08:00",
-        "dateModified": "2026-07-22T08:00:00+08:00",
+        "datePublished": "2026-11-29T08:00:00+08:00",
+        "dateModified": "2026-11-29T08:00:00+08:00",
         "inLanguage": "id-ID",
         "articleSection": "Frontend & Code",
-        "keywords": "CSS Motion, Transitions, Micro-interactions",
-        "wordCount": 268,
-        "timeRequired": "PT5M",
+        "keywords": "CSS Motion, Micro-interactions, Tactile UI, Web Accessibility, Pemula",
+        "wordCount": 2981,
+        "timeRequired": "PT16M",
         "author": {
           "@id": "https://semenitwasted.web.id/#person"
         },
@@ -127,11 +147,61 @@
           },
           {
             "@type": "Thing",
-            "name": "Transitions"
+            "name": "Micro-interactions"
           },
           {
             "@type": "Thing",
-            "name": "Micro-interactions"
+            "name": "Tactile UI"
+          },
+          {
+            "@type": "Thing",
+            "name": "Web Accessibility"
+          },
+          {
+            "@type": "Thing",
+            "name": "Pemula"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Book",
+            "name": "Saffer, D. (2013). Microinteractions: Designing with Details. O'Reilly Media.",
+            "url": "https://www.oreilly.com/library/view/microinteractions/9781449342678/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Nielsen, J. (1993, diperbarui 2014). Response Times: The 3 Important Limits. Nielsen Norman Group.",
+            "url": "https://www.nngroup.com/articles/response-times-3-important-limits/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. Using CSS transitions.",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. hover CSS media feature.",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. prefers-reduced-motion CSS media feature.",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. forced-colors CSS media feature.",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors"
+          },
+          {
+            "@type": "WebPage",
+            "name": "W3C. (2023). Web Content Accessibility Guidelines (WCAG) 2.2: SC 2.5.8 Target Size (Minimum), SC 2.5.5 Target Size (Enhanced) & SC 2.3.3 Animation from Interactions.",
+            "url": "https://www.w3.org/TR/WCAG22/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Lewis, P., & Thorogood, S. How to create high-performance CSS animations. web.dev.",
+            "url": "https://web.dev/articles/animations-guide"
           }
         ]
       },
@@ -154,8 +224,49 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web",
+            "name": "Kenapa Tombol Web Sering Terasa Mati dan Cara Memberi Rasa Tekan Taktil dengan CSS",
             "item": "https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web#faq",
+        "isPartOf": {
+          "@id": "https://semenitwasted.web.id/blog/mikro-interaksi-taktil-pada-komponen-web#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kenapa tombol web datar sering terasa mati saat diklik pengguna?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Layar kaca tidak memiliki pegas mekanis atau bunyi klik fisik seperti sakelar lampu dinding. Saat tombol tidak mengubah elevasi, bayangan, atau tepi dalam rentang 100 hingga 200 milidetik, mata tidak menerima bukti bahwa klik sudah terbaca sistem, sehingga pengguna ragu dan sering menekan ulang."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mengapa gaya hover tombol CSS perlu dibungkus dengan @media (hover: hover) and (pointer: fine)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Layar sentuh ponsel tidak memiliki kursor melayang. Jika aturan :hover ditulis terbuka tanpa media query, browser mobile meniru status hover setelah ketukan pertama lalu membiarkan tombol tersangkut di posisi terangkat (sticky hover) sampai pengguna mengetuk area kosong lain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah menganimasikan box-shadow pada tombol aman untuk performa browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Untuk satu tombol yang sedang ditunjuk atau ditekan selama 150 hingga 200 milidetik, biaya repaint box-shadow masih ringan di sebagian besar perangkat. Namun, menganimasikan box-shadow pada puluhan kartu serentak saat halaman digulir atau dalam putaran tanpa henti memicu frame drop, sehingga lebih aman beralih ke opacity pada pseudo-element."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara mendukung prefers-reduced-motion dan forced-colors tanpa menghilangkan umpan balik klik?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pada prefers-reduced-motion: reduce, ubah jarak gerak vertikal menjadi nol (--lift: 0px) dan pangkas durasi transisi, tetapi pertahankan sinyal klik non-gerak seperti perubahan bayangan tekan atau tepi. Untuk forced-colors: active yang menghapus semua box-shadow, pasang border: 1px solid transparent sejak awal lalu tegaskan border-color: CanvasText agar batas tombol tetap terlihat."
+            }
           }
         ]
       }
@@ -175,7 +286,7 @@
 
   <div class="portfolio-page-wrapper blog-page-wrapper">
 
-    <!-- Global Navigation via site-chrome.js -->
+    <!-- Global Navigation via site-chrome.js with relative base path -->
     <div data-site-chrome data-active-page="blog" data-base-path="../"></div>
 
     <main class="post-main" id="main-content">
@@ -191,80 +302,684 @@
 
       <!-- Article Header -->
       <header class="post-header">
-        <div class="hero-eyebrow">
-          <span class="hero-eyebrow-dot"></span>
-          ESSAY IN PROGRESS
-        </div>
-        <h1 class="post-title">Mikro-Interaksi Taktil: Memberi Rasa Tekan pada Tombol Web</h1>
+        <h1 class="post-title">Kenapa Tombol Web Sering Terasa Mati dan Cara Memberi Rasa Tekan Taktil dengan CSS</h1>
         <div class="post-meta-row">
-          <span>Oleh <strong>I Putu Dicky Adi Pranatha</strong></span>
+          <span>Oleh <a href="/about" rel="author" class="post-author-link"><strong>I Putu Dicky Adi Pranatha</strong></a></span>
+          <span aria-hidden="true">&bull;</span>
+          <time datetime="2026-11-29">29 November 2026</time>
+          <span aria-hidden="true">&bull;</span>
+          <span>16 min read</span>
           <span aria-hidden="true">&bull;</span>
           <span class="category-pill-sm">Frontend &amp; Code</span>
-          <span aria-hidden="true">&bull;</span>
-          <span>5 min read (Estimasi)</span>
         </div>
       </header>
 
       <!-- Post Cover Hero Figure -->
       <figure class="post-hero-figure">
         <div class="post-hero-frame">
-          <img src="../assets/blog/cover-micro-interactions.svg" alt="Diagram tiga status tombol: default, hover, dan pressed dengan kurva easing" class="post-hero-img" width="800" height="450" loading="eager" fetchpriority="high">
+          <img src="../assets/blog/cover-micro-interactions.webp"
+            alt="Ilustrasi seni kertas 3D monokrom berlapis menampilkan potongan melintang tombol mekanikal kertas putih gading di atas pegas kertas terpilin dan riak gelombang kertas melingkar pada kanvas lavender tenang."
+            class="post-hero-img" width="1376" height="768" loading="eager" fetchpriority="high">
         </div>
-        <figcaption class="post-figure-caption">
-          Draft eksperimen CSS Motion: Perilaku transisi fisik cubic-bezier(0.2, 0.8, 0.2, 1).
-        </figcaption>
+        <figcaption class="post-figure-caption">Potongan melintang tombol taktil dan pegas kertas melambangkan umpan balik
+          visual CSS yang memberi sensasi bobot, kompresi tekan, dan konfirmasi klik di atas layar kaca.</figcaption>
       </figure>
 
-      <!-- Coming Soon Bento Card -->
-      <section class="post-coming-soon-card" aria-label="Status Penulisan">
-        <div class="coming-soon-badge-row">
-          <span class="coming-soon-status-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path d="M12 20h9"></path>
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-            </svg>
-            Draft Sedang Ditulis
-          </span>
-          <span class="meta-tag">Frontend &amp; Code</span>
+      <!-- TL;DR Summary Bento Card -->
+      <div class="post-tldr-card" role="region" aria-label="Quick Summary">
+        <span class="tldr-badge">TL;DR / Ringkasan Cepat</span>
+        <ul class="tldr-list">
+          <li><strong>Petakan Empat Status Fisik Lengkap:</strong> Jangan berhenti di <code>:hover</code>. Padukan
+            <code>default</code>, <code>:hover</code>, <code>:active</code>, dan <code>:focus-visible</code> lewat token
+            bayangan serta gerak <code>translateY(-2px)</code> agar pengguna desktop, layar sentuh, dan keyboard sama-sama
+            mendapat kepastian klik.</li>
+          <li><strong>Kunci Durasi 150 hingga 200 ms dengan Kurva Cepat di Awal:</strong> Pakai
+            <code>cubic-bezier(0.2, 0.8, 0.2, 1)</code> pada properti eksplisit, bukan <code>transition: all</code>.
+            Bungkus aturan hover di dalam <code>@media (hover: hover) and (pointer: fine)</code> untuk memutus
+            <em>sticky hover</em> di ponsel.</li>
+          <li><strong>Jaga Performa dan Aksesibilitas Sejak Baris Pertama:</strong> Batasi animasi
+            <code>box-shadow</code> pada elemen tunggal, siapkan <code>min-height: 44px</code>, hormati
+            <code>prefers-reduced-motion</code> tanpa menghapus sinyal klik, dan pasang <code>border: 1px solid
+              transparent</code> agar tombol tidak hilang di mode <code>forced-colors</code>.</li>
+        </ul>
+      </div>
+
+      <!-- AUTO_TOC_START -->
+      <details class="post-toc-card">
+        <summary class="post-toc-summary">
+          <span>Daftar Isi Artikel</span>
+          <span class="post-toc-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <nav aria-label="Daftar isi artikel">
+          <ol class="post-toc-list">
+            <li><a href="#kenapa-tombol-datar-tanpa-respons-visual-sering-membuat-pengguna-ragu">Kenapa Tombol Datar Tanpa Respons Visual Sering Membuat Pengguna Ragu</a></li>
+            <li><a href="#empat-status-fisik-tombol-yang-membuat-layar-kaca-terasa-punya-bobot">Empat Status Fisik Tombol yang Membuat Layar Kaca Terasa Punya Bobot</a></li>
+            <li><a href="#kapan-animasi-taktil-justru-merusak-performa-dan-pengalaman-di-ponsel">Kapan Animasi Taktil Justru Merusak Performa dan Pengalaman di Ponsel</a></li>
+            <li><a href="#menjaga-rasa-tekan-tetap-aksesibel-bagi-semua-pengguna-dan-perangkat">Menjaga Rasa Tekan Tetap Aksesibel bagi Semua Pengguna dan Perangkat</a></li>
+            <li><a href="#daftar-periksa-15-menit-untuk-memperbaiki-tombol-di-proyekmu-hari-ini">Daftar Periksa 15 Menit untuk Memperbaiki Tombol di Proyekmu Hari Ini</a></li>
+          </ol>
+        </nav>
+      </details>
+      <!-- AUTO_TOC_END -->
+
+      <!-- Article Body -->
+      <article class="post-prose">
+        <p>
+          <strong>Tombol web terasa mati bukan karena kurang hiasan warna, melainkan karena layar kaca tidak memberi
+            konfirmasi fisik bahwa tekanan jari atau klik mouse telah diterima sistem. Dengan memetakan empat status CSS
+            (<code>default</code>, <code>hover</code>, <code>active</code>, dan <code>focus-visible</code>), mengunci
+            transisi 150 hingga 200 milidetik memakai <code>cubic-bezier(0.2, 0.8, 0.2, 1)</code>, serta memisahkan
+            perilaku mouse dan layar sentuh, kamu bisa menghadirkan sensasi tekan taktil yang sigap, ringan di browser,
+            dan tetap ramah aksesibilitas.</strong>
+        </p>
+
+        <p>
+          Pernah menekan tombol "Kirim" atau "Bayar" lalu tidak ada satu piksel pun yang bergerak? Dalam sekejap muncul
+          ragu: klik tadi masuk atau gagal? Jari pun menekan lagi, dan transaksi terkirim ganda.
+        </p>
+
+        <p>
+          Saat merancang katalog komponen monokrom di <a href="/library">Design Library semenitwasted</a>, perbedaannya
+          terasa langsung. Tombol yang sekadar berganti warna latar kalah meyakinkan dibanding tombol yang terangkat,
+          terkompresi saat ditekan, dan tetap punya tepi di mode kontras tinggi. Contoh kode CSS di bawah diadaptasi
+          langsung dari token produksi <code>library.html</code>, <code>library.css</code>, dan <code>blog.css</code>,
+          dipadukan dengan standar MDN Web Docs serta W3C WCAG 2.2.
+        </p>
+
+        <h2 id="kenapa-tombol-datar-tanpa-respons-visual-sering-membuat-pengguna-ragu">Kenapa Tombol Datar Tanpa Respons
+          Visual Sering Membuat Pengguna Ragu</h2>
+
+        <p>
+          Di kanvas desain statis, kotak datar tanpa bayangan terlihat bersih. Masalahnya, pengguna di browser tidak
+          sedang melihat poster; mereka mengoperasikan alat. Tanpa reaksi permukaan selain berubahnya kursor panah
+          menjadi ikon tangan, mata kehilangan konfirmasi bahwa perintah sudah dicatat.
+        </p>
+
+        <h3>Batas 100 Milidetik dan Analogi Sakelar Lampu di Dinding</h3>
+
+        <p>
+          Bayangkan tanganmu menekan <strong>sakelar lampu di dinding</strong>. Sebelum menengok ke langit-langit,
+          tubuhmu sudah menerima tiga bukti: ujung jari merasakan daya tolak pegas, tuas sakelar miring, lalu telinga
+          mendengar bunyi "klik".
+        </p>
+
+        <p>
+          <strong>Batas analogi ini perlu dicatat sejak awal:</strong> layar kaca ponsel dan monitor tidak memiliki
+          pegas fisik maupun bunyi klik mekanis. CSS tidak sanggup memberi daya tolak nyata di ujung jari. Untuk
+          menutup celah itu, antarmuka web meminjam elevasi vertikal dan pemampatan bayangan agar mata menggantikan
+          umpan balik yang hilang dari indra peraba.
+        </p>
+
+        <p>
+          Dalam artikel klasik <em>Response Times: The 3 Important Limits</em> (1993, diperbarui 2014) di <strong>Nielsen
+            Norman Group</strong>, <strong>Jakob Nielsen</strong> merumuskan tiga ambang waktu persepsi pengguna:
+        </p>
+
+        <ul>
+          <li><strong>0,1 detik (100 ms):</strong> Batas respons yang terasa seketika. Umpan balik di rentang ini
+            membuat pengguna merasa sedang menggerakkan objek secara langsung.</li>
+          <li><strong>1,0 detik:</strong> Alur pikiran masih terjaga, tetapi pengguna sadar ada jeda sehingga rasa
+            manipulasi langsung memudar.</li>
+          <li><strong>10 detik:</strong> Batas fokus. Lewat dari titik ini tanpa tanda proses, pengguna cenderung pindah
+            halaman atau menekan tombol berulang kali.</li>
+        </ul>
+
+        <p>
+          Prinsip ini terhubung langsung dengan <em>affordance</em> dan <em>signifier</em> pada ulasan
+          <a href="/blog/apa-itu-ui-dan-ux-serta-perbedaannya">perbedaan UI dan UX serta cara kerja affordance</a>.
+          Saat klik gagal dibalas dalam seratus milidetik pertama, tombol bisu itu kerap memicu pengiriman ganda dan
+          keluhan harian, sebagaimana dibahas pada artikel
+          <a href="/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan">melihat antarmuka dari kacamata dukungan
+            pelanggan</a>.
+        </p>
+
+        <h3>Empat Bagian Mikro-Interaksi Menurut Dan Saffer pada Satu Klik Sederhana</h3>
+
+        <p>
+          Animasi tombol bukan hiasan penutup di akhir proyek. Dalam buku <em>Microinteractions: Designing with
+            Details</em> (2013), <strong>Dan Saffer</strong> memecah setiap interaksi kecil menjadi empat bagian yang
+          saling mengunci:
+        </p>
+
+        <ol>
+          <li><strong><em>Trigger</em> (Pemicu):</strong> Peristiwa pembuka interaksi, yakni kursor masuk
+            (<code>:hover</code>), klik atau sentuhan menekan (<code>:active</code>), maupun tombol Tab mendarat
+            (<code>:focus-visible</code>).</li>
+          <li><strong><em>Rules</em> (Aturan):</strong> Syarat kapan tombol boleh bereaksi. Tombol aktif merespons
+            kursor akurat, sedangkan tombol terkunci (<code>:disabled</code>) atau sedang memproses
+            (<code>aria-busy="true"</code>) tetap diam agar tidak menipu pengguna.</li>
+          <li><strong><em>Feedback</em> (Umpan balik):</strong> Bukti visual bahwa aturan tadi berjalan. Bayangan
+            memanjang saat terangkat menandakan siap klik; bayangan memendek saat turun menandakan tekanan diterima.</li>
+          <li><strong><em>Loops &amp; Modes</em> (Siklus dan mode):</strong> Perilaku lanjutan saat kondisi berubah,
+            seperti masuk mode memuat (<em>loading</em>) dengan ikon berputar atau beralih ke mode minim gerak ketika
+            <code>prefers-reduced-motion</code> aktif.</li>
+        </ol>
+
+        <p>
+          Intinya, mikro-interaksi taktil bukan ajang pamer efek memantul berlebihan. Tugas utamanya menyampaikan
+          perubahan status secara jujur tanpa memecah fokus pengguna.
+        </p>
+
+        <h2 id="empat-status-fisik-tombol-yang-membuat-layar-kaca-terasa-punya-bobot">Empat Status Fisik Tombol yang
+          Membuat Layar Kaca Terasa Punya Bobot</h2>
+
+        <p>
+          Banyak proyek pemula hanya menulis tampilan normal dan <code>:hover</code>. Hasilnya pincang: klik terasa
+          hampa karena tidak ada <code>:active</code>, dan navigasi keyboard tersesat tanpa <code>:focus-visible</code>.
+          Sebelum masuk ke perilaku gerak, kamu bisa meninjau fondasi palet monokrom serta bayangan ungu gelap
+          <code>#450D50</code> pada artikel <a href="/blog/membangun-sistem-desain-taktil">membangun sistem desain
+            taktil dari Figma ke CSS Tokens</a>.
+        </p>
+
+        <h3>Memetakan Status Default, Hover, Active, dan Focus-Visible dengan Token CSS</h3>
+
+        <p>
+          <em>Design tokens</em> di blok <code>:root</code> bekerja seperti rak bumbu berlabel. Alih-alih mengetik angka
+          <code>4px 4px 4px rgb(69 13 80 / 25%)</code> di puluhan selektor, kamu menyimpannya pada nama
+          <code>--shadow-depth</code>. Ketika tema berganti ke mode gelap, kamu hanya mengganti nilai variabelnya tanpa
+          mengedit satu pun kelas tombol.
+        </p>
+
+        <p>
+          Di <a href="/library">Library semenitwasted</a>, komponen <code>.ui-btn</code> memetakan empat status fisik
+          utama ke kombinasi posisi vertikal, kedalaman bayangan, dan cincin fokus:
+        </p>
+
+        <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
+          aria-label="Matriks Empat Status Fisik Tombol Taktil dengan Token CSS">
+          <table class="post-prose-table post-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 17%;">Status CSS</th>
+                <th scope="col" style="width: 23%;">Makna Fisik</th>
+                <th scope="col" style="width: 23%;">Transform &amp; Posisi</th>
+                <th scope="col" style="width: 22%;">Token Bayangan / Garis</th>
+                <th scope="col" style="width: 15%;">Target Input</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>default</code> (Rest)</strong></td>
+                <td>Tombol duduk tenang di atas permukaan kartu, siap menerima aksi.</td>
+                <td><code>transform: none</code> (posisi dasar <code>0px</code>)</td>
+                <td><code>--shadow-depth</code> + <code>border: 1px solid transparent</code></td>
+                <td>Semua perangkat</td>
+              </tr>
+              <tr>
+                <td><strong><code>:hover</code></strong></td>
+                <td>Tombol terangkat ringan mendekati kursor sebagai sinyal siap tekan.</td>
+                <td><code>transform: translateY(var(--lift))</code> (<code>-2px</code>)</td>
+                <td><code>--shadow-hover</code> (bayangan lebih panjang dan lembut)</td>
+                <td>Mouse &amp; trackpad (<code>hover: hover</code>)</td>
+              </tr>
+              <tr>
+                <td><strong><code>:active</code></strong></td>
+                <td>Tombol turun rapat ke kanvas, memampatkan jarak di bawahnya.</td>
+                <td><code>transform: none</code> (kembali turun ke <code>0px</code>)</td>
+                <td><code>--shadow-pressed</code> (bayangan pendek dan padat)</td>
+                <td>Klik mouse, sentuhan jari, Space/Enter</td>
+              </tr>
+              <tr>
+                <td><strong><code>:focus-visible</code></strong></td>
+                <td>Cincin kontras mengelilingi tombol untuk menandai fokus aktif.</td>
+                <td>Tetap stabil agar posisi orientasi fokus tidak melompat</td>
+                <td><code>outline: var(--focus-ring)</code> dengan <code>outline-offset: 2px</code></td>
+                <td>Keyboard &amp; teknologi bantu</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <h2 class="coming-soon-title">Eksplorasi Kode CSS Motion &amp; Sandbox Interaktif</h2>
-        <p class="coming-soon-desc">
-          Eksperimen detail transisi cubic-bezier dan perubahan bayangan ganda untuk menghasilkan sensasi klik fisik yang lembut namun tegas pada elemen antarmuka.
-        </p>
-        <p class="coming-soon-desc">
-          Artikel ini akan memuat cuplikan kode CSS live, playground kurva easing, dan demo tombol taktil. Sedang dipersiapkan oleh <strong>I Putu Dicky Adi Pranatha</strong>.
+        <p>
+          Deklarasi <code>border: 1px solid transparent</code> pada status dasar terlihat sepele, tetapi fungsinya
+          ganda: mengunci tinggi kotak agar tidak bergeser saat tombol sekunder memakai <code>border-color</code>,
+          sekaligus menjadi penyelamat tepi tombol pada mode kontras tinggi.
         </p>
 
-        <div class="coming-soon-actions">
-          <a href="/blog" class="btn-back-blog" aria-label="Kembali ke halaman blog">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            <span>Semua Artikel</span>
-          </a>
+        <p>
+          Berikut blok token inti yang dipadukan dari <code>library.html</code>, <code>library.css</code>, dan
+          <code>blog.css</code> untuk tema terang serta tema gelap:
+        </p>
 
-          <button type="button" class="btn-copy-rss" id="copyRssBtn" aria-label="Salin URL RSS Feed">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 11a9 9 0 0 1 9 9"></path>
-              <path d="M4 4a16 16 0 0 1 16 16"></path>
-              <circle cx="5" cy="19" r="1"></circle>
-            </svg>
-            <span id="copyRssText">Salin RSS URL</span>
-          </button>
+        <pre><code>:root {
+  /* Core Monochrome Palette */
+  --color-light: #F0EDF4;
+  --color-dark: #211B28;
+  --color-shadow: #450D50;
+  --surface: #FCFAFD;
+  --border: #E4DCE9;
 
-          <a href="/contact" class="btn-reach-out" aria-label="Kirim pertanyaan ke Dicky">
-            <span>Diskusi Motion</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
+  /* Signature Tactile Shadows (Light Mode) */
+  --shadow-depth: 4px 4px 4px rgb(69 13 80 / 25%);
+  --shadow-hover: 8px 8px 8px rgb(69 13 80 / 22%);
+  --shadow-pressed: 2px 2px 2px rgb(69 13 80 / 25%);
+
+  /* Motion, Geometry &amp; Accessibility Tokens */
+  --radius: 10px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 200ms;
+  --lift: -2px;
+  --tap-min: 44px;
+  --focus-ring: 2px solid var(--color-dark);
+  --focus-offset: 2px;
+}
+
+[data-theme="dark"] {
+  --surface: #221B2B;
+  --border: #3B3248;
+  --color-shadow: #D8B5E4;
+
+  /* Deep Neutral Shadows (Dark Mode) */
+  --shadow-depth: 4px 4px 8px rgba(0, 0, 0, 0.36);
+  --shadow-hover: 8px 8px 14px rgba(0, 0, 0, 0.40);
+  --shadow-pressed: 2px 2px 4px rgba(0, 0, 0, 0.36);
+  --focus-ring: 2px solid #F7F4FA;
+}</code></pre>
+
+        <p>
+          Lihat pergerakan jarak dan sebaran (<em>blur</em>) bayangan di atas: <code>4px 4px 4px</code> saat diam,
+          melebar ke <code>8px 8px 8px</code> saat terangkat 2 piksel, lalu menciut ke <code>2px 2px 2px</code> saat
+          ditekan. Mata langsung menangkap perubahan elevasi tanpa perlu animasi berlebihan.
+        </p>
+
+        <h3>Alasan Kurva Cubic-Bezier dan Durasi 150 hingga 200 Milidetik Terasa Sigap</h3>
+
+        <p>
+          Menulis <code>transition: all 0.3s linear</code> sering membuat tombol terasa kaku seperti mesin tua.
+          Penyebabnya terletak pada kurva kecepatan (<em>easing</em>) dan durasi.
+        </p>
+
+        <p>
+          Anggap <code>cubic-bezier(x1, y1, x2, y2)</code> seperti pedal gas dan rem; empat angka di dalamnya menentukan
+          dua titik kelengkungan grafik waktu terhadap perpindahan. Kurva <code>linear</code> melaju datar lalu berhenti
+          mendadak. Kurva <code>ease-in</code> lambat di awal lalu mengebut di ujung, membuat klik terasa telat.
+          Sebaliknya, <code>cubic-bezier(0.2, 0.8, 0.2, 1)</code> melesat cepat di sepertiga pertama lalu mengerem
+          halus. Karena gerakan utama langsung terbaca di bawah 100 milidetik, tombol terasa sigap di mata.
+        </p>
+
+        <p>
+          Pada sistem desain <code>library.css</code>, durasi tombol dikunci di rentang <strong>150 ms</strong>
+          (<code>--dur-micro</code>) sampai <strong>200 ms</strong> (<code>--dur-ui</code>) agar tetap dekat dengan
+          ambang respons 100 ms Nielsen:
+        </p>
+
+        <ul>
+          <li><strong>Di bawah 80 ms:</strong> Perpindahan terlalu singkat sehingga tampak seperti kedipan rusak
+            (<em>glitch</em>).</li>
+          <li><strong>150 hingga 200 ms:</strong> Tetap gesit saat diklik beruntun, sambil memberi ruang bagi mata
+            membaca gerak naik dan turun.</li>
+          <li><strong>Di atas 300 ms:</strong> Tombol terasa lamban seperti ditekan di dalam lumpur.</li>
+        </ul>
+
+        <p>
+          Pegang dua aturan tegas di sini. Pertama, sesuai panduan <em>Using CSS transitions</em> di <strong>MDN Web
+            Docs</strong> tentang penulisan <code>transition-property</code> eksplisit, <strong>hindari
+            <code>transition: all</code></strong> karena ikut menganimasikan lebar kotak atau pergantian tema secara
+          tidak sengaja; daftarkan hanya properti yang berubah (<code>transform</code>, <code>box-shadow</code>,
+          <code>background-color</code>, <code>border-color</code>, <code>color</code>). Kedua, <strong>utamakan
+            <code>translateY</code> plus kompresi bayangan</strong> daripada mengecilkan skala ekstrem seperti
+          <code>scale(0.92)</code> yang membuat teks tombol tampak buram sesaat pada layar standar.
+        </p>
+
+        <h2 id="kapan-animasi-taktil-justru-merusak-performa-dan-pengalaman-di-ponsel">Kapan Animasi Taktil Justru
+          Merusak Performa dan Pengalaman di Ponsel</h2>
+
+        <p>
+          Efek taktil yang mulus di laptop kencang bisa berubah menjadi gangguan di ponsel kelas menengah. Tutorial yang
+          hanya mengetes di desktop sering menyembunyikan tiga jebakan: biaya render browser, hover lengket di layar
+          sentuh, dan konflik bobot CSS di mode gelap.
+        </p>
+
+        <h3>Kompromi Render antara Transform, Box-Shadow, dan Properti Layout di Browser</h3>
+
+        <p>
+          Dalam panduan <em>How to create high-performance CSS animations</em> di <strong>web.dev</strong>,
+          <strong>Paul Lewis</strong> dan <strong>Sam Thorogood</strong> membagi kerja gambar ulang browser menjadi
+          tiga tahap: <em>Layout</em> (<em>reflow</em>), <em>Paint</em> (<em>repaint</em>), dan <em>Composite</em>
+          (<em>compositor</em>).
+        </p>
+
+        <p>
+          Bayangkan halaman web seperti ruang pameran. Mengubah properti <em>Layout</em> (<code>margin-top</code>,
+          <code>height</code>) ibarat menggeser lemari besar: seluruh benda di sekitarnya harus dihitung ulang. Mengubah
+          properti <em>Paint</em> (<code>box-shadow</code>, <code>background-color</code>) ibarat mengecat ulang satu
+          dinding tanpa memindahkan perabot. Sementara itu, properti <em>Composite</em> (<code>transform</code>,
+          <code>opacity</code>) ibarat menggeser lembaran plastik bening yang gambarnya sudah jadi di atas kaca, tugas
+          ringan yang langsung dijalankan GPU.
+        </p>
+
+        <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
+          aria-label="Perbandingan Biaya Render Properti CSS untuk Animasi Tombol">
+          <table class="post-prose-table post-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 21%;">Properti CSS</th>
+                <th scope="col" style="width: 19%;">Tahap Render Terpicu</th>
+                <th scope="col" style="width: 18%;">Beban Komputasi</th>
+                <th scope="col" style="width: 21%;">Kapan Layak Dipakai</th>
+                <th scope="col" style="width: 21%;">Kapan Wajib Dihindari</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>margin-top</code>, <code>top</code>, <code>height</code>, <code>padding</code></strong></td>
+                <td><em>Layout</em> + <em>Paint</em> + <em>Composite</em></td>
+                <td>Paling berat (<em>reflow</em> penuh)</td>
+                <td>Hampir tidak pernah untuk animasi tombol hover atau klik.</td>
+                <td>Seluruh mikro-interaksi tombol karena menggeser elemen tetangga dan membuat layar bergetar.</td>
+              </tr>
+              <tr>
+                <td><strong><code>box-shadow</code></strong></td>
+                <td><em>Paint</em> + <em>Composite</em></td>
+                <td>Menengah (<em>repaint</em> piksel)</td>
+                <td>Satu tombol atau satu kartu aktif saat ditunjuk atau ditekan selama 150 hingga 200 ms.</td>
+                <td>Grid puluhan kartu yang bergerak serentak saat halaman digulir, atau putaran <code>@keyframes</code> tanpa henti.</td>
+              </tr>
+              <tr>
+                <td><strong><code>transform</code></strong></td>
+                <td><em>Composite</em> saja (<em>compositor</em>)</td>
+                <td>Ringan (akselerasi GPU)</td>
+                <td>Gerak naik <code>translateY(-2px)</code>, rotasi ikon, dan perpindahan elemen interaktif.</td>
+                <td>Saat menggeser elemen melewati wadah induk dengan <code>overflow: hidden</code> sehingga tepinya terpotong.</td>
+              </tr>
+              <tr>
+                <td><strong><code>opacity</code></strong></td>
+                <td><em>Composite</em> saja (<em>compositor</em>)</td>
+                <td>Ringan (akselerasi GPU)</td>
+                <td>Memunculkan bayangan hover pada <code>::after</code> untuk kartu besar berbiaya cat tinggi.</td>
+                <td>Menjadi satu-satunya sinyal tombol tanpa kontras tepi karena tombol pudar tampak nonaktif.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </section>
 
-      <!-- Navigator -->
+        <p>
+          Penggunaan animasi <code>box-shadow</code> perlu dibedakan menurut skalanya. Untuk satu tombol
+          <code>.ui-btn</code> saat ditunjuk atau ditekan selama 200 ms, <em>repaint</em> pikselnya ringan di browser
+          modern. <strong>Namun, jangan pernah menganimasikan <code>box-shadow</code> pada puluhan kartu sekaligus saat
+            halaman digulir</strong> atau dalam putaran terus-menerus. Untuk kartu besar yang padat, taruh bayangan
+          hover di <em>pseudo-element</em> <code>::after</code> lalu animasikan hanya <code>opacity</code> dari
+          <code>0</code> ke <code>1</code> agar beban pindah ke <em>compositor</em> GPU.
+        </p>
+
+        <h3>Jebakan Sticky Hover di Layar Sentuh dan Konflik Spesifisitas Hover Melawan Active</h3>
+
+        <p>
+          Bug pertama yang sering lolos dari uji laptop adalah <strong><em>sticky hover</em></strong> di layar sentuh.
+          Ponsel tidak memiliki kursor melayang. Saat <code>.ui-btn--primary:hover</code> ditulis terbuka tanpa pagar
+          <em>media query</em>, Safari iOS dan Chrome Android meniru status hover ketika tombol diketuk lalu membiarkannya
+          tersangkut melayang di atas sampai pengguna mengetuk area kosong lain.
+        </p>
+
+        <p>
+          Sesuai dokumentasi <strong>MDN Web Docs</strong> tentang fitur <code>@media (hover)</code>, bungkus seluruh
+          gaya melayang di dalam <code>@media (hover: hover) and (pointer: fine)</code>. Di laptop dengan mouse atau
+          trackpad, efek terangkat berjalan penuh; di layar sentuh, hover dilewati dan <code>:active</code> mengambil
+          alih sebagai konfirmasi ketukan seketika.
+        </p>
+
+        <p>
+          Bug kedua bersembunyi di aturan <strong><em>specificity</em> (bobot selektor CSS, yakni aturan penentu gaya
+            mana yang menang saat dua selektor saling menimpa)</strong> ketika situs memakai tema gelap
+          <code>[data-theme="dark"]</code>. Bila kamu menulis <code>[data-theme="dark"] .ui-btn--primary:hover</code>
+          (bobot <code>0,3,0</code>) tetapi membiarkan aturan tekan tetap <code>.ui-btn--primary:active</code> (bobot
+          <code>0,2,0</code>), status hover akan mengalahkan status tekan saat pengguna mengklik di mode gelap. Tombol
+          pun gagal turun dan tetap menggantung.
+        </p>
+
+        <pre><code>/* Pola tombol taktil (adaptasi .ui-btn di library.css + token library.html) */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap-min, 44px);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--dur-ui) var(--ease-out),
+              box-shadow var(--dur-ui) var(--ease-out),
+              background-color var(--dur-ui) ease,
+              border-color var(--dur-ui) ease,
+              color var(--dur-ui) ease;
+}
+
+.ui-btn--primary {
+  background: var(--color-dark);
+  color: var(--color-light);
+  box-shadow: var(--shadow-depth);
+}
+
+/* 1. Pagar anti sticky-hover khusus mouse dan trackpad */
+@media (hover: hover) and (pointer: fine) {
+  .ui-btn--primary:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+/* 2. Status tekan ditempatkan SETELAH hover dengan bobot setara */
+.ui-btn--primary:active {
+  transform: none;
+  box-shadow: var(--shadow-pressed);
+}
+
+/* 3. Pola opsional: konfirmasi sentuh singkat untuk perangkat tanpa hover */
+@media (hover: none) {
+  .ui-btn--primary:active {
+    opacity: 0.92;
+  }
+}
+
+/* JEBAKAN: [data-theme="dark"] .ui-btn--primary:hover (0,3,0) akan
+   mengalahkan .ui-btn--primary:active (0,2,0).
+   SOLUSI: Ganti token di [data-theme="dark"] saja, atau samakan bobot
+   [data-theme="dark"] .ui-btn--primary:active bila menimpa properti. */</code></pre>
+
+        <div class="post-callout">
+          <p>
+            <strong>Aturan Diagnostik Konflik Status CSS:</strong> Bungkus gerak melayang di dalam
+            <code>@media (hover: hover) and (pointer: fine)</code>, tulis <code>:active</code> tepat setelah
+            <code>:hover</code>, dan jangan pernah memberi prefiks <code>[data-theme="dark"]</code> pada
+            <code>:hover</code> tanpa menyetarakan bobot <code>:active</code>.
+          </p>
+        </div>
+
+        <p>
+          Memindahkan perbedaan warna dan bayangan tema gelap ke variabel di <code>library.css</code> memotong bug ini
+          dari akarnya karena bobot <code>:hover</code> dan <code>:active</code> tetap sejajar. Bila suatu komponen
+          tetap perlu menimpa warna garis tepi di tema gelap (seperti <code>.post-author-btn</code> pada
+          <code>blog.css</code> situs ini), pasangkan keduanya secara eksplisit:
+          <code>[data-theme="dark"] .post-author-btn:hover</code> diikuti
+          <code>[data-theme="dark"] .post-author-btn:active</code>.
+        </p>
+
+        <h2 id="menjaga-rasa-tekan-tetap-aksesibel-bagi-semua-pengguna-dan-perangkat">Menjaga Rasa Tekan Tetap Aksesibel
+          bagi Semua Pengguna dan Perangkat</h2>
+
+        <p>
+          Tombol yang memuaskan di mata pembuatnya tetap gagal bila memicu pusing bagi pengguna sensitif gerak, terlalu
+          sempit untuk ibu jari, atau lenyap tanpa tepi di mode kontras tinggi sistem operasi. Standar CSS modern sudah
+          menyediakan pengaman bawaan untuk ketiganya tanpa tambahan JavaScript.
+        </p>
+
+        <h3>Menghormati Preferensi Reduced Motion Tanpa Menghilangkan Sinyal Klik</h3>
+
+        <p>
+          Kriteria <strong>SC 2.3.3 (Animation from Interactions)</strong> tingkat AAA dalam <strong>W3C WCAG
+            2.2</strong> menekankan bahwa animasi gerak yang dipicu interaksi harus bisa dimatikan lewat preferensi
+          sistem, kecuali gerak tersebut esensial bagi fungsi. Browser menyalurkan pengaturan ini melalui
+          <code>@media (prefers-reduced-motion: reduce)</code> sebagaimana terdokumentasi di <strong>MDN Web
+            Docs</strong>.
+        </p>
+
+        <p>
+          Kesalahan yang kerap muncul adalah mengira <code>prefers-reduced-motion</code> berarti menghapus semua umpan
+          balik hingga tombol kembali mati. Pemicu ketidaknyamanan <em>vestibular</em> (keseimbangan telinga dalam)
+          adalah pergeseran ruang seperti gerak naik turun dan paralaks, bukan perubahan bayangan statis atau warna
+          tepi.
+        </p>
+
+        <p>
+          Pada <code>library.css</code>, blok <code>@media (prefers-reduced-motion: reduce)</code> mengubah variabel
+          jarak menjadi nol (<code>--lift: 0px</code>, <code>--reveal-distance: 0px</code>) dan memangkas durasi menjadi
+          <code>0.001ms !important</code>. Tombol berhenti melompat, tetapi sinyal tekan <code>--shadow-pressed</code>
+          dan cincin <code>:focus-visible</code> tetap muncul seketika. Kamu dapat menguji perbedaannya langsung lewat
+          sakelar Reduced Motion di halaman <a href="/library">Library</a>.
+        </p>
+
+        <h3>Ukuran Target Sentuh 44 Piksel dan Penyelamat Forced Colors Saat Bayangan Hilang</h3>
+
+        <p>
+          Dalam <strong>W3C WCAG 2.2</strong>, kriteria <strong>SC 2.5.8 (Target Size Minimum)</strong> menetapkan
+          batas minimal 24 kali 24 piksel CSS untuk tingkat AA. Bagi ketukan ibu jari di ponsel saat pengguna bergerak,
+          kotak 24 piksel masih sempit. Untuk area sentuh yang lebih aman, <strong>SC 2.5.5 Target Size
+            (Enhanced)</strong> tingkat AAA di WCAG 2.2 dan panduan <strong>Apple Human Interface Guidelines</strong>
+          merekomendasikan minimal <strong>44 kali 44 piksel</strong> (<code>44pt</code>). Sistem desain situs ini
+          menguncinya lewat token <code>--tap-min: 44px</code> di <code>library.html</code> serta diterapkan sebagai
+          <code>min-height: 44px</code> pada <code>.ui-btn</code> dan <code>44px x 44px</code> pada tombol ikon
+          <code>.ui-btn--icon</code> di <code>library.css</code>.
+        </p>
+
+        <p>
+          Perisai terakhir yang sering luput adalah <strong><code>@media (forced-colors: active)</code></strong>.
+          Merujuk dokumentasi <strong>MDN Web Docs</strong> tentang <em>forced-colors</em>, saat pengguna menyalakan
+          Windows High Contrast Mode, sistem operasi menimpa palet warna kustom dan <strong>menghapus seluruh
+            <code>box-shadow</code></strong>. Tombol taktil tanpa garis tepi langsung berubah menjadi teks melayang
+          tanpa batas.
+        </p>
+
+        <p>
+          Solusinya ringkas: selalu tulis <code>border: 1px solid transparent</code> di kelas dasar tombol, lalu
+          tegaskan <code>border-color: CanvasText</code> di dalam <code>@media (forced-colors: active)</code> agar
+          sistem menggambar bingkai kontras tinggi secara otomatis.
+        </p>
+
+        <pre><code>/* Perisai aksesibilitas tombol (adaptasi library.css &amp; token --tap-min) */
+.ui-btn {
+  min-height: var(--tap-min, 44px);   /* 44px lantai sentuh ergonomis */
+  border: 1px solid transparent;      /* Menjaga geometri &amp; tepi di forced-colors */
+}
+
+.ui-btn--icon {
+  width: var(--tap-min, 44px);
+  height: var(--tap-min, 44px);
+  padding: 0;
+}
+
+.ui-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --reveal-distance: 0px;
+    --lift: 0px;
+    --stagger-step: 0ms;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-btn {
+    border-color: CanvasText !important;
+  }
+}</code></pre>
+
+        <p>
+          Perhatikan pula batas fungsi respons cepat: sensasi tekan memastikan <em>penerimaan klik</em> terasa
+          seketika, bukan menghapus jeda konfirmasi pada aksi berisiko. Tombol destruktif seperti "Hapus Akun" tetap
+          membutuhkan pengaman langkah kedua sebagaimana dibahas pada artikel
+          <a href="/blog/bahaya-desain-serba-instan-dan-kebutuhan-jeda-berpikir">bahaya desain serba instan saat
+            pengguna butuh jeda berpikir</a>.
+        </p>
+
+        <h2 id="daftar-periksa-15-menit-untuk-memperbaiki-tombol-di-proyekmu-hari-ini">Daftar Periksa 15 Menit untuk
+          Memperbaiki Tombol di Proyekmu Hari Ini</h2>
+
+        <p>
+          Buka satu halaman utama proyekmu di DevTools browser, lalu jalankan lima audit singkat berikut dalam 15 menit:
+        </p>
+
+        <ol>
+          <li><strong>Uji empat status di tema terang dan gelap (3 menit):</strong> Aktifkan <code>:hover</code>,
+            <code>:active</code>, dan <code>:focus-visible</code> di DevTools, lalu tahan klik kiri pada mode gelap
+            untuk memastikan bobot selektor hover tidak membunuh status tekan.</li>
+          <li><strong>Bungkus gaya hover dengan <em>media query</em> presisi (3 menit):</strong> Pindahkan seluruh gerak
+            hover ke <code>@media (hover: hover) and (pointer: fine)</code>, lalu ketuk tombolnya di ponsel asli untuk
+            memastikan tidak ada <em>sticky hover</em>.</li>
+          <li><strong>Hapus <code>transition: all</code> dan kunci durasi 150 hingga 200 ms (3 menit):</strong> Ganti ke
+            properti eksplisit dengan <code>cubic-bezier(0.2, 0.8, 0.2, 1)</code>, serta pindahkan bayangan hover kartu
+            besar ke <code>::after</code> beranimasi <code>opacity</code>.</li>
+          <li><strong>Nyalakan simulasi Reduced Motion dan Forced Colors di panel Rendering (3 menit):</strong> Pastikan
+            gerak naik turun berhenti tanpa menghilangkan sinyal klik, dan batas tombol tetap utuh saat bayangan
+            dihapus sistem.</li>
+          <li><strong>Verifikasi tinggi 44 piksel dan simpan token ke <code>:root</code> (3 menit):</strong> Periksa
+            kotak dimensi tombol teks serta tombol ikon di panel Computed, lalu satukan token bayangan, kurva, dan
+            cincin fokus di satu blok <code>:root</code>.</li>
+        </ol>
+
+        <p>
+          Mikro-interaksi taktil yang bekerja baik justru jarang disadari pengunjung. Mereka tidak perlu mengenal
+          istilah <em>cubic-bezier</em> atau <code>forced-colors</code>; yang mereka rasakan hanyalah setiap klik dan
+          ketukan selalu dibalas sigap, tenang, dan pasti di mouse, keyboard, maupun layar ponsel.
+        </p>
+
+        <h2 id="referensi">Referensi</h2>
+        <ul>
+          <li>Saffer, D. (2013). <em>Microinteractions: Designing with Details</em>. O'Reilly Media. <a
+              href="https://www.oreilly.com/library/view/microinteractions/9781449342678/" target="_blank"
+              rel="noopener noreferrer">https://www.oreilly.com/library/view/microinteractions/9781449342678/</a></li>
+          <li>Nielsen, J. (1993, diperbarui 2014). <em>Response Times: The 3 Important Limits</em>. Nielsen Norman
+            Group. <a href="https://www.nngroup.com/articles/response-times-3-important-limits/" target="_blank"
+              rel="noopener noreferrer">https://www.nngroup.com/articles/response-times-3-important-limits/</a></li>
+          <li>MDN Web Docs. <em>Using CSS transitions</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions"
+              target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions</a></li>
+          <li>MDN Web Docs. <em>hover CSS media feature</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover</a></li>
+          <li>MDN Web Docs. <em>prefers-reduced-motion CSS media feature</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion</a></li>
+          <li>MDN Web Docs. <em>forced-colors CSS media feature</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors</a></li>
+          <li>W3C. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2: SC 2.5.8 Target Size (Minimum), SC 2.5.5
+              Target Size (Enhanced) &amp; SC 2.3.3 Animation from Interactions</em>. <a
+              href="https://www.w3.org/TR/WCAG22/" target="_blank"
+              rel="noopener noreferrer">https://www.w3.org/TR/WCAG22/</a></li>
+          <li>Lewis, P., &amp; Thorogood, S. <em>How to create high-performance CSS animations</em>. web.dev. <a
+              href="https://web.dev/articles/animations-guide" target="_blank"
+              rel="noopener noreferrer">https://web.dev/articles/animations-guide</a></li>
+        </ul>
+      </article>
+
+      <!-- AUTO_AUTHOR_START -->
+      <aside class="post-author-card" aria-label="Tentang Penulis">
+        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <div class="post-author-body">
+          <span class="post-author-eyebrow">Tentang Penulis</span>
+          <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>
+          <p class="post-author-bio">Praktisi Product &amp; Customer Support serta UI/UX Designer berbasis di Bali (S1 Teknologi Informasi, ITB STIKOM Bali). Berpengalaman sejak 2015 menangani dukungan teknis, implementasi produk, serta merancang sistem desain dan antarmuka web di semenitwasted.</p>
+          <div class="post-author-actions">
+            <a href="/about" class="post-author-btn">Profil &amp; Pengalaman</a>
+            <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer" class="post-author-btn">LinkedIn</a>
+            <a href="/contact" class="post-author-btn">Diskusi</a>
+          </div>
+        </div>
+      </aside>
+      <!-- AUTO_AUTHOR_END -->
+
       <!-- AUTO_RELATED_START -->
       <section class="post-related-section" aria-label="Artikel terkait di kategori Frontend &amp; Code">
         <h2 class="post-related-heading">Baca Juga di Topik Frontend &amp; Code</h2>
@@ -285,20 +1000,22 @@
       </section>
       <!-- AUTO_RELATED_END -->
 
-      <nav class="post-navigator" aria-label="Navigasi Artikel">
-        <a href="/blog/membangun-sistem-desain-taktil" class="post-nav-card" aria-label="Artikel Tersedia: Membangun Sistem Desain Taktil">
-          <span class="post-nav-direction">&larr; Baca Artikel Tersedia</span>
-          <span class="post-nav-title">Membangun Sistem Desain Taktil: Dari Figma ke CSS Tokens</span>
+      <!-- Next & Prev Navigation -->
+      <nav class="post-navigator" aria-label="Article navigation">
+        <a href="/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan" class="post-nav-card">
+          <span class="nav-direction">&larr; Artikel Sebelumnya</span>
+          <span class="nav-article-title">Melihat Antarmuka dari Kacamata Dukungan Pelanggan agar Desain Tidak Runtuh
+            Saat Pengguna Panik</span>
         </a>
-        <a href="/library" class="post-nav-card" aria-label="Buka Motion Library">
-          <span class="post-nav-direction">Buka Design Library &rarr;</span>
-          <span class="post-nav-title">Eksplorasi Sandbox Motion &amp; Token di Library</span>
+        <a href="/blog/membangun-sistem-desain-taktil" class="post-nav-card">
+          <span class="nav-direction">Fondasi Token &rarr;</span>
+          <span class="nav-article-title">Membangun Sistem Desain Taktil: Dari Figma ke CSS Tokens</span>
         </a>
       </nav>
 
     </main>
 
-    <!-- FOOTER -->
+    <!-- Footer (Matching semenitwasted layout) -->
     <footer class="portfolio-footer">
       <div class="footer-left">
         <span class="footer-brand">semenitwasted</span>
@@ -307,57 +1024,36 @@
       <div class="footer-platforms" aria-label="Platform links">
         <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="LinkedIn">
-          <img src="../assets/linkedin.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome">
+          <img src="../assets/linkedin.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
         </a>
         <a href="https://stock.adobe.com/contributor/207802543/dicky" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="Adobe Stock">
-          <img src="../assets/adobe-stock.svg" alt="" width="24" height="24" class="footer-platform-icon">
+          <img src="../assets/adobe-stock.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
         </a>
         <a href="https://www.canva.com/p/gambar-reion" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="Canva">
-          <img src="../assets/canva.svg" alt="" width="24" height="24" class="footer-platform-icon">
+          <img src="../assets/canva.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
         </a>
         <a href="https://thenounproject.com/creator/ReionDesign/" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="The Noun Project">
-          <img src="../assets/noun-project.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome">
+          <img src="../assets/noun-project.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
         </a>
         <a href="https://www.flaticon.com/authors/reion" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="Flaticon">
-          <img src="../assets/flaticon.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome">
+          <img src="../assets/flaticon.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
         </a>
       </div>
     </footer>
 
   </div>
 
+  <!-- Reading Progress Script -->
   <script>
-    const copyBtn = document.getElementById('copyRssBtn');
-    const copyText = document.getElementById('copyRssText');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const feedUrl = 'https://semenitwasted.web.id/rss.xml';
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(feedUrl);
-          } else {
-            const input = document.createElement('input');
-            input.value = feedUrl;
-            document.body.appendChild(input);
-            input.select();
-            document.execCommand('copy');
-            document.body.removeChild(input);
-          }
-          if (copyText) copyText.textContent = 'Copied!';
-          setTimeout(() => {
-            if (copyText) copyText.textContent = 'Salin RSS URL';
-          }, 2200);
-        } catch (e) {
-          console.error(e);
-        }
-      });
-    }
-
-    // Scroll reading progress listener
     window.addEventListener('scroll', () => {
       const bar = document.getElementById('readingProgressBar');
       if (!bar) return;

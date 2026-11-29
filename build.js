@@ -214,7 +214,7 @@ function buildBlogSubpageHtml({ pageNumber, totalPages, pagePosts, totalPosts, c
   const endIdx = Math.min(pageNumber * POSTS_PER_PAGE, totalPosts);
   const pageTitle = `Blog &amp; Thoughts Halaman ${pageNumber} | semenitwasted`;
   const pageTitlePlain = `Blog & Thoughts Halaman ${pageNumber} | semenitwasted`;
-  const pageDesc = `Arsip catatan digital halaman ${pageNumber} dari ${totalPages} yang merangkum eksplorasi antarmuka, rekayasa frontend, keamanan web, dan refleksi berkala oleh I Putu Dicky Adi Pranatha.`;
+  const pageDesc = `Arsip catatan digital halaman ${pageNumber} dari ${totalPages} seputar desain antarmuka, rekayasa frontend, keamanan web, dan refleksi berkarya.`;
 
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -463,23 +463,23 @@ ${paginationHtml}
       <div class="footer-platforms" aria-label="Platform links">
         <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="LinkedIn">
-          <img src="../../../assets/linkedin.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome">
+          <img src="../../../assets/linkedin.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
         </a>
         <a href="https://stock.adobe.com/contributor/207802543/dicky" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="Adobe Stock">
-          <img src="../../../assets/adobe-stock.svg" alt="" width="24" height="24" class="footer-platform-icon">
+          <img src="../../../assets/adobe-stock.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy" decoding="async">
         </a>
         <a href="https://www.canva.com/p/gambar-reion" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="Canva">
-          <img src="../../../assets/canva.svg" alt="" width="24" height="24" class="footer-platform-icon">
+          <img src="../../../assets/canva.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy" decoding="async">
         </a>
         <a href="https://thenounproject.com/creator/ReionDesign/" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="The Noun Project">
-          <img src="../../../assets/noun-project.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome">
+          <img src="../../../assets/noun-project.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
         </a>
         <a href="https://www.flaticon.com/authors/reion" target="_blank" rel="noopener noreferrer"
           class="footer-platform-card" aria-label="Flaticon">
-          <img src="../../../assets/flaticon.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome">
+          <img src="../../../assets/flaticon.svg" alt="" width="24" height="24" class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
         </a>
       </div>
     </footer>
@@ -569,11 +569,44 @@ function generateBlogPagination(publishedPosts, predefinedCategories) {
   console.log(`[OK] Generated static blog pagination (${totalPosts} posts across ${totalPages} pages, ${POSTS_PER_PAGE}/page)`);
 }
 
+function isIndexableBlogPost(post) {
+  if (!post || !post.slug || post.slug === 'coming-soon') return false;
+  const filePath = path.join(__dirname, 'blog', `${post.slug}.html`);
+  if (!fs.existsSync(filePath)) return false;
+  const html = fs.readFileSync(filePath, 'utf8');
+  if (/name=["']robots["'][^>]*noindex/i.test(html)) return false;
+  if (/post-coming-soon-card|Draft Sedang Ditulis|ESSAY IN PROGRESS/i.test(html)) return false;
+  return true;
+}
+
+const PERSON_EEAT_PROFILE = {
+  email: 'mailto:semenitwasted@gmail.com',
+  homeLocation: {
+    '@type': 'Place',
+    name: 'Bali, Indonesia'
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'ITB STIKOM Bali'
+  },
+  knowsAbout: [
+    'UI/UX Design',
+    'Design Systems',
+    'Usability Testing',
+    'Product Support',
+    'Customer Support',
+    'Frontend Development',
+    'Web Accessibility',
+    'Vector Icon Design'
+  ]
+};
+
 // ---------------------------------------------------------------------------
 // 1. Auto-generate sitemap.xml dari halaman inti & repositori blog-data.js
 // ---------------------------------------------------------------------------
 function generateSitemap(publishedPosts) {
-  const latestPostDate = publishedPosts.reduce((max, p) => (p.date && p.date > max ? p.date : max), '2026-11-16');
+  const indexablePosts = publishedPosts.filter(isIndexableBlogPost);
+  const latestPostDate = indexablePosts.reduce((max, p) => (p.date && p.date > max ? p.date : max), '2026-11-16');
 
   const staticPages = [
     { loc: `${SITE_ORIGIN}/`, lastmod: latestPostDate, changefreq: 'weekly', priority: '1.0' },
@@ -586,7 +619,7 @@ function generateSitemap(publishedPosts) {
     { loc: `${SITE_ORIGIN}/portfolio/eksperimen%201/`, lastmod: '2026-10-25', changefreq: 'monthly', priority: '0.7' }
   ];
 
-  const blogEntries = publishedPosts.map(post => ({
+  const blogEntries = indexablePosts.map(post => ({
     loc: `${SITE_ORIGIN}/blog/${encodeURI(post.slug)}`,
     lastmod: post.date || latestPostDate,
     changefreq: 'monthly',
@@ -617,10 +650,11 @@ function generateSitemap(publishedPosts) {
 // 2. Auto-generate rss.xml (RSS 2.0 Feed) dari blog-data.js
 // ---------------------------------------------------------------------------
 function generateRssFeed(publishedPosts) {
-  const latestDate = publishedPosts[0]?.date ? new Date(`${publishedPosts[0].date}T08:00:00+08:00`) : new Date();
+  const indexablePosts = publishedPosts.filter(isIndexableBlogPost);
+  const latestDate = indexablePosts[0]?.date ? new Date(`${indexablePosts[0].date}T08:00:00+08:00`) : new Date();
   const lastBuildDate = latestDate.toUTCString();
 
-  const itemsXml = publishedPosts.map(post => {
+  const itemsXml = indexablePosts.map(post => {
     const link = `${SITE_ORIGIN}/blog/${encodeURI(post.slug)}`;
     const pubDate = post.date ? new Date(`${post.date}T08:00:00+08:00`).toUTCString() : lastBuildDate;
     const category = post.categoryLabel || post.category || 'Blog';
@@ -653,7 +687,7 @@ function generateRssFeed(publishedPosts) {
   ].join('\n');
 
   fs.writeFileSync(path.join(__dirname, 'rss.xml'), rssXml, 'utf8');
-  console.log(`[OK] Generated rss.xml (${publishedPosts.length} items)`);
+  console.log(`[OK] Generated rss.xml (${indexablePosts.length} items)`);
 }
 
 // ---------------------------------------------------------------------------
@@ -747,11 +781,17 @@ function enhanceBlogPosts(publishedPosts) {
     let html = fs.readFileSync(filePath, 'utf8');
     const originalHtml = html;
 
-    // 4a. Ensure RSS autodiscovery link in <head>
+    // 4a. Ensure RSS autodiscovery link & og:site_name in <head>
     if (!/type="application\/rss\+xml"/i.test(html)) {
       html = html.replace(
         /(<link\s+rel="canonical"[^>]*>)/i,
         '$1\n  <link rel="alternate" type="application/rss+xml" title="semenitwasted Blog RSS Feed"\n    href="https://semenitwasted.web.id/rss.xml">'
+      );
+    }
+    if (!/<meta\b[^>]*property=["']og:site_name["']/i.test(html)) {
+      html = html.replace(
+        /(<meta\b[^>]*property=["']og:type["'][^>]*>)/i,
+        '$1\n  <meta property="og:site_name" content="semenitwasted">'
       );
     }
 
@@ -831,7 +871,7 @@ function enhanceBlogPosts(publishedPosts) {
 
     // 4e. Inject / refresh Same-Category Related Articles right before <nav class="post-navigator">
     const sameCategory = publishedPosts
-      .filter(p => p.slug !== post.slug && p.category === post.category)
+      .filter(p => p.slug !== post.slug && p.category === post.category && isIndexableBlogPost(p))
       .slice(0, 3);
 
     if (sameCategory.length > 0 && /<nav\s+class="post-navigator"/i.test(html)) {
@@ -861,6 +901,69 @@ function enhanceBlogPosts(publishedPosts) {
         html = html.replace(
           /([ \t]*<!-- Next & Prev Navigation -->\s*\r?\n)?([ \t]*<nav\s+class="post-navigator")/i,
           `${relatedMarkup}\n\n$1$2`
+        );
+      }
+    }
+
+    // 4f. Upgrade author byline to rel="author" link pointing to /about (E-E-A-T)
+    html = html.replace(
+      /<span>Oleh <strong>I Putu Dicky Adi Pranatha<\/strong><\/span>/g,
+      '<span>Oleh <a href="/about" rel="author" class="post-author-link"><strong>I Putu Dicky Adi Pranatha</strong></a></span>'
+    );
+
+    // 4g. Enrich #person JSON-LD node with knowsAbout, alumniOf, homeLocation, email (E-E-A-T)
+    html = html.replace(/(<script[^>]+application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, open, jsonBody, close) => {
+      try {
+        const parsed = JSON.parse(jsonBody);
+        const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        let changed = false;
+        for (const node of nodes) {
+          if (node && node['@type'] === 'Person' && /#person$/.test(String(node['@id'] || ''))) {
+            for (const [k, v] of Object.entries(PERSON_EEAT_PROFILE)) {
+              if (!node[k]) {
+                node[k] = v;
+                changed = true;
+              }
+            }
+          }
+        }
+        if (changed) {
+          const indented = JSON.stringify(parsed, null, 2).split('\n').map(l => '  ' + l).join('\n');
+          return `${open}\n${indented}\n  ${close}`;
+        }
+      } catch (_) {}
+      return m;
+    });
+
+    // 4h. Inject / refresh Author Bio Box right after </article> on full published posts (E-E-A-T)
+    if (isIndexableBlogPost(post) && /<\/article>/i.test(html)) {
+      const authorBoxMarkup = [
+        '      <!-- AUTO_AUTHOR_START -->',
+        '      <aside class="post-author-card" aria-label="Tentang Penulis">',
+        '        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">',
+        '        <div class="post-author-body">',
+        '          <span class="post-author-eyebrow">Tentang Penulis</span>',
+        '          <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>',
+        '          <p class="post-author-bio">Praktisi Product &amp; Customer Support serta UI/UX Designer berbasis di Bali (S1 Teknologi Informasi, ITB STIKOM Bali). Berpengalaman sejak 2015 menangani dukungan teknis, implementasi produk, serta merancang sistem desain dan antarmuka web di semenitwasted.</p>',
+        '          <div class="post-author-actions">',
+        '            <a href="/about" class="post-author-btn">Profil &amp; Pengalaman</a>',
+        '            <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer" class="post-author-btn">LinkedIn</a>',
+        '            <a href="/contact" class="post-author-btn">Diskusi</a>',
+        '          </div>',
+        '        </div>',
+        '      </aside>',
+        '      <!-- AUTO_AUTHOR_END -->'
+      ].join('\n');
+
+      if (/<!-- AUTO_AUTHOR_START -->[\s\S]*?<!-- AUTO_AUTHOR_END -->/.test(html)) {
+        html = html.replace(
+          /[ \t]*<!-- AUTO_AUTHOR_START -->[\s\S]*?<!-- AUTO_AUTHOR_END -->/,
+          authorBoxMarkup
+        );
+      } else {
+        html = html.replace(
+          /(<\/article>)/i,
+          `$1\n\n${authorBoxMarkup}`
         );
       }
     }
