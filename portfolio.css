@@ -1376,6 +1376,30 @@ body {
   margin-bottom: 16px;
 }
 
+.about-bullet-list {
+  margin-top: 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.about-card-note {
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+.project-highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-highlight-card .section-label,
+.project-highlight-card h3 {
+  margin-bottom: 0;
+}
+
 .certifications-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1408,6 +1432,12 @@ body {
   border: 1px solid var(--border);
   padding: 4px 10px;
   border-radius: var(--radius-pill);
+}
+
+.certification-credential-meta {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .certification-card h3 {
