@@ -39,6 +39,7 @@ Periksa struktur HTML atau Markdown dan pastikan hal-hal berikut:
 Cari dan perbaiki pola tulisan khas AI berikut:
 
 * **Hapus pembuka ala buku teks:** Hindari pembuka generik seperti *"Fenomena X di tengah masyarakat modern sering kali bermula dari..."*. Mulai dari masalah nyata, situasi yang mudah dikenali, pertanyaan yang relevan, atau konteks yang langsung mengarah ke pokok bahasan. Jangan membuat cerita personal palsu hanya agar pembuka lebih menarik.
+* **Uji ucap alami & anti-kalke kolokasi (baca `.agents/skills/bahasa-indonesia/references/core.md`):** Setiap mengaudit artikel berbahasa Indonesia—terutama `<title>`, `<h1>`, subjudul (`<h2>`/`<h3>`), TL;DR, dan paragraf pembuka—terapkan aturan anti-kalke dari `.agents/skills/bahasa-indonesia/references/core.md`. Tangkap dan ganti frasa kolokasi hasil terjemahan harfiah bahasa Inggris yang tidak pernah diucapkan penutur Indonesia sehari-hari (mis. *"pikiran panik"* dari *panicked mind* → *"saat kita panik"* atau *"orang yang panik"*), serta pangkas pengulangan kata tanya ganda dalam satu judul (mis. *"Kenapa ... dan Mengapa ..."*). Ukurannya sederhana: apakah frasa itu wajar diucapkan secara lisan oleh orang Indonesia?
 * **Perbaiki *translationese* & padanan bahasa Indonesia yang kaku/kurang familiar:** Gunakan istilah yang benar-benar akrab dipakai pembaca dan praktisi Indonesia sehari-hari (`technical_terms: repo-natural`), bukan terjemahan kamus yang terdengar asing di percakapan nyata. Contoh wajib:
   * *Tetikus* → `mouse`.
   * *Papan ketik / papan ketik virtual* → `keyboard` / `keyboard layar HP`.
@@ -222,6 +223,7 @@ Gunakan checklist ini sebagai pemeriksaan akhir. Tandai hanya yang benar-benar s
 - [ ] Tanggal terlihat konsisten dengan `datePublished`/`dateModified`; `dateModified` hanya berubah karena perubahan substantif.
 - [ ] Tidak ada FAQ/HowTo atau halaman varian massal yang ditambahkan hanya demi rich result atau AI search.
 - [ ] Tidak ada manipulasi tombol Kembali atau interstitial yang menutupi konten, termasuk dari skrip pihak ketiga.
+- [ ] Judul, `<h1>`, subjudul, dan pembuka lolos uji ucap alami (tanpa kalke kolokasi seperti *"pikiran panik"* atau kata tanya ganda).
 - [ ] Ejaan dan kata baku sesuai EYD V/KBBI tanpa mengubah istilah khas situs.
 - [ ] Penanda `[PERLU RUJUKAN]`/`[PERLU DATA]` yang tersisa sudah diselesaikan atau dilaporkan.
 - [ ] Tautan afiliasi/sponsor berlabel dan memakai atribut `rel` yang sesuai.

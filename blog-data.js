@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-34',
+      slug: 'penipuan-deepfake-suara-dan-celah-liveness-check',
+      title: 'Kenapa Deepfake Suara Mudah Mengecoh Saat Kita Panik, dan Liveness Check Tetap Bobol',
+      date: '2026-11-30',
+      formattedDate: '30 November 2026',
+      readingTime: '13 min read',
+      category: 'product-support',
+      categoryLabel: 'Product & Support',
+      tags: ['Deepfake Scam', 'Liveness Check', 'Security by Design', 'Product Support', 'Pemula'],
+      featured: false,
+      excerpt: 'Suara orang terdekat bisa dikloning AI dari video pendek, sementara liveness check ditembus kamera virtual. Simak cara bertahan dan prinsip Security by Design.',
+      contentUrl: '/blog/penipuan-deepfake-suara-dan-celah-liveness-check',
+      coverImage: '',
+      coverAlt: 'Selenia berdiri waspada di gerbang pos pemeriksaan desa blok voxel bergaya Minecraft sambil memegang perisai gembok dan memeriksa diagram jalur kamera, sementara di balik dinding batu terdapat penyusup yang menancapkan kabel gelap bercahaya ungu langsung ke belakang panel verifikasi wajah untuk memotong jalur lensa kamera, dan kucingnya menekan tuas jeda ungu di dekat panel untuk menahan persetujuan otomatis.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-33',
       slug: 'mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya',
       title: 'MCP Adalah Colokan Universal AI yang Mengubah Alur Figma ke Kode tapi Membawa Risiko Keamanan Baru',

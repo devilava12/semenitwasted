@@ -491,15 +491,22 @@ body {
 
 .hero-inner {
   position: relative;
-  background-color: var(--card-bg);
+  background-color: #FCFAFD;
 }
 
 .card-hero-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   border-radius: var(--card-radius);
   display: block;
+  opacity: 0.76;
+  transition: opacity 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-center-hero:hover .card-hero-img {
+  opacity: 0.9;
 }
 
 .shimmer-effect {
@@ -573,10 +580,13 @@ button.bento-item {
   height: auto;
   border-radius: var(--card-radius);
   display: block;
+  opacity: 0.76;
 }
 
 .bento-hero .bento-card {
-  padding: 10px;
+  background-color: #FCFAFD;
+  padding: 0;
+  overflow: hidden;
   justify-content: center;
 }
 
