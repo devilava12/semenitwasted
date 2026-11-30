@@ -291,9 +291,9 @@
         </summary>
         <nav aria-label="Daftar isi artikel">
           <ol class="post-toc-list">
-            <li><a href="#dari-potongan-video-singkat-ke-panggilan-panik-yang-mematikan-logika">Dari Potongan Video Singkat ke Panggilan Panik yang Mematikan Logika</a></li>
+            <li><a href="#dari-potongan-video-singkat-ke-panggilan-panik-yang-mematikan-logika">Dari Potongan Video Singkat ke Telepon Darurat yang Mematikan Logika</a></li>
             <li><a href="#celah-di-balik-verifikasi-wajah-dan-mengapa-liveness-check-gagal-menahan-kamera-virtual">Celah di Balik Verifikasi Wajah dan Mengapa Liveness Check Gagal Menahan Kamera Virtual</a></li>
-            <li><a href="#angka-kerugian-di-indonesia-dan-mengapa-korban-baru-menyadari-terlambat">Angka Kerugian di Indonesia dan Mengapa Korban Baru Menyadari Terlambat</a></li>
+            <li><a href="#angka-kerugian-di-indonesia-dan-mengapa-korban-baru-menyadari-terlambat">Angka Kerugian di Indonesia dan Mengapa Korban Baru Menyadarinya Saat Terlambat</a></li>
             <li><a href="#pertahanan-pengguna-dan-prinsip-security-by-design-untuk-perancang-produk">Pertahanan Pengguna dan Prinsip Security by Design untuk Perancang Produk</a></li>
             <li><a href="#memilih-lapisan-verifikasi-yang-tepat-dan-membentuk-kebiasaan-baru-hari-ini">Memilih Lapisan Verifikasi yang Tepat dan Membentuk Kebiasaan Baru Hari Ini</a></li>
           </ol>
@@ -304,25 +304,25 @@
       <!-- Article Body -->
       <article class="post-prose">
         <p>
-          <strong>Penipuan <em>deepfake</em> suara berhasil mengecoh korban karena skenario darurat melumpuhkan pikiran kritis sebelum pendengar sempat menyadari keanehan audionya, sementara <em>liveness check</em> (pemeriksaan keaktifan wajah) tetap bobol karena penyerang menyuntikkan video AI langsung ke jalur data di belakang lensa kamera. Kedua celah ini membuktikan bahwa suara akrab serta swafoto dan gerak wajah saja tidak lagi aman dipakai sebagai bukti otorisasi.</strong>
+          <strong>Penipuan <em>deepfake</em> suara berhasil mengecoh korban karena skenario darurat melumpuhkan nalar kritis sebelum pendengar sempat menyadari keanehan audionya, sementara <em>liveness check</em> (pemeriksaan keaktifan wajah) tetap bobol karena penyerang menyuntikkan video AI langsung ke jalur data di belakang lensa kamera. Kedua celah ini membuktikan bahwa suara akrab serta foto selfie dan gerak wajah saja tidak lagi aman dipakai sebagai bukti otorisasi.</strong>
         </p>
 
         <p>
-          Selama puluhan tahun, kita bergantung pada dua jangkar kepercayaan: mendengar suara orang terdekat lewat telepon dan melihat wajah seseorang berkedip di depan kamera verifikasi aplikasi. Sekarang, kedua jangkar itu sama-sama rapuh. Penipu tidak lagi membutuhkan studio rekaman atau peniru suara profesional, tetapi hanya potongan video singkat dari media sosial untuk menyusun ucapan palsu sesuai naskah mereka.
+          Selama puluhan tahun, kita bergantung pada dua patokan kepercayaan: mendengar suara orang terdekat lewat telepon dan melihat wajah seseorang berkedip di depan kamera verifikasi aplikasi. Sekarang, kedua patokan itu sama-sama rapuh. Penipu tidak lagi membutuhkan studio rekaman atau peniru suara profesional, tetapi hanya potongan video singkat dari media sosial untuk menyusun ucapan palsu sesuai naskah mereka.
         </p>
 
         <p>
           Jika kamu masih menganggap suara keluarga atau atasan di telepon sebagai perintah sah, risiko kehilangan tabungan dan data kerja terbuka dalam hitungan menit. Masalah serupa mengintai tim produk yang merasa aplikasi mereka aman hanya karena meminta pengguna mengangguk di layar pendaftaran. Kita akan membedah cara kerja kloning suara AI, melihat celah di balik pemeriksaan kamera, meninjau data penipuan di Indonesia, lalu menyusun langkah pertahanan bagi individu dan perancang produk.
         </p>
 
-        <h2 id="dari-potongan-video-singkat-ke-panggilan-panik-yang-mematikan-logika">Dari Potongan Video Singkat ke Panggilan Panik yang Mematikan Logika</h2>
+        <h2 id="dari-potongan-video-singkat-ke-panggilan-panik-yang-mematikan-logika">Dari Potongan Video Singkat ke Telepon Darurat yang Mematikan Logika</h2>
 
         <p>
           Banyak orang masih mengira pemalsuan suara membutuhkan rekaman panjang berjam-jam. Anggapan itu keliru. Model kloning suara modern mampu memetakan karakter vokal seseorang dari klip audio pendek yang diambil begitu saja dari internet.
         </p>
 
         <p>
-          Bahan bakunya tersedia bebas di ruang publik: unggahan video pendek di Instagram, rekaman webinar di YouTube, pesan suara (<em>voice note</em>) di grup obrolan, hingga rekaman salam <em>voicemail</em>. Penyerang memotong klip itu lalu melatih generator suara tanpa sepengetahuan pemilik aslinya.
+          Bahan bakunya tersedia bebas di ruang publik: unggahan video pendek di Instagram, rekaman webinar di YouTube, pesan suara (<em>voice note</em>) di grup chat, hingga rekaman salam <em>voicemail</em>. Penyerang memotong klip itu lalu melatih generator suara tanpa sepengetahuan pemilik aslinya.
         </p>
 
         <h3>Cara Kerja Kloning Suara AI dengan Bahasa Sederhana</h3>
@@ -350,7 +350,7 @@
         </p>
 
         <p>
-          Di dunia kerja, pola yang sama menyasar staf keuangan lewat <em>executive impersonation</em> (penyamaran pimpinan). Lembar informasi keamanan siber dari CISA, NSA, dan FBI tertanggal 12 September 2023 mencatat bahwa pelaku menyamar sebagai eksekutif lewat rekayasa suara atau video dalam skema rekayasa sosial untuk memicu transfer dana mendesak maupun pemberian akses tanpa melewati verifikasi normal. Celah terkuat penipuan suara bukanlah kecanggihan audionya, melainkan tekanan waktu dan rasa takut membantah atasan.
+          Di dunia kerja, pola yang sama menyasar staf keuangan lewat <em>executive impersonation</em> (penyamaran pimpinan). Lembar informasi keamanan siber dari CISA, NSA, dan FBI tertanggal 12 September 2023 mencatat bahwa pelaku menyamar sebagai eksekutif lewat rekayasa suara atau video dalam skema rekayasa sosial untuk memicu transfer dana mendesak maupun pemberian akses tanpa melewati verifikasi normal. Senjata terampuh penipuan suara bukanlah kecanggihan audionya, melainkan tekanan waktu dan rasa takut membantah atasan.
         </p>
 
         <h2 id="celah-di-balik-verifikasi-wajah-dan-mengapa-liveness-check-gagal-menahan-kamera-virtual">Celah di Balik Verifikasi Wajah dan Mengapa Liveness Check Gagal Menahan Kamera Virtual</h2>
@@ -383,7 +383,7 @@
         </p>
 
         <p>
-          Sebaliknya, pada <strong>serangan injeksi digital</strong> (<em>injection attack</em>), penyerang sama sekali tidak mengarahkan kamera ke wajah atau topeng apa pun. Mereka memotong jalur antara sensor kamera dan aplikasi memakai kamera virtual perangkat lunak, emulator ponsel termodifikasi, atau penyisip aliran video AI secara <em>real-time</em>. <strong>Batas analogi pos pemeriksaan ini:</strong> di dunia nyata, memotong kabel di balik tembok membutuhkan perusakan fisik, sedangkan pada komputer atau <em>browser</em> tanpa verifikasi keaslian perangkat keras, mengganti input kamera menjadi umpan video virtual bisa dilakukan tanpa membongkar perangkat sama sekali lewat pengaturan perangkat lunak.
+          Sebaliknya, pada <strong>serangan injeksi digital</strong> (<em>injection attack</em>), penyerang sama sekali tidak mengarahkan kamera ke wajah atau topeng apa pun. Mereka memotong jalur antara sensor kamera dan aplikasi memakai kamera virtual perangkat lunak, emulator ponsel termodifikasi, atau penyisip aliran video AI secara <em>real-time</em>. <strong>Batas analogi pos pemeriksaan ini:</strong> di dunia nyata, memotong kabel di balik tembok membutuhkan perusakan fisik, sedangkan pada komputer atau <em>browser</em> tanpa verifikasi keaslian perangkat keras, mengganti input kamera menjadi aliran video virtual bisa dilakukan tanpa membongkar perangkat sama sekali lewat pengaturan perangkat lunak.
         </p>
 
         <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
@@ -422,27 +422,27 @@
         </div>
 
         <p>
-          Evaluasi NIST FATE PAD (yang mengacu pada metrik standar ISO/IEC 30107-3) mengukur kinerja sistem lewat dua metrik yang saling tarik-menarik: <code>APCER</code> (rasio serangan palsu yang lolos dianggap sah) dan <code>BPCER</code> (rasio pengguna sah yang keliru ditolak). Saat tim produk menurunkan ketelitian agar pengguna asli tidak frustrasi gagal swafoto berulang kali, angka <code>APCER</code> ikut naik. Masalahnya, uji PAD fisik hanya mencari jejak layar atau kertas di depan lensa, sedangkan aliran piksel injeksi digital tidak melewati lensa sehingga tidak memiliki pantulan kaca layar kedua untuk dideteksi.
+          Evaluasi NIST FATE PAD (yang mengacu pada metrik standar ISO/IEC 30107-3) mengukur kinerja sistem lewat dua metrik yang saling tarik-menarik: <code>APCER</code> (rasio serangan palsu yang lolos dianggap sah) dan <code>BPCER</code> (rasio pengguna sah yang keliru ditolak). Saat tim produk menurunkan ketelitian agar pengguna asli tidak frustrasi gagal selfie berulang kali, angka <code>APCER</code> ikut naik. Masalahnya, uji PAD fisik hanya mencari jejak layar atau kertas di depan lensa, sedangkan aliran piksel injeksi digital tidak melewati lensa sehingga tidak memiliki pantulan kaca layar kedua untuk dideteksi.
         </p>
 
         <h3>Kapan Verifikasi Suara dan Wajah Tunggal Tidak Lagi Aman Dipakai</h3>
 
         <p>
-          Memakai suara atau swafoto sekali lewat sebagai gerbang persetujuan tunggal merupakan keputusan buruk pada empat kondisi berikut:
+          Memakai suara atau selfie sekali lewat sebagai gerbang persetujuan tunggal merupakan keputusan buruk pada empat kondisi berikut:
         </p>
 
         <ul>
-          <li><strong>Transfer bernilai besar atau kenaikan limit mendadak:</strong> Pemindaian wajah tunggal di komputer desktop tanpa verifikasi keaslian perangkat keras kamera rentan ditembus umpan kamera virtual.</li>
+          <li><strong>Transfer bernilai besar atau kenaikan limit mendadak:</strong> Pemindaian wajah tunggal di komputer desktop tanpa verifikasi keaslian perangkat keras kamera rentan ditembus input kamera virtual.</li>
           <li><strong>Pemulihan akun dan penggantian kontak utama:</strong> Mengizinkan perubahan nomor ponsel, email, atau pencabutan autentikasi dua faktor bermodal rekaman suara ke tim <em>support</em> membuka celah pengambilalihan akun penuh.</li>
           <li><strong>Instruksi pengecualian prosedur dari pimpinan:</strong> Perintah memindahkan dana atau mengirim data sensitif lewat telepon mendesak tidak boleh disetujui berdasarkan kemiripan suara.</li>
-          <li><strong>Sesi <em>browser</em> desktop terbuka:</strong> Pengguna memegang kendali penuh atas <em>driver</em> perangkat lunak di sistem operasi mereka, sehingga jaminan keaslian sensor jauh lebih lemah dibanding aplikasi seluler yang mengunci jalur kamera sistem.</li>
+          <li><strong>Sesi <em>browser</em> desktop terbuka:</strong> Pengguna memegang kendali penuh atas <em>driver</em> perangkat lunak di sistem operasi mereka, sehingga jaminan keaslian sensor jauh lebih lemah dibanding aplikasi mobile yang mengunci jalur kamera sistem.</li>
         </ul>
 
         <p>
           Mengandalkan satu faktor biometrik di keempat skenario itu sama seperti memasang gembok baja pada pintu pagar, tetapi membiarkan tembok samping setinggi betis. Penyerang melangkah melewati celah arsitektur tanpa menyentuh gemboknya.
         </p>
 
-        <h2 id="angka-kerugian-di-indonesia-dan-mengapa-korban-baru-menyadari-terlambat">Angka Kerugian di Indonesia dan Mengapa Korban Baru Menyadari Terlambat</h2>
+        <h2 id="angka-kerugian-di-indonesia-dan-mengapa-korban-baru-menyadari-terlambat">Angka Kerugian di Indonesia dan Mengapa Korban Baru Menyadarinya Saat Terlambat</h2>
 
         <p>
           Ancaman manipulasi suara dan identitas bukan lagi cerita uji coba di luar negeri. Di Indonesia, gelombang penipuan digital sudah mencetak kerugian triliunan rupiah dan mengubah pola pengawasan sektor keuangan serta infrastruktur digital.
@@ -462,7 +462,7 @@
           Bagi masyarakat, batas verifikasi paling mendasar ada pada kanal pengaduan. Laporan penipuan sektor keuangan resmi di Indonesia hanya dilayani lewat portal <code>iasc.ojk.go.id</code> dan Kontak OJK <code>157</code>, bukan akun media sosial pribadi yang menawarkan jasa pemulihan dana. Gambaran lebih lengkap tentang alur pelaporan dana nasabah juga dibahas dalam ulasan <a href="/blog/bank-diretas-dan-nasib-uang-nasabah-indonesia">nasib uang nasabah dan mekanisme pelaporan insiden keuangan di Indonesia</a>.
         </p>
 
-        <h3>Gesekan Nyata Saat Korban dan Tim Support Menangani Insiden</h3>
+        <h3>Kendala Nyata Saat Korban dan Tim Support Menangani Insiden</h3>
 
         <p>
           Besarnya kerugian sering berawal dari hilangnya menit-menit awal setelah transfer terkirim. Korban suara kloning baru menyadari penipuan setelah emosi mereda, ketika mereka menelepon nomor asli kerabatnya dan mendapati yang bersangkutan berada dalam kondisi aman.
@@ -473,7 +473,7 @@
         </p>
 
         <p>
-          Ketegangan operasional ini menandakan betapa krusialnya desain alur bantuan saat situasi darurat. Persoalan serupa diurai dalam artikel tentang <a href="/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan">merancang antarmuka dari kacamata dukungan pelanggan saat pengguna panik</a>. Ketika sistem hanya mengoptimalkan kecepatan tanpa jeda pengaman, beban pemulihan jatuh sepenuhnya ke korban.
+          Dilema di lapangan ini menandakan betapa krusialnya desain alur bantuan saat situasi darurat. Persoalan serupa diurai dalam artikel tentang <a href="/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan">merancang antarmuka dari kacamata dukungan pelanggan saat pengguna panik</a>. Ketika sistem hanya mengoptimalkan kecepatan tanpa jeda pengaman, beban pemulihan jatuh sepenuhnya ke korban.
         </p>
 
         <h2 id="pertahanan-pengguna-dan-prinsip-security-by-design-untuk-perancang-produk">Pertahanan Pengguna dan Prinsip Security by Design untuk Perancang Produk</h2>
@@ -526,23 +526,23 @@
             <tbody>
               <tr>
                 <td><strong>Masuk akun rutin di perangkat pribadi terdaftar</strong></td>
-                <td>Memaksa swafoto ulang tiap sesi hingga menaikkan <code>BPCER</code> dan mendorong pengguna mematikan pengaman.</td>
+                <td>Memaksa selfie ulang tiap sesi hingga menaikkan <code>BPCER</code> dan mendorong pengguna mematikan pengaman.</td>
                 <td>Pakai kunci kriptografis berbasis perangkat seperti <em>passkey</em> (FIDO2/WebAuthn).</td>
               </tr>
               <tr>
                 <td><strong>Pembukaan rekening atau verifikasi <em>e-KYC</em></strong></td>
                 <td>Hanya memeriksa kedipan mata di <em>browser</em> tanpa mendeteksi emulator atau kamera virtual.</td>
-                <td>Kunci jalur kamera aplikasi seluler resmi, jalankan <em>device attestation</em> (pembuktian keaslian perangkat), serta kombinasikan PAD dengan deteksi injeksi digital.</td>
+                <td>Kunci jalur kamera aplikasi mobile resmi, jalankan <em>device attestation</em> (pembuktian keaslian perangkat), serta kombinasikan PAD dengan deteksi injeksi digital.</td>
               </tr>
               <tr>
                 <td><strong>Transfer besar ke rekening tujuan baru</strong></td>
-                <td>Persetujuan instan sekali geser bermodal telepon atau swafoto tunggal.</td>
+                <td>Persetujuan instan sekali geser bermodal telepon atau verifikasi selfie tunggal.</td>
                 <td>Terapkan <em>cooldown timer</em>, tampilkan peringatan penipuan telepon aktif, dan minta konfirmasi <em>out-of-band</em>.</td>
               </tr>
               <tr>
                 <td><strong>Perubahan email, nomor HP, atau instruksi via telepon</strong></td>
                 <td>Agen <em>support</em> menyetujui perubahan hanya karena mengenali suara penelepon.</td>
-                <td>Tolak otorisasi berbasis suara manusia; wajibkan tantangan persetujuan kriptografis di aplikasi resmi.</td>
+                <td>Tolak otorisasi berbasis suara manusia; wajibkan konfirmasi persetujuan kriptografis (<em>challenge-response</em>) di aplikasi resmi.</td>
               </tr>
             </tbody>
           </table>
@@ -564,7 +564,7 @@
 
         <ul>
           <li><strong>Untuk diri sendiri dan keluarga:</strong> Sepakati satu <em>family safe word</em> hari ini secara tatap muka, kurangi unggahan rekaman suara jernih di akun terbuka, serta simpan nomor resmi bank dan Kontak OJK <code>157</code> di kontak ponsel agar tidak terjebak iklan nomor palsu saat darurat.</li>
-          <li><strong>Untuk tim produk dan pengembang:</strong> Audit alur pemulihan akun serta transfer besar minggu ini, periksa apakah <em>liveness check</em> masih berjalan tanpa deteksi kamera virtual, lalu sisipkan jeda konfirmasi berwaktu dan persetujuan lintas kanal sebelum transaksi bernilai tinggi diproses.</li>
+          <li><strong>Untuk tim produk dan pengembang:</strong> Audit alur pemulihan akun serta transfer besar minggu ini, periksa apakah <em>liveness check</em> masih berjalan tanpa deteksi kamera virtual, lalu sisipkan jeda waktu konfirmasi dan persetujuan lintas kanal sebelum transaksi bernilai tinggi diproses.</li>
         </ul>
 
         <h2 id="referensi">Referensi</h2>
@@ -592,7 +592,7 @@
 
       <!-- AUTO_AUTHOR_START -->
       <aside class="post-author-card" aria-label="Tentang Penulis">
-        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
         <div class="post-author-body">
           <span class="post-author-eyebrow">Tentang Penulis</span>
           <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>

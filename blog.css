@@ -1931,7 +1931,8 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--surface-soft, #F5F0F8);
+  object-position: center top;
+  background: #FCFAFD;
   border: 1px solid var(--border, #E4DCE9);
 }
 

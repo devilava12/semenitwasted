@@ -250,7 +250,7 @@
             "name": "Apakah semua tim produk wajib menerapkan All-Hands Support setiap minggu?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tidak selalu. Catatan operasional Help Scout menekankan bahwa Whole Company Support perlu jadwal fleksibel, penanggung jawab program, panduan pilah tiket yang terang, dan penyesuaian ritme saat perusahaan membesar. Di tim berkembang, rotasi penuh yang kaku berisiko memutus fokus kerja mendalam serta rawan keliru pada insiden keamanan atau tagihan kritis, sehingga sesi pilah tiket mingguan 30 sampai 45 menit atau Support Office Hours kerap lebih berkelanjutan."
+              "text": "Tidak selalu. Catatan operasional Help Scout menekankan bahwa Whole Company Support perlu jadwal fleksibel, penanggung jawab program, panduan pilah tiket yang jelas, dan penyesuaian ritme saat perusahaan membesar. Di tim berkembang, rotasi penuh yang kaku berisiko memutus fokus kerja mendalam serta rawan keliru pada insiden keamanan atau tagihan kritis, sehingga sesi pilah tiket mingguan 30 sampai 45 menit atau Support Office Hours kerap lebih berkelanjutan."
             }
           },
           {
@@ -324,13 +324,13 @@
         <span class="tldr-badge">TL;DR / Ringkasan Cepat</span>
         <ul class="tldr-list">
           <li><strong>Uji Desain pada Kondisi Panik, Bukan Hanya Layar Tenang:</strong> Kajian psikologi James
-            Easterbrook (1959) menjelaskan bahwa lonjakan tekanan emosi menyempitkan rentang isyarat yang sanggup
-            diproses perhatian manusia. Catatan kaki mungil dan ikon samar sering luput saat pengguna terdesak.</li>
+            Easterbrook (1959) menjelaskan bahwa lonjakan tekanan emosi menyempitkan fokus sehingga banyak petunjuk layar luput dari
+            perhatian manusia. Catatan kaki mungil dan ikon samar sering luput saat pengguna terdesak.</li>
           <li><strong>Perlakukan Tiket sebagai Radar Diagnostik, Bukan Daftar Pesanan Fitur:</strong> Mengubah keluhan
             berulang menjadi perbaikan alur memangkas beban bantuan, sedangkan menuruti setiap permintaan unik satu akun
             vokal justru melahirkan <em>Frankenstein UI</em> (layar penuh tambalan fitur) yang makin membingungkan.</li>
           <li><strong>Pilih Ritme Support-Driven UX yang Realistis:</strong> Rotasi penuh <em>All-Hands Support</em>
-            punya batas biaya fokus dan risiko insiden. Bagi banyak tim berkembang, sesi <em>triage</em> (pilah) tiket
+            menguras fokus kerja dan berisiko saat menangani insiden. Bagi banyak tim berkembang, sesi <em>triage</em> (pilah) tiket
             mingguan selama 30 sampai 45 menit bersama empat heuristik utama Jakob Nielsen lebih berkelanjutan.</li>
         </ul>
       </div>
@@ -373,7 +373,7 @@
         <p>
           <strong>Batas analogi ini penting dicatat sejak awal:</strong> di gedung fisik masih ada petugas keamanan,
           pengeras suara, dan petunjuk dinding permanen yang memandu langkah orang. Di layar aplikasi atau website,
-          pengguna sendirian menghadap layar kecil ponsel dan satu tombol kembali tanpa siapa pun di samping bahunya.
+          pengguna sendirian menghadap layar kecil ponsel dan satu tombol kembali tanpa ada siapa pun di sebelahnya.
         </p>
 
         <p>
@@ -406,8 +406,7 @@
         <h3>Jarak antara Layar Tenang di Figma dan Kondisi Nyata Saat Pengguna Tertekan</h3>
 
         <p>
-          Jurang antara tinjauan studio dan momen lahirnya tiket bantuan melampaui ukuran layar. Emosi, sinyal, kosakata
-          mental, dan rasa cemas ikut menentukan apakah tombol dipahami atau memicu salah pencet.
+          Jurang antara tinjauan studio dan momen lahirnya tiket bantuan melampaui ukuran layar. Emosi, sinyal, istilah yang mereka kenal sehari-hari, dan rasa cemas ikut menentukan apakah tombol dipahami atau memicu salah pencet.
         </p>
 
         <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
@@ -440,7 +439,7 @@
               <tr>
                 <td><strong>Toleransi terhadap Ambiguitas Status</strong></td>
                 <td>Peninjau paham proses berjalan di latar belakang dan sabar menunggu layar pindah.</td>
-                <td>Jeda dua detik tanpa umpan balik memicu klik berulang, muat ulang paksa, atau panik data hilang.
+                <td>Jeda dua detik tanpa umpan balik memicu klik berulang, <em>refresh</em> paksa, atau panik mengira datanya hilang.
                 </td>
               </tr>
             </tbody>
@@ -469,7 +468,7 @@
         <p>
           Ambil pola ilustratif yang rutin terjadi di lapangan: karyawan mengirim laporan kehadiran atau klaim biaya,
           atau pemilik UMKM merekap transaksi harian di <em>dashboard</em>. Tugas itu jarang dilakukan di meja sepi.
-          Tugas semacam ini dikerjakan menjelang batas jam potong (<em>cut-off</em>), di gudang bersinyal satu batang,
+          Tugas semacam ini dikerjakan menjelang batas waktu (<em>cut-off</em>), di gudang bersinyal satu batang,
           sambil menanggapi panggilan rekan kerja.
         </p>
 
@@ -566,7 +565,7 @@
 
         <ul>
           <li><strong>Bug server atau gangguan teknis murni:</strong> Antarmuka sudah memandu benar, tetapi
-            <em>backend</em> menolak permintaan, sinkronisasi tertunda, atau skrip gagal muat. Obatnya perbaikan kode
+            <em>backend</em> menolak permintaan, sinkronisasi tertunda, atau skrip gagal dimuat. Obatnya perbaikan kode
             dan infrastruktur ditambah pemberitahuan status yang jujur.</li>
           <li><strong>Salah paham istilah (<em>vocabulary mismatch</em>):</strong> Sistem bekerja sesuai spesifikasi,
             tetapi label memakai bahasa dapur internal. Pengguna mencari riwayat bayar, sementara menu menyebutnya
@@ -590,7 +589,7 @@
 
         <ol>
           <li><strong>Status proses bisu yang memicu klik ganda:</strong> Pengguna menekan tombol kirim lalu layar diam
-            dua detik tanpa indikator muat. Karena cemas belum tersimpan, mereka menekan tiga kali hingga tercipta data
+            dua detik tanpa indikator <em>loading</em>. Karena cemas belum tersimpan, mereka menekan tiga kali hingga tercipta data
             ganda atau tagihan bertumpuk.</li>
           <li><strong>Aksi berisiko tanpa jeda pengaman:</strong> Tombol hapus permanen atau batal pesanan ditaruh
             rapat di sebelah aksi rutin tanpa ringkasan konsekuensi. Satu ketukan meleset langsung berubah menjadi tiket
@@ -624,7 +623,7 @@
         <p>
           Agar <em>Support-Driven UX</em> bertahan jangka panjang, tim butuh saluran ringkas dari antrean tiket ke
           <em>backlog</em> (daftar antrean pekerjaan desain dan pengembangan) sekaligus disiplin menolak tambal sulam
-          panik.
+          yang terburu-buru.
         </p>
 
         <h3>Menghubungkan Catatan Meja Bantuan ke Backlog Desainer dan Developer</h3>
@@ -686,7 +685,7 @@
           <strong>Help Scout</strong>, perusahaan perangkat lunak layanan pelanggan yang lama menjalankan model ini,
           menjelaskan dalam catatan operasionalnya (<em>Inside Help Scout: How We Implement Whole Company Support</em>,
           2024) bahwa program ini tidak bisa disalin mentah-mentah. Agar berjalan sehat, tim butuh jadwal fleksibel,
-          penanggung jawab program, panduan pilah tiket yang terang, serta kesiapan mengubah ritme seiring perusahaan
+          penanggung jawab program, panduan pilah tiket yang jelas, serta kesiapan mengubah ritme seiring perusahaan
           membesar.
         </p>
 
@@ -767,7 +766,7 @@
               <tr>
                 <td><strong>Kebingungan status aksi</strong></td>
                 <td>Laporan kirim ganda, tombol dikira macet, atau tanya <em>"data saya sudah masuk belum?"</em></td>
-                <td>Tidak ada indikator muat, kunci klik ulang, maupun tanda konfirmasi permanen.</td>
+                <td>Tidak ada indikator <em>loading</em>, kunci klik ulang, maupun tanda konfirmasi permanen.</td>
                 <td>Kunci tombol saat memproses, tampilkan teks status aktif, dan beri konfirmasi berhasil.</td>
                 <td>Menyalahkan sinyal pengguna lewat balasan templat tanpa membenahi umpan balik layar.</td>
               </tr>
@@ -851,8 +850,8 @@
             ponsel, bayangkan kamu hanya punya sepuluh detik sebelum batas waktu habis, lalu jalankan alurnya sendiri.
             Catat titik tempat mata tersendat atau jari ragu menekan.</li>
           <li><strong>Eksekusi satu perbaikan kecil berdampak tinggi minggu ini (4 menit):</strong> Pilih satu friksi
-            terbanyak yang bisa dibereskan tanpa rombak struktur, misalnya mengganti label ambigu, menambah status muat
-            tombol, atau memindahkan aturan format input tepat di bawah kolom. Catat tanggal rilisnya lalu pantau apakah
+            terbanyak yang bisa dibereskan tanpa rombak struktur, misalnya mengganti label ambigu, menambah status <em>loading</em>
+            pada tombol, atau memindahkan aturan format input tepat di bawah kolom. Catat tanggal rilisnya lalu pantau apakah
             keluhan serupa turun pekan depan.</li>
         </ol>
 
@@ -887,7 +886,7 @@
 
       <!-- AUTO_AUTHOR_START -->
       <aside class="post-author-card" aria-label="Tentang Penulis">
-        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
         <div class="post-author-body">
           <span class="post-author-eyebrow">Tentang Penulis</span>
           <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>

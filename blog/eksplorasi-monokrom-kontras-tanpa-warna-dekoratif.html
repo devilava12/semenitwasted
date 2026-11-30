@@ -328,7 +328,7 @@
         <ul class="tldr-list">
           <li><strong>Pangkas Warna Dekoratif, Kunci Empat Penopang Struktur:</strong> Halaman web berantakan karena
             hierarki visualnya rapuh. Bangun keterbacaan lewat tangga luminans WCAG 2.2 (<code>4.5:1</code> teks normal,
-            <code>3:1</code> kontrol UI), skala tipografi cair <code>clamp()</code> dengan batas <code>65ch</code>,
+            <code>3:1</code> kontrol UI), skala tipografi adaptif (<em>fluid typography</em>) <code>clamp()</code> dengan batas <code>65ch</code>,
             ritme spasi genap berbasis kedekatan <em>Gestalt</em>, serta pemisahan permukaan yang terukur.</li>
           <li><strong>Hindari Hitam Murni dan Putih Polos:</strong> Ganti kontras <code>21:1</code> yang menyilaukan
             dengan monokrom berona halus seperti <code>#211B28</code> di atas <code>#F0EDF4</code> (<code>14.48:1
@@ -370,7 +370,7 @@
 
         <p>
           Pola ini muncul berulang kali di proyek pemula maupun tim produk yang mengejar tenggat. Tata letak terasa
-          datar, lalu refleks pertamanya adalah menaruh biru pada tombol sekunder, kuning pada lencana promo, hijau pada
+          datar, lalu refleks pertamanya adalah menaruh biru pada tombol sekunder, kuning pada <em>badge</em> promo, hijau pada
           kartu unggulan, dan gradasi ungu di judul. Bukannya rapi, halaman justru berubah menjadi pasar malam. Mata
           pengunjung melompat tanpa tahu mana titik masuk utama.
         </p>
@@ -398,7 +398,7 @@
           seragam.
         </p>
 
-        <h3>Analogi Cetak Biru Arsitektur Melawan Buku Catatan yang Penuh Stabilo</h3>
+        <h3>Analogi Cetak Biru Arsitektur Dibanding Buku Catatan Penuh Stabilo</h3>
 
         <p>
           Bandingkan dua dokumen di atas meja. Dokumen pertama adalah <strong>buku catatan yang hampir setiap barisnya
@@ -418,7 +418,7 @@
 
         <p>
           <strong>Batas analogi ini wajib dicatat:</strong> cetak biru kertas bersifat statis dan dibaca tenang.
-          Aplikasi web menghadapi perubahan status waktu nyata seperti transaksi gagal, isian formulir ditolak, dan
+          Aplikasi web menghadapi perubahan status <em>real-time</em> seperti transaksi gagal, isian formulir ditolak, dan
           peringatan hapus data. Pada situasi kritis itu, warna fungsional yang dipasangkan dengan ikon menjadi
           kebutuhan keselamatan, bukan hiasan.
         </p>
@@ -501,7 +501,7 @@
           <li><strong>SC 1.4.6 tingkat AAA (<code>7:1</code> teks normal, <code>4.5:1</code> teks besar):</strong>
             Target nyaman bagi bacaan panjang dan teks utama kartu agar tetap terbaca pada layar redup.</li>
           <li><strong>SC 1.4.11 Non-text Contrast tingkat AA (<code>3:1</code>):</strong> Merujuk <strong>W3C WAI
-              Understanding SC 1.4.11</strong>, tepi kotak input, sakelar, ikon fungsional, dan cincin fokus wajib
+              Understanding SC 1.4.11</strong>, tepi kotak input, <em>switch</em> (toggle), ikon fungsional, dan cincin fokus wajib
             mencapai minimal <code>3:1</code> terhadap permukaan di sebelahnya.</li>
         </ul>
 
@@ -512,7 +512,7 @@
           (<code>2.61:1</code>) yang kerap menghilang di monitor kantor.
         </p>
 
-        <h3>Bobot Tipografi, Skala Cair, dan Panjang Baris 65 Karakter</h3>
+        <h3>Bobot Tipografi, Skala Fluid, dan Panjang Baris 65 Karakter</h3>
 
         <p>
           Saat warna dipangkas, tipografi menjadi penunjuk jalan nomor satu. Pengunjung memindai judul besar dan tebal
@@ -555,7 +555,7 @@
           merumuskan prinsip <strong><em>Gestalt</em> (cara otak mengelompokkan elemen visual terpisah menjadi satu
             makna utuh)</strong>. Lewat <strong>Hukum Kedekatan (<em>Law of Proximity</em>)</strong>, subjudul
           <code>H3</code> harus menempel lebih dekat ke paragraf di bawahnya (<code>8px</code> sampai <code>12px</code>)
-          ketimbang ke paragraf akhir seksi sebelumnya (<code>32px</code> sampai <code>48px</code>). Jarak atas dan
+          ketimbang ke paragraf akhir bagian sebelumnya (<code>32px</code> sampai <code>48px</code>). Jarak atas dan
           bawah yang sama persis membuat mata berhenti sesaat untuk menebak pasangan judul.
         </p>
 
@@ -564,8 +564,8 @@
             Graphic Design</em>, halaman <a href="/library">Library semenitwasted</a> mengunci <strong>14 anak tangga
             spasi bilangan genap</strong> dari <code>--space-4</code> (<code>4px</code>) hingga
           <code>--space-128</code> (<code>128px</code>), melarang angka ganjil acak selain garis <code>1px</code> dan
-          <code>2px</code>. Jarak label ke judul adalah <code>8px</code>, bantalan kartu desktop <code>24px</code>,
-          kelompok blok <code>32px</code>, serta jarak antarseksi <code>48px</code> (ponsel), <code>64px</code>
+          <code>2px</code>. Jarak label ke judul adalah <code>8px</code>, <em>padding</em> kartu desktop <code>24px</code>,
+          kelompok blok <code>32px</code>, serta jarak antarbagian <code>48px</code> (ponsel), <code>64px</code>
           (tablet), <code>96px</code> (desktop), hingga <code>128px</code> (hero). Penopang keempat, yaitu pemisahan
           permukaan memakai bayangan taktil dan batas bentuk, dibahas rinci pada artikel
           <a href="/blog/membangun-sistem-desain-taktil">membangun sistem desain taktil dari Figma ke CSS Tokens</a>.
@@ -730,10 +730,10 @@
           Alih-alih menebalkan bayangan ungu sampai kotor, mode gelap memakai <strong><em>surface elevation</em>
             (elevasi permukaan bertingkat: permukaan yang lebih dekat ke pengguna dibuat sedikit lebih terang)</strong>.
           Di <code>library.css</code>, lantai dasar memakai <code>#18121E</code>, kartu utama naik ke
-          <code>#221B2B</code>, dan blok bersarang naik ke <code>#2B2336</code>, masing-masing dikunci garis
+          <code>#221B2B</code>, dan blok di dalam kartu (<em>nested</em>) naik ke <code>#2B2336</code>, masing-masing dikunci garis
           <code>1px solid #3B3248</code> plus bayangan netral <code>rgba(0, 0, 0, 0.36)</code> hingga <code>0.46</code>.
           Sementara itu, <code>--color-shadow</code> bergeser ke ungu terang <code>#D8B5E4</code> (<code>9.25:1
-            AAA</code>) khusus bagi lencana dan sorotan token.
+            AAA</code>) khusus bagi <em>badge</em> dan sorotan token.
         </p>
 
         <div class="post-callout">
@@ -781,11 +781,11 @@
         </p>
 
         <p>
-          Blok CSS produksi berikut merangkum skala tipografi cair <code>clamp()</code>, <code>65ch</code>, skala spasi
+          Blok CSS produksi berikut merangkum skala tipografi adaptif <code>clamp()</code>, <code>65ch</code>, skala spasi
           genap, dan pengecualian error semantik dari <code>library.html</code>:
         </p>
 
-        <pre><code>/* Tipografi Cair, 65ch, Spasi Genap &amp; Error Semantik (library.html) */
+        <pre><code>/* Tipografi Adaptif (Fluid), 65ch, Spasi Genap &amp; Error Semantik (library.html) */
 :root {
   --font-sans:    'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --text-h1:      clamp(2.25rem, 1.5rem + 2vw, 3rem);
@@ -824,8 +824,8 @@
           Monokrom juga gagal pada grafik kuantitatif yang menumpuk lebih dari tiga seri garis bersilangan serta dasbor
           pemantauan server berkepadatan tinggi. Membedakan lima gradasi abu-abu tipis memperlambat pemindaian dan
           memperbesar risiko salah baca data. Gunakan palet kategorikal aman buta warna (misalnya biru, oranye, dan ungu
-          kontras) yang dipadukan garis putus-putus, bentuk titik berbeda, dan label ujung kurva. Pada toko visual
-          seperti mode atau fotografi, tahan bingkai UI dalam monokrom tenang, tetapi tampilkan foto dan varian barang
+          kontras) yang dipadukan garis putus-putus, bentuk titik berbeda, dan label ujung kurva. Pada toko online yang mengandalkan visual
+          seperti fesyen atau fotografi, tahan bingkai UI dalam monokrom tenang, tetapi tampilkan foto dan varian barang
           dalam warna aslinya.
         </p>
 
@@ -895,8 +895,8 @@
             tenggelam, berarti tombol itu selama ini menumpang cat cerah.</li>
           <li><strong>Ukur tiga lapisan kontras WCAG 2.2 (3 menit):</strong> Periksa teks utama (target minimal
             <code>7:1</code> atau <code>4.5:1</code>), metadata pendukung (minimal <code>4.5:1</code>), dan tepi input
-            (minimal <code>3:1</code> tanpa bayangan). Ganti <code>#000000</code>/<code>#FFFFFF</code> dengan nada
-            berona halus.</li>
+            (minimal <code>3:1</code> tanpa bayangan). Ganti <code>#000000</code>/<code>#FFFFFF</code> dengan warna netral
+            bernuansa halus.</li>
           <li><strong>Cek panjang baris dan tangga huruf (3 menit):</strong> Pastikan kolom bacaan desktop terkunci di
             <code>max-width: 65ch</code> dengan <code>line-height: 1.6</code>, serta pastikan selisih ukuran dan bobot
             (<code>400</code>, <code>500</code>, <code>600</code>/<code>700</code>) antara <code>H2</code>,
@@ -943,7 +943,7 @@
 
       <!-- AUTO_AUTHOR_START -->
       <aside class="post-author-card" aria-label="Tentang Penulis">
-        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
         <div class="post-author-body">
           <span class="post-author-eyebrow">Tentang Penulis</span>
           <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>

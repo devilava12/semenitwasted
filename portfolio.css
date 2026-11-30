@@ -1345,6 +1345,18 @@ body {
   font-weight: 600;
 }
 
+.about-inline-link {
+  color: var(--strong);
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.about-inline-link:hover {
+  text-decoration: underline;
+}
+
 .about-support-grid {
   grid-template-columns: 1.4fr 0.6fr;
   margin-bottom: 80px;
@@ -1362,6 +1374,76 @@ body {
 .about-card h2 {
   font-size: 1.7rem;
   margin-bottom: 16px;
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.certification-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.certification-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.certification-card .section-label {
+  margin-bottom: 0;
+}
+
+.certification-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.certification-card h3 {
+  margin-bottom: 0;
+}
+
+.certification-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.certification-link {
+  color: var(--strong);
+  font-size: 0.925rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+}
+
+.certification-link:hover {
+  text-decoration: underline;
+  transform: translateX(2px);
+}
+
+.certification-link--secondary {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.certification-link--secondary:hover {
+  color: var(--strong);
 }
 
 .contact-card {
@@ -1591,6 +1673,7 @@ button:focus-visible {
 
   .about-support-grid,
   .capability-grid,
+  .certifications-grid,
   .skills-grid,
   .contact-card {
     grid-template-columns: 1fr;

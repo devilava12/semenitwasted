@@ -451,7 +451,7 @@
           <li><strong><em>Feedback</em> (Umpan balik):</strong> Bukti visual bahwa aturan tadi berjalan. Bayangan
             memanjang saat terangkat menandakan siap klik; bayangan memendek saat turun menandakan tekanan diterima.</li>
           <li><strong><em>Loops &amp; Modes</em> (Siklus dan mode):</strong> Perilaku lanjutan saat kondisi berubah,
-            seperti masuk mode memuat (<em>loading</em>) dengan ikon berputar atau beralih ke mode minim gerak ketika
+            seperti masuk status <em>loading</em> dengan ikon berputar atau beralih ke mode minim gerak ketika
             <code>prefers-reduced-motion</code> aktif.</li>
         </ol>
 
@@ -522,7 +522,7 @@
               <tr>
                 <td><strong><code>:focus-visible</code></strong></td>
                 <td>Cincin kontras mengelilingi tombol untuk menandai fokus aktif.</td>
-                <td>Tetap stabil agar posisi orientasi fokus tidak melompat</td>
+                <td>Tetap stabil agar posisi fokus tidak melompat</td>
                 <td><code>outline: var(--focus-ring)</code> dengan <code>outline-offset: 2px</code></td>
                 <td>Keyboard &amp; teknologi bantu</td>
               </tr>
@@ -645,7 +645,7 @@
 
         <p>
           Dalam panduan <em>How to create high-performance CSS animations</em> di <strong>web.dev</strong>,
-          <strong>Paul Lewis</strong> dan <strong>Sam Thorogood</strong> membagi kerja gambar ulang browser menjadi
+          <strong>Paul Lewis</strong> dan <strong>Sam Thorogood</strong> membagi proses render browser menjadi
           tiga tahap: <em>Layout</em> (<em>reflow</em>), <em>Paint</em> (<em>repaint</em>), dan <em>Composite</em>
           (<em>compositor</em>).
         </p>
@@ -697,7 +697,7 @@
                 <td><strong><code>opacity</code></strong></td>
                 <td><em>Composite</em> saja (<em>compositor</em>)</td>
                 <td>Ringan (akselerasi GPU)</td>
-                <td>Memunculkan bayangan hover pada <code>::after</code> untuk kartu besar berbiaya cat tinggi.</td>
+                <td>Memunculkan bayangan hover pada <code>::after</code> untuk kartu besar dengan beban <em>paint</em> tinggi.</td>
                 <td>Menjadi satu-satunya sinyal tombol tanpa kontras tepi karena tombol pudar tampak nonaktif.</td>
               </tr>
             </tbody>
@@ -713,7 +713,7 @@
           <code>0</code> ke <code>1</code> agar beban pindah ke <em>compositor</em> GPU.
         </p>
 
-        <h3>Jebakan Sticky Hover di Layar Sentuh dan Konflik Spesifisitas Hover Melawan Active</h3>
+        <h3>Jebakan Sticky Hover di Layar Sentuh dan Konflik Spesifisitas antara Hover dan Active</h3>
 
         <p>
           Bug pertama yang sering lolos dari uji laptop adalah <strong><em>sticky hover</em></strong> di layar sentuh.
@@ -724,7 +724,7 @@
 
         <p>
           Sesuai dokumentasi <strong>MDN Web Docs</strong> tentang fitur <code>@media (hover)</code>, bungkus seluruh
-          gaya melayang di dalam <code>@media (hover: hover) and (pointer: fine)</code>. Di laptop dengan mouse atau
+          aturan hover di dalam <code>@media (hover: hover) and (pointer: fine)</code>. Di laptop dengan mouse atau
           trackpad, efek terangkat berjalan penuh; di layar sentuh, hover dilewati dan <code>:active</code> mengambil
           alih sebagai konfirmasi ketukan seketika.
         </p>
@@ -790,7 +790,7 @@
 
         <div class="post-callout">
           <p>
-            <strong>Aturan Diagnostik Konflik Status CSS:</strong> Bungkus gerak melayang di dalam
+            <strong>Aturan Diagnostik Konflik Status CSS:</strong> Bungkus efek hover di dalam
             <code>@media (hover: hover) and (pointer: fine)</code>, tulis <code>:active</code> tepat setelah
             <code>:hover</code>, dan jangan pernah memberi prefiks <code>[data-theme="dark"]</code> pada
             <code>:hover</code> tanpa menyetarakan bobot <code>:active</code>.
@@ -837,7 +837,7 @@
           jarak menjadi nol (<code>--lift: 0px</code>, <code>--reveal-distance: 0px</code>) dan memangkas durasi menjadi
           <code>0.001ms !important</code>. Tombol berhenti melompat, tetapi sinyal tekan <code>--shadow-pressed</code>
           dan cincin <code>:focus-visible</code> tetap muncul seketika. Kamu dapat menguji perbedaannya langsung lewat
-          sakelar Reduced Motion di halaman <a href="/library">Library</a>.
+          <em>toggle</em> Reduced Motion di halaman <a href="/library">Library</a>.
         </p>
 
         <h3>Ukuran Target Sentuh 44 Piksel dan Penyelamat Forced Colors Saat Bayangan Hilang</h3>
@@ -869,7 +869,7 @@
 
         <pre><code>/* Perisai aksesibilitas tombol (adaptasi library.css &amp; token --tap-min) */
 .ui-btn {
-  min-height: var(--tap-min, 44px);   /* 44px lantai sentuh ergonomis */
+  min-height: var(--tap-min, 44px);   /* 44px batas minimal area sentuh ergonomis */
   border: 1px solid transparent;      /* Menjaga geometri &amp; tepi di forced-colors */
 }
 
@@ -922,7 +922,7 @@
         <ol>
           <li><strong>Uji empat status di tema terang dan gelap (3 menit):</strong> Aktifkan <code>:hover</code>,
             <code>:active</code>, dan <code>:focus-visible</code> di DevTools, lalu tahan klik kiri pada mode gelap
-            untuk memastikan bobot selektor hover tidak membunuh status tekan.</li>
+            untuk memastikan bobot selektor hover tidak menimpa status tekan.</li>
           <li><strong>Bungkus gaya hover dengan <em>media query</em> presisi (3 menit):</strong> Pindahkan seluruh gerak
             hover ke <code>@media (hover: hover) and (pointer: fine)</code>, lalu ketuk tombolnya di ponsel asli untuk
             memastikan tidak ada <em>sticky hover</em>.</li>
@@ -976,7 +976,7 @@
 
       <!-- AUTO_AUTHOR_START -->
       <aside class="post-author-card" aria-label="Tentang Penulis">
-        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
         <div class="post-author-body">
           <span class="post-author-eyebrow">Tentang Penulis</span>
           <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>

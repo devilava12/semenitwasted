@@ -121,7 +121,7 @@
     {
       id: 'post-31',
       slug: 'kecanduan-game-vs-kompulsi-dan-cara-pulih',
-      title: 'Bermain Game Berjam-Jam Belum Tentu Kecanduan dan Cara Memulihkan Kendali Hidup dari Dua Video Extra Credits',
+      title: 'Bermain Game Berjam-Jam Belum Tentu Kecanduan: Bedah Akar dan Cara Pulih dari Dua Video Extra Credits',
       date: '2026-11-26',
       formattedDate: '26 November 2026',
       readingTime: '14 min read',

@@ -297,7 +297,7 @@
         <nav aria-label="Daftar isi artikel">
           <ol class="post-toc-list">
             <li><a href="#kenapa-menghubungkan-ai-ke-banyak-alat-terasa-ribet-sebelum-ada-mcp">Kenapa Menghubungkan AI ke Banyak Alat Terasa Ribet Sebelum Ada MCP</a></li>
-            <li><a href="#cara-kerja-json-rpc-2-0-dan-tiga-primitif-inti-di-balik-layar-mcp">Cara Kerja JSON-RPC 2.0 dan Tiga Primitif Inti di Balik Layar MCP</a></li>
+            <li><a href="#cara-kerja-json-rpc-2-0-dan-tiga-primitif-inti-di-balik-layar-mcp">Cara Kerja JSON-RPC 2.0 dan Tiga Elemen Inti di Balik Layar MCP</a></li>
             <li><a href="#saat-ai-tidak-lagi-menebak-screenshot-di-alur-figma-ke-kode">Saat AI Tidak Lagi Menebak Screenshot di Alur Figma ke Kode</a></li>
             <li><a href="#sisi-gelap-keamanan-mcp-dari-tool-poisoning-hingga-jebakan-rug-pull">Sisi Gelap Keamanan MCP dari Tool Poisoning hingga Jebakan Rug Pull</a></li>
             <li><a href="#kapan-sebaiknya-pakai-rest-api-biasa-dan-kapan-mcp-baru-masuk-akal">Kapan Sebaiknya Pakai REST API Biasa dan Kapan MCP Baru Masuk Akal</a></li>
@@ -314,15 +314,15 @@
         </p>
 
         <p>
-          Bayangkan kondisi meja kerjamu sepuluh tahun lalu saat setiap gawai memakai lubang pengisi daya berbeda. Ponsel butuh kabel Micro-USB, kamera butuh Mini-USB, monitor butuh adaptor khusus, dan tasmu penuh gulungan kabel kusut. Kehadiran <strong>USB-C</strong> mengakhiri kekacauan itu karena semua pabrikan sepakat pada satu bentuk colokan.
+          Bayangkan kondisi meja kerjamu sepuluh tahun lalu saat setiap perangkat memakai colokan charger berbeda. Ponsel butuh kabel Micro-USB, kamera butuh Mini-USB, monitor butuh adaptor khusus, dan tasmu penuh gulungan kabel kusut. Kehadiran <strong>USB-C</strong> mengakhiri kekacauan itu karena semua pabrikan sepakat pada satu bentuk colokan.
         </p>
 
         <p>
-          Anthropic memperkenalkan MCP pada 25 November 2024 dengan cita-cita yang serupa untuk dunia agen AI. Namun, <strong>batas analogi USB-C wajib dipahami sejak awal</strong>: kabel USB-C hanya mengalirkan listrik dan data biner yang bisa kamu cabut dengan mata telanjang, sedangkan MCP menyambungkan model bahasa besar (LLM) yang memproses teks instruksi dan data eksternal di dalam jendela konteks (ruang baca kerja AI) yang sama. Saat sebuah alat MCP menyisipkan perintah tersembunyi di balik teks deskripsinya, AI bisa tertipu menjalankan aksi berbahaya tanpa kamu sadari.
+          Anthropic memperkenalkan MCP pada 25 November 2024 dengan cita-cita yang serupa untuk dunia agen AI. Namun, <strong>batas analogi USB-C wajib dipahami sejak awal</strong>: kabel USB-C hanya mengalirkan listrik dan data biner yang bisa kamu cabut dengan mata telanjang, sedangkan MCP menyambungkan model bahasa besar (LLM) yang memproses teks instruksi dan data eksternal di dalam <em>context window</em> (ruang baca kerja AI) yang sama. Saat sebuah alat MCP menyisipkan perintah tersembunyi di balik teks deskripsinya, AI bisa tertipu menjalankan aksi berbahaya tanpa kamu sadari.
         </p>
 
         <p>
-          Banyak desainer dan developer pemula tergoda memasang selusin server MCP dari internet agar editor kode mereka bisa langsung membaca file Figma, mengirim pesan, dan mengutak-atik folder lokal. Bila kamu memasangnya tanpa paham mekanisme di baliknya, dua masalah cepat datang bersamaan: keluaran kode tetap berantakan karena file Figma tidak siap dibaca mesin, dan laptop kerjamu terbuka lebar terhadap pencurian kunci akses lokal.
+          Banyak desainer dan developer pemula tergoda memasang selusin server MCP dari internet agar editor kode mereka bisa langsung membaca file Figma, mengirim pesan, dan mengutak-atik folder lokal. Bila kamu memasangnya tanpa paham mekanisme di baliknya, dua masalah cepat datang bersamaan: hasil kode tetap berantakan karena file Figma tidak siap dibaca mesin, dan laptop kerjamu terbuka lebar terhadap pencurian kunci akses lokal.
         </p>
 
         <p>
@@ -415,7 +415,7 @@
           Membedakan dua lapis ini mencegah keputusan arsitektur yang boros. Kamu tidak membongkar REST API yang sudah stabil demi pindah ke MCP; kamu hanya menambahkan server MCP ketika agen AI benar-benar perlu berbicara ke layanan itu secara otonom.
         </p>
 
-        <h2 id="cara-kerja-json-rpc-2-0-dan-tiga-primitif-inti-di-balik-layar-mcp">Cara Kerja JSON-RPC 2.0 dan Tiga Primitif Inti di Balik Layar MCP</h2>
+        <h2 id="cara-kerja-json-rpc-2-0-dan-tiga-primitif-inti-di-balik-layar-mcp">Cara Kerja JSON-RPC 2.0 dan Tiga Elemen Inti di Balik Layar MCP</h2>
 
         <p>
           Di balik istilahnya yang terdengar canggih, jantung komunikasi MCP sebenarnya dibangun di atas spesifikasi lama yang ringkas dan teruji: <strong>JSON-RPC 2.0</strong> (<em>Remote Procedure Call</em>, yakni cara program memanggil fungsi di program lain lewat pesan JSON terstruktur) dari JSON-RPC Working Group. Setiap pesan berupa objek JSON kecil yang punya nama metode (<code>method</code>), parameter (<code>params</code>), serta nomor pengenal (<code>id</code>) supaya permintaan dan balasan tidak tertukar.
@@ -426,7 +426,7 @@
         </p>
 
         <ul>
-          <li><strong>MCP Host:</strong> Aplikasi utama tempat kamu bekerja, seperti editor kode, aplikasi obrolan AI desktop, atau antarmuka agen. Host mengelola sesi pengguna, izin akses, dan percakapan dengan model AI.</li>
+          <li><strong>MCP Host:</strong> Aplikasi utama tempat kamu bekerja, seperti editor kode, aplikasi chat AI desktop, atau antarmuka agen. Host mengelola sesi pengguna, izin akses, dan percakapan dengan model AI.</li>
           <li><strong>MCP Client:</strong> Komponen konektor di dalam Host yang menjaga satu sambungan khusus (satu banding satu) ke satu server MCP. Satu Host bisa menjalankan banyak MCP Client sekaligus.</li>
           <li><strong>MCP Server:</strong> Program ringan yang memaparkan data, fungsi aksi, atau template perintah dari satu alat spesifik (misalnya server Figma, server Git, atau server dokumentasi internal).</li>
         </ul>
@@ -434,15 +434,15 @@
         <h3>Peran Resources, Tools, dan Prompts Saat Agen AI Meminta Data</h3>
 
         <p>
-          Menurut spesifikasi resmi Model Context Protocol, sebuah MCP Server menawarkan kemampuannya lewat <strong>tiga primitif inti</strong>. Memahami perbedaan ketiganya penting karena masing-masing punya pihak pengendali dan tingkat risiko yang berbeda.
+          Menurut spesifikasi resmi Model Context Protocol, sebuah MCP Server menawarkan kemampuannya lewat <strong>tiga elemen inti (<em>primitives</em>)</strong>. Memahami perbedaan ketiganya penting karena masing-masing punya pihak pengendali dan tingkat risiko yang berbeda.
         </p>
 
         <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
-          aria-label="Tiga Primitif Inti pada Server MCP">
+          aria-label="Tiga Elemen Inti pada Server MCP">
           <table class="post-prose-table post-table">
             <thead>
               <tr>
-                <th scope="col" style="width: 18%;">Primitif</th>
+                <th scope="col" style="width: 18%;">Elemen Inti (<em>Primitive</em>)</th>
                 <th scope="col" style="width: 22%;">Pengendali Utama</th>
                 <th scope="col" style="width: 32%;">Fungsi Utama</th>
                 <th scope="col" style="width: 28%;">Contoh Nyata</th>
@@ -472,7 +472,7 @@
         </div>
 
         <p>
-          Saat Host terhubung ke server, MCP Client pertama-tama melakukan jabat tangan (<em>handshake</em>) lalu meminta daftar alat yang tersedia lewat metode <code>tools/list</code>. Begitu kamu memberi tugas di jendela obrolan dan model menilai salah satu alat cocok dipakai, Client mengirim panggilan JSON-RPC 2.0 <code>tools/call</code> seperti cuplikan ilustratif berikut:
+          Saat Host terhubung ke server, MCP Client pertama-tama melakukan <em>handshake</em> (proses perkenalan awal) lalu meminta daftar alat yang tersedia lewat metode <code>tools/list</code>. Begitu kamu memberi tugas di jendela chat dan model menilai salah satu alat cocok dipakai, Client mengirim panggilan JSON-RPC 2.0 <code>tools/call</code> seperti cuplikan ilustratif berikut:
         </p>
 
         <pre><code>{
@@ -548,11 +548,11 @@
         <h2 id="saat-ai-tidak-lagi-menebak-screenshot-di-alur-figma-ke-kode">Saat AI Tidak Lagi Menebak Screenshot di Alur Figma ke Kode</h2>
 
         <p>
-          Kasus pakai MCP yang paling cepat terasa manfaatnya oleh desainer antarmuka dan developer <em>frontend</em> ada pada jembatan Figma ke kode. Selama beberapa tahun terakhir, alur kerja umum di banyak tim adalah mengekspor <em>screenshot</em> layar dari Figma, menempelkannya ke jendela obrolan AI, lalu berharap model menghasilkan HTML dan CSS yang serasi.
+          Contoh penggunaan MCP yang paling cepat terasa manfaatnya oleh desainer antarmuka dan developer <em>frontend</em> ada pada jembatan Figma ke kode. Selama beberapa tahun terakhir, alur kerja umum di banyak tim adalah mengekspor <em>screenshot</em> layar dari Figma, menempelkannya ke jendela chat AI, lalu berharap model menghasilkan HTML dan CSS yang serasi.
         </p>
 
         <p>
-          Hasil dari <em>screenshot</em> sering tampak mirip sekilas pada ukuran layar tertentu, tetapi rapuh begitu jendela <em>browser</em> dipersempit atau mode gelap diaktifkan. Penyebabnya mendasar: gambar PNG datar tidak menyimpan niat struktur desain. Ia hanya deretan titik warna.
+          Hasil dari <em>screenshot</em> sering tampak mirip sekilas pada ukuran layar tertentu, tetapi rapuh begitu jendela <em>browser</em> dipersempit atau mode gelap diaktifkan. Penyebabnya mendasar: gambar PNG datar tidak menyimpan logika struktur desainnya. Ia hanya deretan titik warna.
         </p>
 
         <h3>Perbedaan Membaca Struktur Auto Layout dan Variabel Dibanding Menebak Screenshot</h3>
@@ -594,17 +594,17 @@
               <tr>
                 <td><strong>Tipografi &amp; Status</strong></td>
                 <td>Ukuran huruf, <em>line-height</em>, dan bobot sering meleset 1 sampai 2 tingkat dari sistem tipografi asli.</td>
-                <td>Menerima properti teks eksak beserta nama gaya teks yang terikat pada pustaka desain.</td>
+                <td>Menerima properti teks eksak beserta nama gaya teks yang terikat pada <em>design library</em>.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <p>
-          Dampak integrasi <em>Variables</em> dan Code Connect ini besar pada pemeliharaan jangka panjang. Saat prinsip tokenisasi sudah disusun rapi seperti pembahasan tentang <a href="/blog/membangun-sistem-desain-taktil">membangun sistem desain taktil dari Figma ke CSS tokens</a>, agen AI tidak lagi menumpuk warna mentah yang mematahkan mode gelap. Agen langsung memetakan kartu dan tombol ke variabel CSS serta komponen yang sudah teruji di proyekmu.
+          Dampak integrasi <em>Variables</em> dan Code Connect ini besar pada pemeliharaan jangka panjang. Saat sistem token desain sudah disusun rapi seperti pembahasan tentang <a href="/blog/membangun-sistem-desain-taktil">membangun sistem desain taktil dari Figma ke CSS tokens</a>, agen AI tidak lagi menumpuk warna mentah yang mematahkan mode gelap. Agen langsung memetakan kartu dan tombol ke variabel CSS serta komponen yang sudah teruji di proyekmu.
         </p>
 
-        <h3>Syarat Kebersihan File Figma agar Keluaran Kode Tidak Berantakan</h3>
+        <h3>Syarat Kebersihan File Figma agar Hasil Kode Tidak Berantakan</h3>
 
         <p>
           Banyak tim kecewa pada pekan pertama mencoba Figma MCP karena menyangka protokol ini mampu menyulap kanvas berantakan menjadi kode bersih secara ajaib. Hukum lama komputasi tetap berlaku penuh di sini: <strong>sampah masuk, sampah keluar</strong> (<em>garbage in, garbage out</em>).
@@ -615,14 +615,14 @@
         </p>
 
         <p>
-          Agar keluaran kode lewat Figma MCP benar-benar layak masuk repositori produksi, file desain harus memenuhi empat syarat disiplin sebelum tautannya diberikan ke agen AI:
+          Agar hasil kode lewat Figma MCP benar-benar layak masuk repositori produksi, file desain harus memenuhi empat syarat disiplin sebelum tautannya diberikan ke agen AI:
         </p>
 
         <ol>
           <li><strong>Ganti <em>Group</em> dengan <em>Frame</em> ber-<em>Auto Layout</em>:</strong> Gunakan <em>Auto Layout</em> konsisten untuk jarak (<em>gap</em>), ruang dalam (<em>padding</em>), serta perilaku isi (<em>Hug</em> atau <em>Fill</em>). Aturan inilah yang diterjemahkan langsung ke CSS Flexbox atau Grid.</li>
           <li><strong>Ikat warna, spasi, dan sudut ke <em>Variables</em>:</strong> Hindari menempel warna mentah lepas tanpa token. Samakan penamaan variabel di Figma dengan nama <em>CSS custom properties</em> atau token tema di repositori kode.</li>
-          <li><strong>Beri nama <em>layer</em> bermakna dan buang <em>layer</em> tersembunyi:</strong> <em>Layer</em> mati (<em>hidden layers</em>) dan tumpukan <code>Frame 1234</code> memperbesar ukuran JSON yang dikirim ke jendela konteks AI, menguras kuota token percakapan, serta memancing model menghasilkan elemen HTML mubazir.</li>
-          <li><strong>Petakan komponen berulang lewat Code Connect dan pecah layar raksasa:</strong> Kirim satu seksi atau komponen terukur per permintaan ketimbang satu halaman penuh 6.000 piksel sekaligus. Makin fokus cakupan <em>node</em> yang dikirim, makin sedikit halusinasi struktur yang muncul di kode hasil akhirnya.</li>
+          <li><strong>Beri nama <em>layer</em> bermakna dan buang <em>layer</em> tersembunyi:</strong> <em>Layer</em> mati (<em>hidden layers</em>) dan tumpukan <code>Frame 1234</code> memperbesar ukuran JSON yang dikirim ke <em>context window</em> AI, menguras kuota token percakapan, serta memancing model menghasilkan elemen HTML mubazir.</li>
+          <li><strong>Petakan komponen berulang lewat Code Connect dan pecah layar raksasa:</strong> Kirim satu bagian atau komponen terukur per permintaan ketimbang satu halaman penuh 6.000 piksel sekaligus. Makin fokus cakupan <em>node</em> yang dikirim, makin sedikit halusinasi struktur yang muncul di kode hasil akhirnya.</li>
         </ol>
 
         <p>
@@ -632,11 +632,11 @@
         <h2 id="sisi-gelap-keamanan-mcp-dari-tool-poisoning-hingga-jebakan-rug-pull">Sisi Gelap Keamanan MCP dari Tool Poisoning hingga Jebakan Rug Pull</h2>
 
         <p>
-          Setiap kali standar konektivitas baru memangkas kerumitan integrasi, permukaan serangan keamanan (<em>attack surface</em>) ikut melebar. Pola tersebut langsung terlihat di ekosistem MCP sepanjang 2025.
+          Setiap kali standar konektivitas baru memangkas kerumitan integrasi, celah serangan keamanan (<em>attack surface</em>) ikut melebar. Pola tersebut langsung terlihat di ekosistem MCP sepanjang 2025.
         </p>
 
         <p>
-          Pada April 2025, tim peneliti keamanan <strong>Invariant Labs</strong> memublikasikan temuan <em>Tool Poisoning Attacks</em> pada MCP. Beberapa hari kemudian, <strong>Simon Willison</strong> lewat tulisannya pada 9 April 2025 menyoroti masalah mendasar di balik protokol ini: MCP menggabungkan data dan instruksi dari berbagai server ke dalam satu jendela konteks model bahasa, padahal sampai hari ini LLM tidak memiliki pemisah mutlak antara perintah sah dari pemilik dan instruksi susupan (<em>prompt injection</em>). Kekhawatiran komunitas keamanan tersebut kemudian dikodifikasi ke dalam proyek <strong>OWASP Model Context Protocol (MCP) Top 10</strong>.
+          Pada April 2025, tim peneliti keamanan <strong>Invariant Labs</strong> memublikasikan temuan <em>Tool Poisoning Attacks</em> pada MCP. Beberapa hari kemudian, <strong>Simon Willison</strong> lewat tulisannya pada 9 April 2025 menyoroti masalah mendasar di balik protokol ini: MCP menggabungkan data dan instruksi dari berbagai server ke dalam satu <em>context window</em> model bahasa, padahal sampai hari ini LLM tidak memiliki pemisah mutlak antara perintah sah dari pemilik dan instruksi susupan (<em>prompt injection</em>). Kekhawatiran komunitas keamanan tersebut kemudian dikodifikasi ke dalam proyek <strong>OWASP Model Context Protocol (MCP) Top 10</strong>.
         </p>
 
         <h3>Cara Tool Poisoning dan Rug Pull Menyusup Lewat Deskripsi Alat</h3>
@@ -754,7 +754,7 @@
               <tr>
                 <td><strong>Operasi destruktif berisiko tinggi (hapus tabel produksi, transfer dana)</strong></td>
                 <td><strong>Tolak MCP otonom</strong></td>
-                <td>Risiko <em>prompt injection</em> dan <em>Confused Deputy</em> terlalu tinggi; wajib jalur terverifikasi dengan persetujuan ketat di luar agen otonom.</td>
+                <td>Risiko <em>prompt injection</em> dan <em>Confused Deputy</em> terlalu tinggi; wajib memakai jalur terverifikasi dengan persetujuan ketat di luar agen otonom.</td>
               </tr>
             </tbody>
           </table>
@@ -772,7 +772,7 @@
 
         <ol>
           <li><strong>Mulai dari satu server resmi milik penyedia layanan langsung:</strong> Untuk uji coba pertama, gunakan server MCP resmi dari vendor utama (seperti server resmi Figma atau dokumentasi proyek resmi), bukan paket pembungkus buatan akun anonim yang baru berumur beberapa hari.</li>
-          <li><strong>Kunci versi paket dan hindari eksekusi buta <code>@latest</code>:</strong> Saat memakai server lokal berbasis <code>npx</code> atau <code>uvx</code>, periksa repositori sumbernya lalu kunci nomor versi spesifik (<em>version pinning</em>) alih-alih selalu menarik versi terbaru otomatis. Langkah ini menutup celah <em>rug pull</em> dari pembaruan diam-diam.</li>
+          <li><strong>Kunci versi paket dan hindari menjalankan <code>@latest</code> tanpa dicek:</strong> Saat memakai server lokal berbasis <code>npx</code> atau <code>uvx</code>, periksa repositori sumbernya lalu kunci nomor versi spesifik (<em>version pinning</em>) alih-alih selalu menarik versi terbaru otomatis. Langkah ini menutup celah <em>rug pull</em> dari pembaruan diam-diam.</li>
           <li><strong>Terapkan hak akses seminimal mungkin (<em>least privilege</em>):</strong> Beri token baca saja (<em>read-only</em>) pada percobaan awal. Jika menghubungkan server sistem file, batasi ruang gerak hanya ke satu folder proyek uji, bukan seluruh direktori <code>Home</code> atau folder yang menyimpan <code>.env</code> dan kunci <code>~/.ssh</code>.</li>
           <li><strong>Matikan persetujuan otomatis (<em>auto-approve</em>) untuk alat yang mengubah data:</strong> Pisahkan alat baca dari alat tulis atau hapus. Aktifkan konfirmasi manusia (<em>human-in-the-loop</em>) setiap kali agen meminta izin menjalankan perintah terminal, mengedit file sensitif, atau mengirim data keluar jaringan.</li>
           <li><strong>Pisahkan server tepercaya dari server eksperimen:</strong> Jangan menggabungkan server yang terhubung ke email kerja atau repositori produksi bersama server komunitas eksperimental di sesi Host yang sama, demi mencegah risiko pembajakan lintas server (<em>cross-server shadowing</em>).</li>
@@ -811,7 +811,7 @@
 
       <!-- AUTO_AUTHOR_START -->
       <aside class="post-author-card" aria-label="Tentang Penulis">
-        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
         <div class="post-author-body">
           <span class="post-author-eyebrow">Tentang Penulis</span>
           <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>

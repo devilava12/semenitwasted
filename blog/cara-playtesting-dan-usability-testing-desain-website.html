@@ -306,11 +306,11 @@
             tidak langsung lenyap.</li>
           <li><strong>Uji Sejak Layar Baru Berisi Kotak Polos:</strong> Kurva biaya perubahan Barry Boehm (1981) dan
             rujukan lanjutan IBM Systems Sciences Institute menunjukkan ongkos perbaikan bisa melonjak sekitar 10 kali
-            saat pengkodean hingga mencapai 100 kali sesudah rilis pada sistem berskala besar. Menguji sketsa kasar
+            saat tahap <em>coding</em> hingga mencapai 100 kali sesudah rilis pada sistem berskala besar. Menguji sketsa kasar
             menghemat berpekan-pekan revisi.</li>
           <li><strong>Lima Penguji Awam Mengungkap Mayoritas Cacat Alur:</strong> Model matematis Jakob Nielsen dan
             Thomas Landauer menunjukkan lima pengguna kualitatif dalam satu persona menemukan sekitar 85 persen hambatan
-            kegunaan, asalkan kamu diam mengamati perilaku tanpa memberi bocoran aturan.</li>
+            <em>usability</em>, asalkan kamu diam mengamati perilaku tanpa memberi bocoran aturan.</li>
         </ul>
       </div>
 
@@ -361,7 +361,7 @@
 
         <p>
           <strong>Batas analogi rumah ini perlu dicatat:</strong> tamu di dunia nyata umumnya masih punya rasa sungkan
-          sehingga mau bertanya letak lampu, sedangkan pengunjung website tidak berutang kesabaran apa pun. Begitu
+          sehingga mau bertanya letak lampu, sedangkan pengunjung website tidak punya alasan untuk bersabar. Begitu
           tersesat beberapa detik, mereka langsung menutup tab tanpa pernah mengirim pesan perpisahan.
         </p>
 
@@ -428,7 +428,7 @@
         </p>
 
         <p>
-          Namun, ketika seorang penguji awam membuka layar itu, gerak kursor <em>mouse</em> miliknya berhenti mendadak
+          Namun, ketika seorang penguji awam membuka layar itu, gerak kursor <em>mouse</em>-nya berhenti mendadak
           tepat di atas tombol "Lanjut". Ia menggulir ke atas, turun lagi mencari rincian biaya tambahan, menghela napas
           pendek, lalu menoleh ragu sambil bertanya, <em>"Kalau saya klik ini, saldo langsung terpotong atau masih ada
             halaman konfirmasi?"</em>
@@ -508,7 +508,7 @@
           (<em>Cost-of-Change Curve</em>) yang kemudian sering diringkas bersama laporan <strong>IBM Systems Sciences
             Institute</strong> sebagai aturan 1-10-100: memperbaiki kekeliruan kebutuhan atau desain di tahap awal
           menjadi patokan dasar <strong>1x</strong>, melonjak sekitar <strong>10x</strong> saat kesalahan baru ketahuan
-          di tengah pengkodean, dan dapat menembus <strong>100x</strong> begitu produk telanjur dirilis. Angka batas
+          di tengah proses <em>coding</em>, dan dapat menembus <strong>100x</strong> begitu produk telanjur dirilis. Angka batas
           atas 100x itu terutama berlaku pada sistem berskala besar atau kritis; pada proyek kecil dan iteratif
           kurvanya lebih landai, tetapi ongkos revisi pascarilis tetap jauh lebih mahal daripada memperbaiki sketsa
           awal.
@@ -533,7 +533,7 @@
                 <td>Hampir nihil; pembuat belum terikat emosi ataupun tenaga pada kode.</td>
               </tr>
               <tr>
-                <td><strong>Tahap Pengkodean Aktif</strong></td>
+                <td><strong>Tahap <em>Coding</em> Aktif</strong></td>
                 <td><strong>Sekitar 10x</strong></td>
                 <td>Menulis ulang komponen HTML/CSS/JavaScript, mengubah skema alur data, dan mengulang uji regresi.</td>
                 <td>Jadwal rilis meleset, tim mulai lelah, dan kompromi tambal sulam mulai masuk ke kode.</td>
@@ -601,7 +601,7 @@
           menyelamatkan mereka. Lima detik hening itulah data termahal yang sedang kamu cari.
         </p>
 
-        <h3>Membaca Gerak Tubuh, Jeda, dan Desahan daripada Jawaban Sopan</h3>
+        <h3>Membaca Gerak Tubuh, Jeda, dan Desahan, Bukan Jawaban Sopan</h3>
 
         <p>
           Manusia terlatih untuk bersikap ramah kepada orang yang baru meminta tolong. Seorang penguji bisa saja
@@ -621,7 +621,7 @@
             gumaman <em>"eh, kok balik lagi?"</em> menandakan beban kognitif yang melonjak mendadak.</li>
           <li><strong>Kursor yang bolak-balik di atas dua tombol:</strong> Gerakan ragu seperti ini membuktikan hierarki
             visual atau pembedaan label aksi belum tegas.</li>
-          <li><strong>Tubuh mencondong mendekati layar:</strong> Isyarat fisik bahwa ukuran huruf terlalu kecil, kontras
+          <li><strong>Tubuh condong mendekati layar:</strong> Isyarat fisik bahwa ukuran huruf terlalu kecil, kontras
             teks abu-abu terlalu tipis, atau informasi kunci terselip di ruang sempit.</li>
           <li><strong>Tarikan napas kaget atau klik ulang berkali-kali:</strong> Sinyal bahwa sistem merespons di luar
             dugaan atau tidak memberi umpan balik visual setelah tombol ditekan.</li>
@@ -718,13 +718,13 @@
           mematahkan ketakutan ini lewat makalah klasik di konferensi <em>INTERCHI '93</em> (1993) yang kemudian
           dipopulerkan <strong>Nielsen Norman Group</strong> pada tahun 2000. Mereka memodelkan jumlah masalah yang
           ditemukan dengan persamaan <code>N(1 - (1 - L)^n)</code>, sehingga proporsi masalah yang terungkap adalah
-          <code>1 - (1 - L)^n</code>. Di sini, <code>N</code> adalah total masalah kegunaan pada desain,
+          <code>1 - (1 - L)^n</code>. Di sini, <code>N</code> adalah total masalah <em>usability</em> pada desain,
           <code>L</code> adalah proporsi masalah yang rata-rata ditemukan satu pengguna (rata-rata empiris
           <code>L = 0,31</code>), dan <code>n</code> adalah jumlah penguji.
         </p>
 
         <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
-          aria-label="Kurva Penemuan Masalah Kegunaan Jakob Nielsen dan Thomas Landauer (L = 0,31)">
+          aria-label="Kurva Penemuan Masalah usability Jakob Nielsen dan Thomas Landauer (L = 0,31)">
           <table class="post-prose-table post-table">
             <thead>
               <tr>
@@ -764,7 +764,7 @@
         </div>
 
         <p>
-          Pola imbal hasil yang menurun ini melahirkan strategi iteratif: daripada memborong 15 penguji sekaligus di
+          Pola temuan yang makin menyusut ini melahirkan strategi iteratif: daripada memborong 15 penguji sekaligus di
           satu draf, uji 5 orang pertama, perbaiki masalah besarnya, lalu uji 5 orang kedua untuk memverifikasi
           perbaikan sekaligus memburu celah baru yang sebelumnya tertutup.
         </p>
@@ -782,9 +782,9 @@
             dan penjual, atau portal sekolah untuk guru dan orang tua, memiliki perilaku tugas yang berbeda. Kamu harus
             menguji 5 orang untuk <em>masing-masing</em> kelompok persona, bukan 5 orang dicampur jadi satu.</li>
           <li><strong>Alur berisiko tinggi:</strong> Pada aplikasi medis, transaksi keuangan bernilai besar, atau sistem
-            keselamatan, sisa 15 persen celah kegunaan yang tidak tertangkap di putaran pertama bisa berakibat fatal dan
+            keselamatan, sisa 15 persen celah <em>usability</em> yang tidak tertangkap di putaran pertama bisa berakibat fatal dan
             menuntut putaran pengujian berulang yang jauh lebih ketat.</li>
-          <li><strong>Pemungutan suara selera visual:</strong> Menanyakan apakah lima orang lebih menyukai tombol biru
+          <li><strong><em>Voting</em> selera visual:</strong> Menanyakan apakah lima orang lebih menyukai tombol biru
             atau hijau tidak pernah sah mewakili pasar. Uji kegunaan lima orang dirancang untuk menemukan hambatan
             perilaku, bukan menjalankan jajak pendapat selera estetika.</li>
         </ol>
@@ -818,7 +818,7 @@
         <p>
           Ada satu batasan teknis pada <em>think-aloud protocol</em> yang perlu kamu jaga: berbicara sambil bekerja
           memperlambat gerak alami seseorang. Oleh sebab itu, jangan memakai sesi <em>think-aloud</em> sebagai
-          penghitung <em>stopwatch</em> untuk mengukur kecepatan interaksi. Gunakan metode ini murni untuk memahami
+          pengukur waktu (<em>stopwatch</em>) untuk menilai kecepatan interaksi. Gunakan metode ini murni untuk memahami
           alasan di balik setiap jeda dan salah klik.
         </p>
 
@@ -836,7 +836,7 @@
               mengira apa yang akan muncul di layar berikutnya?"</em> Jawaban mereka langsung memperlihatkan label tombol
             mana yang ambigu.</li>
           <li><strong>Perasaan (<em>emotion</em>):</strong> Tanyakan, <em>"Bagaimana perasaanmu saat formulir itu
-              meminta nomor KTP sebelum menampilkan rincian harga?"</em> Kalimat ini menangkap friksi kepercayaan yang
+              meminta nomor KTP sebelum menampilkan rincian harga?"</em> Kalimat ini menangkap rasa tidak percaya yang
             sering luput dari log klik semata.</li>
         </ul>
 
@@ -881,20 +881,20 @@
                 <td><strong>Komentar selera tunggal tanpa hambatan tugas</strong></td>
                 <td>Satu penguji mengaku kurang suka warna arang plum, tetapi menuntaskan alur tanpa jeda.</td>
                 <td><strong>Catat di arsip</strong> dan jangan langsung mengubah desain.</td>
-                <td>Selera estetika satu orang bukan cacat kegunaan dan rawan memicu revisi tanpa ujung.</td>
+                <td>Selera estetika satu orang bukan cacat <em>usability</em> dan rawan memicu revisi tanpa ujung.</td>
               </tr>
               <tr>
                 <td><strong><em>Unexpected engagement</em></strong></td>
                 <td>Beberapa penguji antusias mencoba kalkulator estimasi kecil yang terselip di bawah halaman.</td>
                 <td><strong>Naikkan visibilitas</strong> dan kaji ulang prioritas tata letaknya.</td>
-                <td>Menyingkap fitur bernilai tinggi yang menarik perhatian organik melampaui rencana awal.</td>
+                <td>Menyingkap fitur bernilai tinggi yang menarik perhatian secara alami melampaui rencana awal.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <p>
-          Sikap dalam memakai tabel ini harus tegas: sesi uji coba bukanlah pemungutan suara yang mewajibkan setiap
+          Sikap dalam memakai tabel ini harus tegas: sesi uji coba bukanlah ajang <em>voting</em> yang mewajibkan setiap
           permintaan penguji langsung dituruti. Perlakukan masukan seperti gejala medis. Bila dua pasien atau lebih
           merasakan nyeri di titik yang sama, sumber sakitnya nyata dan perlu ditangani, tetapi kamu sebagai perancang
           yang menentukan obat terbaik agar tidak mengganggu bagian lain. Batas analogi medis ini tetap perlu diingat:
@@ -923,7 +923,7 @@
             skenarionya dengan bahasa sehari-hari tanpa menyebut nama menu atau teks tombol yang ingin diuji.</li>
           <li><strong>Undang satu hingga tiga penguji di luar proyekmu (2 menit):</strong> Ajak rekan dari bidang kerja
             lain, anggota keluarga yang jarang memakai aplikasi teknis, atau kenalan yang belum pernah melihat drafmu
-            sebelumnya. Duduklah di samping mereka atau bagikan tautan prototipe lewat panggilan layar.</li>
+            sebelumnya. Duduklah di samping mereka atau bagikan tautan prototipe lewat <em>video call</em> sambil berbagi layar.</li>
           <li><strong>Jalankan sesi diam dengan <em>think-aloud</em> (7 menit):</strong> Katakan bahwa kamu sedang
             menguji website-nya dan tidak ada jawaban salah. Minta mereka menyuarakan pikiran sambil menuntaskan tugas,
             lalu kunci mulutmu rapat-rapat. Catat tiga bukti konkret: titik mereka berhenti, elemen yang salah diklik,
@@ -965,7 +965,7 @@
 
       <!-- AUTO_AUTHOR_START -->
       <aside class="post-author-card" aria-label="Tentang Penulis">
-        <img src="../assets/author-avatar.webp" alt="Ilustrasi profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
         <div class="post-author-body">
           <span class="post-author-eyebrow">Tentang Penulis</span>
           <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>
