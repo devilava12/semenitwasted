@@ -29,7 +29,7 @@
       featured: false,
       excerpt: 'Suara orang terdekat bisa dikloning AI dari video pendek, sementara liveness check ditembus kamera virtual. Simak cara bertahan dan prinsip Security by Design.',
       contentUrl: '/blog/penipuan-deepfake-suara-dan-celah-liveness-check',
-      coverImage: '',
+      coverImage: 'assets/blog/cover-penipuan-deepfake-suara-dan-celah-liveness-check.webp',
       coverAlt: 'Selenia berdiri waspada di gerbang pos pemeriksaan desa blok voxel bergaya Minecraft sambil memegang perisai gembok dan memeriksa diagram jalur kamera, sementara di balik dinding batu terdapat penyusup yang menancapkan kabel gelap bercahaya ungu langsung ke belakang panel verifikasi wajah untuk memotong jalur lensa kamera, dan kucingnya menekan tuas jeda ungu di dekat panel untuk menahan persetujuan otomatis.',
       author: 'I Putu Dicky Adi Pranatha'
     },
