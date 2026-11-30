@@ -52,8 +52,10 @@
 /blog/page/2/index.html /blog/page/2/ 301
 /blog/page/3/index.html /blog/page/3/ 301
 /blog/page/4/index.html /blog/page/4/ 301
+/blog/page/5/index.html /blog/page/5/ 301
 
 # Published blog posts (.html -> clean URL)
+/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya.html /blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya 301
 /blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif.html /blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif 301
 /blog/mikro-interaksi-taktil-pada-komponen-web.html /blog/mikro-interaksi-taktil-pada-komponen-web 301
 /blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan.html /blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan 301

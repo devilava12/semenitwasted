@@ -6,7 +6,15 @@
     <atom:link href="https://semenitwasted.web.id/rss.xml" rel="self" type="application/rss+xml" />
     <description>Ruang catatan digital seputar desain antarmuka, rekayasa kode frontend, keamanan web, dan refleksi berkarya oleh I Putu Dicky Adi Pranatha.</description>
     <language>id-ID</language>
-    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>MCP Adalah Colokan Universal AI yang Mengubah Alur Figma ke Kode tapi Membawa Risiko Keamanan Baru</title>
+      <link>https://semenitwasted.web.id/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Frontend &amp; Code</category>
+      <description>Pahami apa itu MCP (Model Context Protocol), bedanya dengan REST API, cara Figma MCP membaca Auto Layout, hingga risiko Tool Poisoning dan langkah amannya.</description>
+    </item>
     <item>
       <title>Kenapa Menambah Warna Justru Bikin Desain Web Berantakan dan Cara Membangun Hierarki Monokrom</title>
       <link>https://semenitwasted.web.id/blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif</link>

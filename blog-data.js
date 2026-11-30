@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-33',
+      slug: 'mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya',
+      title: 'MCP Adalah Colokan Universal AI yang Mengubah Alur Figma ke Kode tapi Membawa Risiko Keamanan Baru',
+      date: '2026-11-30',
+      formattedDate: '30 November 2026',
+      readingTime: '23 min read',
+      category: 'frontend-code',
+      categoryLabel: 'Frontend & Code',
+      tags: ['MCP', 'AI Agents', 'Figma MCP', 'Web Security', 'Pemula'],
+      featured: false,
+      excerpt: 'Pahami apa itu MCP (Model Context Protocol), bedanya dengan REST API, cara Figma MCP membaca Auto Layout, hingga risiko Tool Poisoning dan langkah amannya.',
+      contentUrl: '/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya',
+      coverImage: 'assets/blog/cover-mcp-voxel.webp',
+      coverAlt: 'Selenia menancapkan satu kabel konektor universal bercahaya ungu dari robot agen AI ke hub yang tersambung rapi ke layar tata letak Figma, terminal kode, dan perisai gembok di bengkel Minecraft, sementara kucingnya memeriksa kotak alat gelap bercahaya ungu di depan tumpukan kabel lama.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-5',
       slug: 'eksplorasi-monokrom-kontras-tanpa-warna-dekoratif',
       title: 'Kenapa Menambah Warna Justru Bikin Desain Web Berantakan dan Cara Membangun Hierarki Monokrom',
@@ -29,8 +46,8 @@
       featured: false,
       excerpt: 'Desain web berantakan bukan karena kurang warna, melainkan hierarki lemah. Pelajari kontras WCAG 2.2, tipografi 65ch, ritme spasi, dan batas monokrom.',
       contentUrl: '/blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif',
-      coverImage: 'assets/blog/cover-monochrome.webp',
-      coverAlt: 'Ilustrasi seni kertas 3D monokrom berlapis menampilkan kurva topografi kertas arang plum pekat dan lavender terang yang saling mengunci di sekitar bukaan lensa kontras bundar berbahan karton putih gading dengan bayangan ungu halus dan ruang kosong lapang.',
+      coverImage: 'assets/blog/cover-monochrome-voxel.webp',
+      coverAlt: 'Selenia bersama kucingnya menatap bingung dengan tanda tanya ke arah iron golem Minecraft yang berlumuran cat warna-warni berantakan di sebuah desa.',
       author: 'I Putu Dicky Adi Pranatha'
     },
     {
@@ -46,8 +63,8 @@
       featured: false,
       excerpt: 'Tombol web datar sering terasa mati saat diklik. Pelajari 4 status fisik CSS, kurva cubic-bezier, pencegahan sticky hover mobile, dan aksesibilitas.',
       contentUrl: '/blog/mikro-interaksi-taktil-pada-komponen-web',
-      coverImage: 'assets/blog/cover-micro-interactions.webp',
-      coverAlt: 'Ilustrasi seni kertas 3D monokrom berlapis menampilkan potongan melintang tombol mekanikal kertas putih gading di atas pegas kertas terpilin dan riak gelombang kertas melingkar pada kanvas lavender tenang.',
+      coverImage: 'assets/blog/cover-tactile-button-voxel.webp',
+      coverAlt: 'Selenia sedang menekan tombol ungu menyala di atas papan uji tombol taktil sambil memegang pensil di bengkel Minecraft, ditemani kucingnya di samping buku skema status tombol.',
       author: 'I Putu Dicky Adi Pranatha'
     },
     {
@@ -63,8 +80,8 @@
       featured: false,
       excerpt: 'Desain rapi di Figma sering macet saat pengguna tertekan. Pelajari pola Support-Driven UX, stress cases, dan audit antarmuka dari tiket pelanggan.',
       contentUrl: '/blog/melihat-antarmuka-dari-kacamata-dukungan-pelanggan',
-      coverImage: 'assets/blog/cover-customer-support.webp',
-      coverAlt: 'Ilustrasi seni kertas 3D monokrom berlapis menampilkan bukaan lensa bundar kertas putih gading yang menyaring pita kertas gelap melengkung kusut dari kiri bawah menjadi satu kartu antarmuka bersih dan tenang di kanan atas pada kanvas lavender.',
+      coverImage: 'assets/blog/Sunset%20Village%20Interface%20Adventure.webp',
+      coverAlt: 'Ilustrasi pengembara berambut lavender berkacamata goggle memegang tablet sambil menunjuk alur panduan antarmuka pada layar melayang berikon bantuan di desa bergaya blok voxel saat senja, bersama kucing yang ikut mengarahkan penduduk desa voxel yang berkeringat bingung dengan tanda tanya di depan blok peringatan merah.',
       author: 'I Putu Dicky Adi Pranatha'
     },
     {

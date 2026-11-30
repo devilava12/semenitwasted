@@ -22,3 +22,6 @@ ehthumbs.db
 
 # Folder build lokal
 dist/
+
+# Folder lokal (tidak ikut ter-push ke GitHub)
+catatan-pribadi/
