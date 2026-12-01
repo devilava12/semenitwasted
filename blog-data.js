@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-35',
+      slug: 'celah-chrome-cve-2026-134401-dan-penghapusan-xslt',
+      title: 'Satu Tab Chrome Bisa Menembus Sistem Operasi Lewat CVE-2026-134401, dan Alasan XSLT Dihapus',
+      date: '2026-12-01',
+      formattedDate: '1 Desember 2026',
+      readingTime: '13 min read',
+      category: 'frontend-code',
+      categoryLabel: 'Frontend & Code',
+      tags: ['Chrome 158', 'Browser Security', 'CVE-2026-134401', 'XSLT', 'Pemula'],
+      featured: false,
+      excerpt: 'BSSN memperingatkan celah kritis Chrome CVE-2026-134401 (CVSS 9.6). Pahami cara kerja sandbox browser, alasan XSLT dihapus di Chrome 158, dan langkah amannya.',
+      contentUrl: '/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt',
+      coverImage: '',
+      coverAlt: 'Selenia berdiri di ruang kontrol pos pemeriksaan dunia blok voxel bergaya Minecraft di balik dinding kaca dan blok obsidian pengaman, sambil menarik tuas merah-ungu untuk menurunkan gerbang pembaruan penuh ke atas portal tab browser bercahaya ungu yang mulai retak, sementara kucingnya mendorong peti gulungan kertas tua dari rak aktif menuju kotak arsip di samping dispenser blok halaman HTML bersih.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-34',
       slug: 'penipuan-deepfake-suara-dan-celah-liveness-check',
       title: 'Kenapa Deepfake Suara Mudah Mengecoh Saat Kita Panik, dan Liveness Check Tetap Bobol',

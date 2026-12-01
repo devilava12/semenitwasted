@@ -141,7 +141,7 @@
             <!-- BLOG_CATEGORY_PILLS_START -->
             <button type="button" class="category-pill active" data-category="all" aria-pressed="true">
               <span>All Topics</span>
-              <span class="pill-count" id="count-all">34</span>
+              <span class="pill-count" id="count-all">35</span>
             </button>
             <button type="button" class="category-pill" data-category="design-systems" aria-pressed="false">
               <span>Design Systems</span>
@@ -149,7 +149,7 @@
             </button>
             <button type="button" class="category-pill" data-category="frontend-code" aria-pressed="false">
               <span>Frontend &amp; Code</span>
-              <span class="pill-count" id="count-frontend-code">9</span>
+              <span class="pill-count" id="count-frontend-code">10</span>
             </button>
             <button type="button" class="category-pill" data-category="product-support" aria-pressed="false">
               <span>Product &amp; Support</span>
@@ -224,12 +224,36 @@
       <section class="blog-catalog-section" aria-labelledby="catalog-heading">
         <div class="catalog-header">
           <h2 id="catalog-heading" class="catalog-heading">All Articles</h2>
-          <span class="catalog-status" id="catalogStatus" aria-live="polite"><!-- BLOG_CATALOG_STATUS_START -->Showing 1&ndash;8 of 34 essays &bull; Page 1 of 5<!-- BLOG_CATALOG_STATUS_END --></span>
+          <span class="catalog-status" id="catalogStatus" aria-live="polite"><!-- BLOG_CATALOG_STATUS_START -->Showing 1&ndash;8 of 35 essays &bull; Page 1 of 5<!-- BLOG_CATALOG_STATUS_END --></span>
         </div>
 
         <!-- Articles Grid Container (Strictly Newest to Oldest, Synced by build.js) -->
         <div class="blog-articles-grid" id="blogGridContainer">
           <!-- BLOG_GRID_START -->
+          <article class="article-bento-card" data-category="frontend-code" data-tags="chrome 158 browser security cve-2026-134401 xslt pemula">
+            <div class="article-card-body">
+              <div class="card-meta">
+                <span class="category-pill-sm">Frontend &amp; Code</span>
+                <span class="meta-separator" aria-hidden="true">&bull;</span>
+                <span class="reading-time">13 min read</span>
+              </div>
+              <h3 class="card-title">
+                <a href="/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt">Satu Tab Chrome Bisa Menembus Sistem Operasi Lewat CVE-2026-134401, dan Alasan XSLT Dihapus</a>
+              </h3>
+              <p class="card-excerpt">
+                BSSN memperingatkan celah kritis Chrome CVE-2026-134401 (CVSS 9.6). Pahami cara kerja sandbox browser, alasan XSLT dihapus di Chrome 158, dan langkah amannya.
+              </p>
+              <div class="card-footer">
+                <time datetime="2026-12-01" class="card-date">1 Desember 2026</time>
+                <div class="tags-cluster">
+                  <span class="tag-chip">#Chrome 158</span>
+                  <span class="tag-chip">#Browser Security</span>
+                  <span class="tag-chip">#CVE-2026-134401</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="article-bento-card has-cover" data-category="product-support" data-tags="deepfake scam liveness check security by design product support pemula">
             <a href="/blog/penipuan-deepfake-suara-dan-celah-liveness-check" class="article-cover-link" tabindex="-1" aria-hidden="true">
               <div class="article-cover-frame">
@@ -432,35 +456,6 @@
               </div>
             </div>
           </article>
-
-          <article class="article-bento-card has-cover" data-category="frontend-code" data-tags="software engineering extra credits algorithmic thinking estimasi proyek pemula">
-            <a href="/blog/cara-menjadi-developer-berpikir-algoritmis-dan-kerja-tim" class="article-cover-link" tabindex="-1" aria-hidden="true">
-              <div class="article-cover-frame">
-                <img src="assets/blog/Lavender%20Scholar%20in%20the%20Voxel%20Library.webp" alt="Ilustrasi seorang developer berambut lavender yang duduk tekun membaca buku di perpustakaan bergaya blok sambil mengamati diagram holo sistem kode, basis data, struktur alur, dan gir di atas meja kayu bersama kucing lavender yang tertidur di samping buku terbuka." class="article-cover-img" width="800" height="450" loading="lazy" decoding="async">
-              </div>
-            </a>
-            <div class="article-card-body">
-              <div class="card-meta">
-                <span class="category-pill-sm">Frontend &amp; Code</span>
-                <span class="meta-separator" aria-hidden="true">&bull;</span>
-                <span class="reading-time">31 min read</span>
-              </div>
-              <h3 class="card-title">
-                <a href="/blog/cara-menjadi-developer-berpikir-algoritmis-dan-kerja-tim">Hafal Sintaks Saja Tidak Membuatmu Jadi Developer Andal dan Pelajaran dari Dua Video Extra Credits</a>
-              </h3>
-              <p class="card-excerpt">
-                Hafal sintaks saja belum cukup untuk jadi developer andal. Bedah pola pikir algoritmis, baca kode, estimasi proyek, dan kerja tim ala Extra Credits.
-              </p>
-              <div class="card-footer">
-                <time datetime="2026-11-24" class="card-date">24 November 2026</time>
-                <div class="tags-cluster">
-                  <span class="tag-chip">#Software Engineering</span>
-                  <span class="tag-chip">#Extra Credits</span>
-                  <span class="tag-chip">#Algorithmic Thinking</span>
-                </div>
-              </div>
-            </div>
-          </article>
           <!-- BLOG_GRID_END -->
         </div>
 
@@ -492,7 +487,7 @@
             <li><a href="/blog/page/5/#catalog-heading" class="pagination-btn pagination-btn--num" aria-label="Go to page 5">5</a></li>
             <li><a href="/blog/page/2/#catalog-heading" class="pagination-btn pagination-btn--next" rel="next" aria-label="Go to next page, page 2">Next &rarr;</a></li>
           </ul>
-          <p class="pagination-summary">Page 1 of 5 &bull; 34 total essays</p>
+          <p class="pagination-summary">Page 1 of 5 &bull; 35 total essays</p>
         </nav>
         <!-- BLOG_PAGINATION_END -->
       </section>

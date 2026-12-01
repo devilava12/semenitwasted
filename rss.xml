@@ -6,7 +6,15 @@
     <atom:link href="https://semenitwasted.web.id/rss.xml" rel="self" type="application/rss+xml" />
     <description>Ruang catatan digital seputar desain antarmuka, rekayasa kode frontend, keamanan web, dan refleksi berkarya oleh I Putu Dicky Adi Pranatha.</description>
     <language>id-ID</language>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Satu Tab Chrome Bisa Menembus Sistem Operasi Lewat CVE-2026-134401, dan Alasan XSLT Dihapus</title>
+      <link>https://semenitwasted.web.id/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Frontend &amp; Code</category>
+      <description>BSSN memperingatkan celah kritis Chrome CVE-2026-134401 (CVSS 9.6). Pahami cara kerja sandbox browser, alasan XSLT dihapus di Chrome 158, dan langkah amannya.</description>
+    </item>
     <item>
       <title>Kenapa Deepfake Suara Mudah Mengecoh Saat Kita Panik, dan Liveness Check Tetap Bobol</title>
       <link>https://semenitwasted.web.id/blog/penipuan-deepfake-suara-dan-celah-liveness-check</link>
