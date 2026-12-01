@@ -29,8 +29,8 @@
       featured: false,
       excerpt: 'BSSN memperingatkan celah kritis Chrome CVE-2026-134401 (CVSS 9.6). Pahami cara kerja sandbox browser, alasan XSLT dihapus di Chrome 158, dan langkah amannya.',
       contentUrl: '/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt',
-      coverImage: '',
-      coverAlt: 'Selenia berdiri di ruang kontrol pos pemeriksaan dunia blok voxel bergaya Minecraft di balik dinding kaca dan blok obsidian pengaman, sambil menarik tuas merah-ungu untuk menurunkan gerbang pembaruan penuh ke atas portal tab browser bercahaya ungu yang mulai retak, sementara kucingnya mendorong peti gulungan kertas tua dari rak aktif menuju kotak arsip di samping dispenser blok halaman HTML bersih.',
+      coverImage: 'assets/blog/cover-celah-chrome-cve-2026-134401-dan-penghapusan-xslt.webp',
+      coverAlt: 'Selenia menarik tuas merah di ruang kontrol blok voxel untuk menurunkan gerbang pengaman ke atas portal tab browser ungu yang retak, sementara kucingnya mendorong gerobak berisi gulungan kertas tua ke arah peti arsip di samping dispenser lembaran halaman putih bersih.',
       author: 'I Putu Dicky Adi Pranatha'
     },
     {
