@@ -346,7 +346,7 @@
 
         <h2 id="satu-permintaan-tanpa-login-cukup-untuk-mengambil-alih-server">Satu Permintaan Tanpa Login Cukup untuk Mengambil Alih Server</h2>
         <p>
-          Skenario terburuk dalam dunia keamanan siber adalah celah eksekusi kode jarak jauh tanpa autentikasi (*unauthenticated remote code execution*). Dalam skenario ini, penyerang tidak memerlukan nama pengguna, kata sandi, token API, maupun sesi login yang sah. Mereka cukup mengirimkan satu paket permintaan HTTP yang dirancang khusus ke alamat web publik Anda. Ketika server menerima permintaan tersebut, interpreter PHP akan mengalami kegagalan internal yang dapat dimanipulasi untuk menjalankan perintah sistem operasi dengan hak akses proses web server.
+          Skenario terburuk dalam dunia keamanan siber adalah celah eksekusi kode jarak jauh tanpa autentikasi (<em>unauthenticated remote code execution</em>). Dalam skenario ini, penyerang tidak memerlukan nama pengguna, kata sandi, token API, maupun sesi login yang sah. Mereka cukup mengirimkan satu paket permintaan HTTP yang dirancang khusus ke alamat web publik Anda. Ketika server menerima permintaan tersebut, interpreter PHP akan mengalami kegagalan internal yang dapat dimanipulasi untuk menjalankan perintah sistem operasi dengan hak akses proses web server.
         </p>
 
         <p>
@@ -361,7 +361,7 @@
         <ol>
           <li>
             <strong>CVE-2026-109618 (Kerusakan Memori Akibat Batas Alokasi):</strong> 
-            Ketika PHP menerima data masukan berukuran besar, misalnya berkas unggahan atau formulir multipart, PHP memantau batas penggunaan memori yang ditetapkan oleh arahan <code>memory_limit</code>. Jika alokasi melampaui batas tersebut, mesin Zend Engine memicu mekanisme penghentian darurat internal bernama <code>zend_bailout()</code> yang memanfaatkan fungsi bahasa C <code>longjmp()</code> untuk memotong eksekusi secara mendadak. Masalahnya, pemotongan mendadak ini bisa terjadi ketika struktur data internal baru separuh terbentuk. Saat proses pembersihan memori (*request shutdown*) berjalan, interpreter keliru mengira struktur data yang rusak itu valid, lalu mencoba membebaskan pointer yang tidak sah sehingga membuka celah kerusakan memori (*use-after-free*) yang dapat diarahkan menuju eksekusi kode.
+            Ketika PHP menerima data masukan berukuran besar, misalnya berkas unggahan atau formulir multipart, PHP memantau batas penggunaan memori yang ditetapkan oleh arahan <code>memory_limit</code>. Jika alokasi melampaui batas tersebut, mesin Zend Engine memicu mekanisme penghentian darurat internal bernama <code>zend_bailout()</code> yang memanfaatkan fungsi bahasa C <code>longjmp()</code> untuk memotong eksekusi secara mendadak. Masalahnya, pemotongan mendadak ini bisa terjadi ketika struktur data internal baru separuh terbentuk. Saat proses pembersihan memori (<em>request shutdown</em>) berjalan, interpreter keliru mengira struktur data yang rusak itu valid, lalu mencoba membebaskan pointer yang tidak sah sehingga membuka celah kerusakan memori (<em>use-after-free</em>) yang dapat diarahkan menuju eksekusi kode.
           </li>
           <li>
             <strong>CVE-2026-109619 (Kondisi State Global Usang):</strong>
@@ -375,7 +375,7 @@
 
         <h3>Kenapa mod_php Berada di Barisan Paling Rawan</h3>
         <p>
-          Tingkat risiko yang dihadapi setiap server sangat bergantung pada antarmuka penghubung server web yang digunakan (*Server Application Programming Interface* atau SAPI). Dokumentasi resmi tim keamanan PHP menegaskan bahwa seluruh lingkungan yang memproses permintaan web terdampak, termasuk PHP-FPM, php-cgi, FrankenPHP, LiteSpeed, dan Apache dengan modul <code>mod_php</code>.
+          Tingkat risiko yang dihadapi setiap server sangat bergantung pada antarmuka penghubung server web yang digunakan (<em>Server Application Programming Interface</em> atau SAPI). Dokumentasi resmi tim keamanan PHP menegaskan bahwa seluruh lingkungan yang memproses permintaan web terdampak, termasuk PHP-FPM, php-cgi, FrankenPHP, LiteSpeed, dan Apache dengan modul <code>mod_php</code>.
         </p>
 
         <p>
@@ -384,7 +384,7 @@
 
         <h2 id="bagaimana-celah-ini-ditemukan-sebelum-penyerang-sempat-menemukan">Bagaimana Celah Ini Ditemukan Sebelum Penyerang Sempat Menemukannya</h2>
         <p>
-          Menemukan kesalahan logika alokasi memori di dalam jutaan baris kode sumber bahasa C bukanlah pekerjaan mudah. Bug ini bukan kesalahan sintaksis biasa yang bisa ditangkap oleh *linter*, melainkan kondisi balapan mikro (*micro-race condition*) pada saat penanganan galat ekstrim. Penemuan celah ini menyingkap babak baru dalam metodologi audit keamanan perangkat lunak fondasional internet.
+          Menemukan kesalahan logika alokasi memori di dalam jutaan baris kode sumber bahasa C bukanlah pekerjaan mudah. Bug ini bukan kesalahan sintaksis biasa yang bisa ditangkap oleh <em>linter</em>, melainkan kondisi balapan mikro (<em>micro-race condition</em>) pada saat penanganan error ekstrem. Penemuan celah ini menyingkap babak baru dalam metodologi audit keamanan perangkat lunak fondasional internet.
         </p>
 
         <p>
@@ -393,7 +393,7 @@
 
         <h3>Audit Berbantuan AI yang Membongkar Bug Lama</h3>
         <p>
-          Akar penemuan PHP2Shell bermula ketika PHP bergabung dalam program inisiatif keamanan sumber terbuka *Patch the Planet*, sebuah gerakan kolaboratif yang didukung oleh The PHP Foundation untuk memperkuat audit perangkat lunak vital internet. Pada tanggal 30 Juli 2026, firma riset keamanan Calif memulai audit mendalam terhadap basis kode inti PHP menggunakan model penalaran AI tingkat lanjut.
+          Akar penemuan PHP2Shell bermula ketika PHP bergabung dalam program inisiatif keamanan sumber terbuka <em>Patch the Planet</em>, sebuah gerakan kolaboratif yang didukung oleh The PHP Foundation untuk memperkuat audit perangkat lunak vital internet. Pada tanggal 30 Juli 2026, firma riset keamanan Calif memulai audit mendalam terhadap basis kode inti PHP menggunakan model penalaran AI tingkat lanjut.
         </p>
 
         <p>
@@ -411,11 +411,11 @@
 
         <h2 id="konsekuensi-yang-terasa-dari-server-pribadi-sampai-hosting-bersa">Konsekuensi yang Terasa dari Server Pribadi sampai Hosting Bersama</h2>
         <p>
-          Dampak dari kebocoran embargo dan rilis darurat ini langsung menjalar ke seluruh penjuru internet. Dari pengembang yang mengelola server virtual pribadi (VPS), insinyur keandalan situs di perusahaan teknologi, hingga pemilik usaha mikro yang menyewa layanan *shared hosting* murah, semua menghadapi realitas yang sama: memperbarui versi atau menghadapi risiko intrusi.
+          Dampak dari kebocoran embargo dan rilis darurat ini langsung menjalar ke seluruh penjuru internet. Dari pengembang yang mengelola server virtual pribadi (VPS), insinyur keandalan situs di perusahaan teknologi, hingga pemilik usaha mikro yang menyewa layanan <em>shared hosting</em> murah, semua menghadapi realitas yang sama: memperbarui versi atau menghadapi risiko intrusi.
         </p>
 
         <p>
-          Namun, kemudahan melakukan pembaruan tidak terdistribusi secara merata di dunia nyata. Di sinilah jurang teknis antara arsitektur modern dan sistem warisan (*legacy systems*) berubah menjadi krisis operasional.
+          Namun, kemudahan melakukan pembaruan tidak terdistribusi secara merata di dunia nyata. Di sinilah jurang teknis antara arsitektur modern dan sistem warisan (<em>legacy systems</em>) berubah menjadi krisis operasional.
         </p>
 
         <!-- Diagnostic Triage Table Component -->
@@ -460,11 +460,11 @@
 
         <h3>Versi Lama yang Kini Tidak Punya Pelindung</h3>
         <p>
-          Masalah paling pelik dalam ekosistem web adalah keberadaan jutaan instalasi PHP versi lawas yang sudah lama melewati masa akhir dukungan (*End of Life* / EOL). Berdasarkan kebijakan resmi proyek PHP, setiap versi minor hanya mendapatkan dukungan aktif selama dua tahun dan perbaikan keamanan selama dua tahun tambahan. Versi populer seperti PHP 7.4, 8.0, dan 8.1 sudah bertahun-tahun tidak menerima pembaruan resmi dari komunitas inti.
+          Masalah paling pelik dalam ekosistem web adalah keberadaan jutaan instalasi PHP versi lawas yang sudah lama melewati masa akhir dukungan (<em>End of Life</em> / EOL). Berdasarkan kebijakan resmi proyek PHP, setiap versi minor hanya mendapatkan dukungan aktif selama dua tahun dan perbaikan keamanan selama dua tahun tambahan. Versi populer seperti PHP 7.4, 8.0, dan 8.1 sudah bertahun-tahun tidak menerima pembaruan resmi dari komunitas inti.
         </p>
 
         <p>
-          Banyak pemilik situs enggan memperbarui versi karena khawatir kode plugin lawas mereka rusak atau tidak kompatibel dengan standar PHP 8. Menyadari risiko bencana global jika versi lama dibiarkan telanjang, tim keamanan PHP mengambil langkah luar biasa dengan menyediakan cabang *backport* kode sumber minimal untuk cabang 7.4, 8.0, dan 8.1 di repositori GitHub mereka. Langkah darurat ini sangat menolong penyedia Linux enterprise dan pengembang yang mengompilasi biner secara mandiri, tetapi tidak otomatis menolong pengguna shared hosting biasa jika pengelola server mereka lambat bertindak.
+          Banyak pemilik situs enggan memperbarui versi karena khawatir kode plugin lawas mereka rusak atau tidak kompatibel dengan standar PHP 8. Menyadari risiko bencana global jika versi lama dibiarkan telanjang, tim keamanan PHP mengambil langkah luar biasa dengan menyediakan cabang <em>backport</em> kode sumber minimal untuk cabang 7.4, 8.0, dan 8.1 di repositori GitHub mereka. Langkah darurat ini sangat menolong penyedia Linux enterprise dan pengembang yang mengompilasi biner secara mandiri, tetapi tidak otomatis menolong pengguna shared hosting biasa jika pengelola server mereka lambat bertindak.
         </p>
 
         <h3>Mitigasi Sementara yang Sering Disalahpahami</h3>
@@ -473,7 +473,7 @@
         </p>
 
         <p>
-          Menyembunyikan pesan kesalahan dengan menyetel <code>display_errors = Off</code> atau membungkam ekspresi menggunakan operator <code>@</code> sama sekali tidak melindungi sistem Anda. Celah ini terjadi di level interpretasi memori C saat pembersihan fatal error, bukan saat teks galat dicetak ke layar peramban. Begitu pula anggapan bahwa arahan <code>ini_set()</code> di awal berkas index aplikasi dapat menangkal serangan; penyerang memicu kerentanan sebelum parser sempat mengeksekusi fungsi tersebut.
+          Menyembunyikan pesan kesalahan dengan menyetel <code>display_errors = Off</code> atau membungkam ekspresi menggunakan operator <code>@</code> sama sekali tidak melindungi sistem Anda. Celah ini terjadi di level interpretasi memori C saat pembersihan fatal error, bukan saat teks error dicetak ke layar browser. Begitu pula anggapan bahwa arahan <code>ini_set()</code> di awal berkas index aplikasi dapat menangkal serangan; penyerang memicu kerentanan sebelum parser sempat mengeksekusi fungsi tersebut.
         </p>
 
         <p>
@@ -488,7 +488,7 @@ upload_max_filesize = 8M
 ; 2. Menutup jalur eksploitasi status global sesi (CVE-2026-109619)
 session.upload_progress.enabled = 0
 
-; 3. Khusus PHP 8.5: matikan pelacakan galat fatal
+; 3. Khusus PHP 8.5: matikan pelacakan error fatal
 fatal_error_backtraces = 0</code></pre>
 
         <p>
@@ -514,7 +514,7 @@ fatal_error_backtraces = 0</code></pre>
         </p>
 
         <p>
-          Filosofi Rasmus saat itu sangat pragmatis: ia tidak berniat menciptakan bahasa pemrograman baru. Ia hanya ingin alat yang membuat halaman web statis menjadi dinamis dengan usaha sekecil mungkin. Jika sebuah skrip mengalami galat atau kehabisan memori, pendekatan paling logis pada era CGI adalah mematikan proses tersebut secepat mungkin dan membiarkan sistem operasi membersihkan sisanya. Asumsi dasar ini bekerja sempurna untuk situs pribadi dengan puluhan pengunjung per hari, tetapi menjadi bom waktu ketika PHP berevolusi menjadi pelayan jutaan permintaan konkuren per detik.
+          Filosofi Rasmus saat itu sangat pragmatis: ia tidak berniat menciptakan bahasa pemrograman baru. Ia hanya ingin alat yang membuat halaman web statis menjadi dinamis dengan usaha sekecil mungkin. Jika sebuah skrip mengalami error atau kehabisan memori, pendekatan paling logis pada era CGI adalah mematikan proses tersebut secepat mungkin dan membiarkan sistem operasi membersihkan sisanya. Asumsi dasar ini bekerja sempurna untuk situs pribadi dengan puluhan pengunjung per hari, tetapi menjadi bom waktu ketika PHP berevolusi menjadi pelayan jutaan permintaan konkuren per detik.
         </p>
 
         <h3>Zend Engine dan Keputusan Desain yang Masih Hidup Hingga Hari Ini</h3>
@@ -527,12 +527,12 @@ fatal_error_backtraces = 0</code></pre>
         </p>
 
         <p>
-          Zend Engine memperkenalkan model eksekusi *shared-nothing*. Dalam filosofi ini, setiap permintaan web diperlakukan sebagai entitas yang terisolasi total: memori dialokasikan saat permintaan datang, kode dieksekusi, keluaran HTML dikirimkan ke peramban, lalu seluruh memori dibersihkan dalam sekejap. Pengembang web menyukai model ini karena mereka tidak perlu pusing memikirkan kebocoran memori jangka panjang (*memory leaks*) seperti yang dihadapi pengembang Java atau C++. Jika terjadi galat fatal, mesin cukup memanggil <code>longjmp()</code> untuk memutus alur kerja secara paksa. Namun, keputusan untuk mengorbankan penanganan unwinding memori yang ketat demi kecepatan eksekusi inilah yang puluhan tahun kemudian menjadi fondasi hadirnya CVE-2026-109618.
+          Zend Engine memperkenalkan model eksekusi <em>shared-nothing</em>. Dalam filosofi ini, setiap permintaan web diperlakukan sebagai entitas yang terisolasi total: memori dialokasikan saat permintaan datang, kode dieksekusi, keluaran HTML dikirimkan ke browser, lalu seluruh memori dibersihkan dalam sekejap. Pengembang web menyukai model ini karena mereka tidak perlu pusing memikirkan kebocoran memori jangka panjang (<em>memory leaks</em>) seperti yang dihadapi pengembang Java atau C++. Jika terjadi error fatal, mesin cukup memanggil <code>longjmp()</code> untuk memutus alur kerja secara paksa. Namun, keputusan untuk mengorbankan penanganan unwinding memori yang ketat demi kecepatan eksekusi inilah yang puluhan tahun kemudian menjadi fondasi hadirnya CVE-2026-109618.
         </p>
 
         <h2 id="pola-lama-yang-terus-berulang-dalam-sejarah-keamanan-php">Pola Lama yang Terus Berulang dalam Sejarah Keamanan PHP</h2>
         <p>
-          Melihat ke belakang, insiden PHP2Shell bukan kali pertama ekosistem PHP diguncang krisis keamanan berskala global. Ada pola historis yang konsisten dalam evolusi bahasa ini: ketegangan antara kemudahan pemakaian bagi pemula (*developer ergonomics*) melawan prinsip keamanan perangkat lunak yang ketat (*defensive engineering*).
+          Melihat ke belakang, insiden PHP2Shell bukan kali pertama ekosistem PHP diguncang krisis keamanan berskala global. Ada pola historis yang konsisten dalam evolusi bahasa ini: ketegangan antara kemudahan pemakaian bagi pemula (<em>developer ergonomics</em>) melawan prinsip keamanan perangkat lunak yang ketat (<em>defensive engineering</em>).
         </p>
 
         <p>
@@ -541,11 +541,11 @@ fatal_error_backtraces = 0</code></pre>
 
         <h3>Era Konfigurasi yang Terlalu Percaya pada Input Pengguna</h3>
         <p>
-          Bagi mereka yang membangun web di era 2000-an awal bersama PHP 4 dan rilis awal PHP 5, fitur bernama <code>register_globals</code> adalah kenangan buruk yang sulit dilupakan. Demi mempermudah pemula membaca parameter URL atau formulir, fitur ini secara otomatis mengubah setiap parameter HTTP GET dan POST menjadi variabel global di dalam skrip. Parameter <code>?admin=1</code> di bilah peramban secara otomatis menciptakan variabel <code>$admin = 1</code> di dalam kode. Celah otorisasi massal pun meledak di ribuan situs web di seluruh dunia.
+          Bagi mereka yang membangun web di era 2000-an awal bersama PHP 4 dan rilis awal PHP 5, fitur bernama <code>register_globals</code> adalah kenangan buruk yang sulit dilupakan. Demi mempermudah pemula membaca parameter URL atau formulir, fitur ini secara otomatis mengubah setiap parameter HTTP GET dan POST menjadi variabel global di dalam skrip. Parameter <code>?admin=1</code> di bilah browser secara otomatis menciptakan variabel <code>$admin = 1</code> di dalam kode. Celah otorisasi massal pun meledak di ribuan situs web di seluruh dunia.
         </p>
 
         <p>
-          Dibutuhkan waktu bertahun-tahun bagi komunitas untuk menonaktifkan fitur tersebut secara bawaan dan akhirnya menghapusnya secara permanen di PHP 5.4. Pola serupa terjadi pada fitur <code>magic_quotes_gpc</code> dan mode operasi *safe mode*, fitur-fitur tambal sulam yang berusaha melindungi pemrogram ceroboh dari serangan injeksi SQL, tetapi justru melahirkan kerentanan baru dan mengaburkan pemahaman tentang sanitasi data yang benar.
+          Dibutuhkan waktu bertahun-tahun bagi komunitas untuk menonaktifkan fitur tersebut secara bawaan dan akhirnya menghapusnya secara permanen di PHP 5.4. Pola serupa terjadi pada fitur <code>magic_quotes_gpc</code> dan mode operasi <em>safe mode</em>, fitur-fitur tambal sulam yang berusaha melindungi pemrogram ceroboh dari serangan injeksi SQL, tetapi justru melahirkan kerentanan baru dan mengaburkan pemahaman tentang sanitasi data yang benar.
         </p>
 
         <h3>Ketika Celah Tahun 2012 Bangkit Lagi di Tahun 2024</h3>
@@ -567,7 +567,7 @@ fatal_error_backtraces = 0</code></pre>
         </p>
 
         <p>
-          Modernisasi berlanjut lebih solid di era <strong>PHP 8</strong> yang dimulai pada akhir 2020. PHP berevolusi menjadi bahasa modern yang kaya fitur: sistem pengetikan ketat (*strict typing*), kompilator Just-In-Time (JIT), atribut kelas terstruktur, *match expressions*, hingga penanganan galat yang jauh lebih disiplin. Pembentukan <strong>The PHP Foundation</strong> pada akhir 2021 oleh koalisi perusahaan teknologi besar seperti JetBrains, Automattic, Laravel, dan Acquia memastikan pendanaan penuh bagi pengembang inti untuk bekerja secara profesional merawat infrastruktur bahasa. Kehadiran program audit AI seperti *Patch the Planet* adalah buah nyata dari profesionalisasi tata kelola ini; celah PHP2Shell ditemukan dan ditambal oleh tim internal sebelum penyerang sempat memanfaatkannya secara luas di lapangan.
+          Modernisasi berlanjut lebih solid di era <strong>PHP 8</strong> yang dimulai pada akhir 2020. PHP berevolusi menjadi bahasa modern yang kaya fitur: sistem pengetikan ketat (<em>strict typing</em>), kompilator Just-In-Time (JIT), atribut kelas terstruktur, <em>match expressions</em>, hingga penanganan error yang jauh lebih disiplin. Pembentukan <strong>The PHP Foundation</strong> pada akhir 2021 oleh koalisi perusahaan teknologi besar seperti JetBrains, Automattic, Laravel, dan Acquia memastikan pendanaan penuh bagi pengembang inti untuk bekerja secara profesional merawat infrastruktur bahasa. Kehadiran program audit AI seperti <em>Patch the Planet</em> adalah buah nyata dari profesionalisasi tata kelola ini; celah PHP2Shell ditemukan dan ditambal oleh tim internal sebelum penyerang sempat memanfaatkannya secara luas di lapangan.
         </p>
 
         <h2 id="memeriksa-servermu-hari-ini-dan-membaca-php-dengan-kacamata-yang">Memeriksa Servermu Hari Ini dan Membaca PHP dengan Kacamata yang Lebih Jujur</h2>

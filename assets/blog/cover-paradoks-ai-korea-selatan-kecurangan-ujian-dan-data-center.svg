@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Ilustrasi seni kertas berlapis 3D monokrom menampilkan bingkai kacamata kertas putih gading di atas lapisan blok pusat data arang plum bertingkat, dihubungkan pita kertas bergelombang">
+  <defs>
+    <!-- Soft tactile paper drop shadows locked to #450D50 -->
+    <filter id="paperDropLg" x="-18%" y="-18%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#450D50" flood-opacity="0.20"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#211B28" flood-opacity="0.14"/>
+    </filter>
+    <filter id="paperDropMd" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="11" stdDeviation="12" flood-color="#450D50" flood-opacity="0.17"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#211B28" flood-opacity="0.11"/>
+    </filter>
+    <filter id="paperDropSm" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#450D50" flood-opacity="0.14"/>
+    </filter>
+    <filter id="innerCutShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#211B28" flood-opacity="0.34"/>
+    </filter>
+
+    <!-- Subtle paper fiber noise for authentic 350gsm cardstock grain -->
+    <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.13  0 0 0 0 0.10  0 0 0 0 0.16  0 0 0 0.032 0"/>
+    </filter>
+
+    <!-- Palette-locked paper tone gradients -->
+    <linearGradient id="bgPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F3F9"/>
+      <stop offset="55%" stop-color="#F0EDF4"/>
+      <stop offset="100%" stop-color="#E8E1EE"/>
+    </linearGradient>
+    <linearGradient id="ivoryCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F4FC"/>
+    </linearGradient>
+    <linearGradient id="midLavender" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6DFEC"/>
+      <stop offset="100%" stop-color="#D7CDE0"/>
+    </linearGradient>
+    <linearGradient id="slatePlum" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#756A7D"/>
+      <stop offset="100%" stop-color="#5B5066"/>
+    </linearGradient>
+    <linearGradient id="darkMonolith" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E2538"/>
+      <stop offset="100%" stop-color="#1E1825"/>
+    </linearGradient>
+    <linearGradient id="deepChasm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#282032"/>
+      <stop offset="100%" stop-color="#17121D"/>
+    </linearGradient>
+
+    <!-- Circular die-cut aperture clip for the Data Center paper chasm -->
+    <clipPath id="apertureClip">
+      <circle cx="915" cy="430" r="248"/>
+    </clipPath>
+  </defs>
+
+  <!-- Layer 0: Serene full-bleed warm lavender cardstock (#F0EDF4) with generous breathing space -->
+  <rect width="1280" height="720" fill="url(#bgPaper)"/>
+
+  <!-- Layer 1: Subtle stepped topographic background contour sheets (visual movement bottom-left to upper-right) -->
+  <path d="M -40 520 C 170 470, 320 580, 540 500 C 740 425, 920 210, 1320 140 L 1320 760 L -40 760 Z"
+        fill="#EAE3F0" filter="url(#paperDropSm)"/>
+  <path d="M -40 605 C 210 545, 395 645, 625 565 C 830 495, 1020 315, 1320 270 L 1320 760 L -40 760 Z"
+        fill="url(#midLavender)" filter="url(#paperDropMd)"/>
+
+  <!-- Soft neumorphic debossed circular contour rings in open negative space (upper-right serenity) -->
+  <circle cx="915" cy="430" r="292" fill="none" stroke="#E4DCE9" stroke-width="2"/>
+  <circle cx="915" cy="430" r="334" fill="none" stroke="#EAE3F0" stroke-width="1.5" stroke-dasharray="6 10"/>
+
+  <!-- Layer 2: Circular Die-Cut Aperture revealing recessed Data Center Paper Monoliths (#211B28) -->
+  <g>
+    <!-- Recessed aperture rim highlight & depth -->
+    <circle cx="915" cy="430" r="254" fill="#FCFAFD"/>
+    <circle cx="915" cy="430" r="248" fill="url(#deepChasm)"/>
+
+    <!-- Clipped multi-tiered paper theater inside the circular aperture -->
+    <g clip-path="url(#apertureClip)">
+      <!-- Far background stepped paper hills inside aperture -->
+      <path d="M 650 470 Q 790 415 925 455 T 1185 430 L 1185 700 L 650 700 Z"
+            fill="#3B3147" filter="url(#paperDropSm)"/>
+      <path d="M 650 530 Q 820 480 960 525 T 1185 505 L 1185 700 L 650 700 Z"
+            fill="#4B3E59" filter="url(#paperDropSm)"/>
+
+      <!-- Stepped Architectural Data Center Monoliths (Paper Cut Towers) -->
+      <!-- Left background tower -->
+      <g filter="url(#paperDropMd)">
+        <rect x="742" y="340" width="84" height="290" rx="10" fill="#5D516A"/>
+        <rect x="758" y="366" width="52" height="8" rx="4" fill="#211B28" opacity="0.55"/>
+        <rect x="758" y="388" width="52" height="8" rx="4" fill="#211B28" opacity="0.55"/>
+        <rect x="758" y="410" width="52" height="8" rx="4" fill="#211B28" opacity="0.55"/>
+        <rect x="758" y="432" width="52" height="8" rx="4" fill="#211B28" opacity="0.55"/>
+      </g>
+
+      <!-- Right background tower -->
+      <g filter="url(#paperDropMd)">
+        <rect x="1004" y="318" width="90" height="310" rx="10" fill="#6E627A"/>
+        <rect x="1020" y="344" width="58" height="8" rx="4" fill="#211B28" opacity="0.45"/>
+        <rect x="1020" y="366" width="58" height="8" rx="4" fill="#211B28" opacity="0.45"/>
+        <rect x="1020" y="388" width="58" height="8" rx="4" fill="#211B28" opacity="0.45"/>
+        <rect x="1020" y="410" width="58" height="8" rx="4" fill="#211B28" opacity="0.45"/>
+        <rect x="1020" y="432" width="58" height="8" rx="4" fill="#211B28" opacity="0.45"/>
+      </g>
+
+      <!-- Hero central charcoal-plum server monolith -->
+      <g filter="url(#paperDropLg)">
+        <rect x="850" y="256" width="128" height="380" rx="14" fill="url(#darkMonolith)" stroke="#473B55" stroke-width="1.5"/>
+        <!-- Subtle ivory paper-slit server vents -->
+        <rect x="872" y="290" width="84" height="10" rx="5" fill="#F0EDF4" opacity="0.88"/>
+        <rect x="872" y="316" width="60" height="10" rx="5" fill="#C9BDD3" opacity="0.65"/>
+        <rect x="872" y="348" width="84" height="10" rx="5" fill="#F0EDF4" opacity="0.88"/>
+        <rect x="872" y="374" width="68" height="10" rx="5" fill="#C9BDD3" opacity="0.65"/>
+        <rect x="872" y="406" width="84" height="10" rx="5" fill="#F0EDF4" opacity="0.88"/>
+        <rect x="872" y="432" width="52" height="10" rx="5" fill="#C9BDD3" opacity="0.65"/>
+        <rect x="872" y="464" width="84" height="10" rx="5" fill="#F0EDF4" opacity="0.72"/>
+      </g>
+
+      <!-- Foreground stepped paper shelf inside lower aperture -->
+      <path d="M 650 582 C 770 555, 920 605, 1185 552 L 1185 700 L 650 700 Z"
+            fill="#F0EDF4" filter="url(#paperDropLg)"/>
+    </g>
+
+    <!-- Crisp beveled die-cut rim shadow -->
+    <circle cx="915" cy="430" r="248" fill="none" stroke="#450D50" stroke-opacity="0.22" stroke-width="4"/>
+  </g>
+
+  <!-- Layer 3: Swooping tactile paper ribbons bridging upper-left Eyeglasses and lower-right Data Center -->
+  <path d="M 165 440 C 310 470, 445 360, 585 385 C 680 402, 745 452, 825 438"
+        fill="none" stroke="#FCFAFD" stroke-width="26" stroke-linecap="round" filter="url(#paperDropMd)"/>
+  <path d="M 225 488 C 365 508, 495 415, 625 440 C 705 455, 765 492, 835 478"
+        fill="none" stroke="#756A7D" stroke-width="10" stroke-linecap="round" opacity="0.65" filter="url(#paperDropSm)"/>
+
+  <!-- Layer 4: Hero Focal Point (Golden Ratio Upper-Left) - Sculpted Ivory Cardstock Eyeglasses (#FCFAFD) -->
+  <g transform="translate(132, 165) rotate(-5)" filter="url(#paperDropLg)">
+    <!-- Subtle shadow backing card relief -->
+    <rect x="16" y="26" width="444" height="196" rx="44" fill="#F0EDF4" stroke="#E4DCE9" stroke-width="1.5"/>
+
+    <!-- Eyeglasses temple arms (minimal folded paper strips) -->
+    <path d="M 28 96 L 68 96" stroke="#211B28" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 408 96 L 448 96" stroke="#211B28" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Main sculpted ivory frame silhouette -->
+    <path d="M 64 58
+             H 194
+             C 214 58, 224 72, 224 92
+             V 132
+             C 224 166, 198 192, 162 192
+             H 108
+             C 72 192, 46 166, 46 132
+             V 92
+             C 46 72, 54 58, 64 58 Z
+             M 282 58
+             H 412
+             C 422 58, 430 72, 430 92
+             V 132
+             C 430 166, 404 192, 368 192
+             H 314
+             C 278 192, 252 166, 252 132
+             V 92
+             C 252 72, 262 58, 282 58 Z"
+          fill="url(#ivoryCard)" stroke="#211B28" stroke-width="10" stroke-linejoin="round"/>
+
+    <!-- Center nose bridge -->
+    <path d="M 222 104 C 231 94, 245 94, 254 104" fill="none" stroke="#211B28" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Left Lens: Clean calm academic lens (human exam paper lines) -->
+    <rect x="66" y="76" width="138" height="96" rx="28" fill="#F5F1F9" stroke="#E4DCE9" stroke-width="2"/>
+    <line x1="92" y1="108" x2="178" y2="108" stroke="#C5BACB" stroke-width="4" stroke-linecap="round"/>
+    <line x1="92" y1="126" x2="162" y2="126" stroke="#C5BACB" stroke-width="4" stroke-linecap="round"/>
+    <line x1="92" y1="144" x2="144" y2="144" stroke="#C5BACB" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Right Lens: Recessed AI smart-glass reticle & micro-camera cutout -->
+    <rect x="272" y="76" width="138" height="96" rx="28" fill="#211B28"/>
+    <!-- Precision laser-cut geometric aperture inside right lens -->
+    <circle cx="341" cy="124" r="30" fill="none" stroke="#F0EDF4" stroke-width="2.5" opacity="0.9"/>
+    <circle cx="341" cy="124" r="14" fill="none" stroke="#C9BDD3" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="341" cy="124" r="4.5" fill="#FCFAFD"/>
+    <!-- Subtle micro-sensor corner pip on temple edge -->
+    <circle cx="392" cy="96" r="4" fill="#756A7D"/>
+    <!-- Geometric framing ticks -->
+    <path d="M 294 102 V 92 H 304 M 388 102 V 92 H 378 M 294 146 V 156 H 304 M 388 146 V 156 H 378"
+          fill="none" stroke="#9B8FA6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layer 5: Minimal floating paper geometry accent (subtle equilibrium marker) -->
+  <g filter="url(#paperDropSm)">
+    <circle cx="574" cy="236" r="14" fill="#FCFAFD" stroke="#E4DCE9" stroke-width="1.5"/>
+    <circle cx="622" cy="216" r="7" fill="#756A7D" opacity="0.75"/>
+  </g>
+
+  <!-- Top tactile paper grain overlay -->
+  <rect width="1280" height="720" filter="url(#paperGrain)" pointer-events="none"/>
+</svg>

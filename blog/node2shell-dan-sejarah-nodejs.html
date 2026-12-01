@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Node2Shell Membongkar Celah di Perbatasan JavaScript dan C, dan Sejarah Node.js Menjelaskan Asalnya | semenitwasted</title>
+  <title>Node2Shell: Celah Brotli Node.js &amp; Sejarah Asalnya | semenitwasted</title>
   <meta name="description"
     content="Bedah CVE-2026-111497 (Node2Shell): bug decoder Brotli di Node.js, cara ditemukan, kenapa bisa ada, dan sejarah 17 tahun Node yang melatarinya.">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-nav.svg">
@@ -16,12 +16,12 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="semenitwasted">
   <meta property="og:url" content="https://semenitwasted.web.id/blog/node2shell-dan-sejarah-nodejs">
-  <meta property="og:title" content="Node2Shell Membongkar Celah di Perbatasan JavaScript dan C, dan Sejarah Node.js Menjelaskan Asalnya | semenitwasted">
+  <meta property="og:title" content="Node2Shell: Celah Brotli Node.js &amp; Sejarah Asalnya | semenitwasted">
   <meta property="og:description"
     content="Bedah CVE-2026-111497 (Node2Shell): bug decoder Brotli di Node.js, cara ditemukan, kenapa bisa ada, dan sejarah 17 tahun Node yang melatarinya.">
   <meta property="og:image" content="https://semenitwasted.web.id/assets/blog/Node2Shell_%20Debugging%20Through%20the%20Night.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Node2Shell Membongkar Celah di Perbatasan JavaScript dan C, dan Sejarah Node.js Menjelaskan Asalnya | semenitwasted">
+  <meta name="twitter:title" content="Node2Shell: Celah Brotli Node.js &amp; Sejarah Asalnya | semenitwasted">
   <meta name="twitter:description"
     content="Bedah CVE-2026-111497 (Node2Shell): bug decoder Brotli di Node.js, cara ditemukan, kenapa bisa ada, dan sejarah 17 tahun Node yang melatarinya.">
   <meta name="twitter:image" content="https://semenitwasted.web.id/assets/blog/Node2Shell_%20Debugging%20Through%20the%20Night.webp">
@@ -444,7 +444,7 @@
         </p>
 
         <p>
-          Cara kerja <em>streaming</em> memaksa decoder membedakan dua kondisi yang sekilas mirip. Kondisi pertama adalah data yang <strong>belum lengkap</strong>: potongan berikutnya masih dalam perjalanan, jadi decoder perlu menyimpan beberapa byte sisa di buffer kecil lalu menunggu. Kondisi kedua adalah data yang <strong>rusak</strong>: formatnya salah dan tidak akan pernah benar, jadi decoder harus berhenti dan melaporkan galat. Advisori Node.js menjelaskan bahwa ketika decoder menemukan <em>block switch</em> yang tidak valid, ia keliru melaporkannya sebagai kondisi pertama. Decoder mengira datanya hanya kurang, padahal datanya cacat permanen.
+          Cara kerja <em>streaming</em> memaksa decoder membedakan dua kondisi yang sekilas mirip. Kondisi pertama adalah data yang <strong>belum lengkap</strong>: potongan berikutnya masih dalam perjalanan, jadi decoder perlu menyimpan beberapa byte sisa di buffer kecil lalu menunggu. Kondisi kedua adalah data yang <strong>rusak</strong>: formatnya salah dan tidak akan pernah benar, jadi decoder harus berhenti dan melaporkan error. Advisori Node.js menjelaskan bahwa ketika decoder menemukan <em>block switch</em> yang tidak valid, ia keliru melaporkannya sebagai kondisi pertama. Decoder mengira datanya hanya kurang, padahal datanya cacat permanen.
         </p>
 
         <p>
@@ -542,11 +542,11 @@
 
         <h3>Ryan Dahl, V8, dan Taruhan pada I/O Non-Blocking</h3>
         <p>
-          Ryan Dahl memperkenalkan Node.js di panggung JSConf EU di Berlin pada November 2009. Cerita yang sering ia ulang tentang asal idenya cukup sederhana: ia melihat <em>progress bar</em> unggahan berkas di Flickr dan merasa janggal bahwa peramban harus terus bertanya ke server untuk mengetahui sudah berapa persen berkas terkirim. Server pada masa itu, terutama Apache dengan model satu thread atau proses per koneksi, menghabiskan banyak sumber daya hanya untuk menunggu jaringan atau disk.
+          Ryan Dahl memperkenalkan Node.js di panggung JSConf EU di Berlin pada November 2009. Cerita yang sering ia ulang tentang asal idenya cukup sederhana: ia melihat <em>progress bar</em> unggahan berkas di Flickr dan merasa janggal bahwa browser harus terus bertanya ke server untuk mengetahui sudah berapa persen berkas terkirim. Server pada masa itu, terutama Apache dengan model satu thread atau proses per koneksi, menghabiskan banyak sumber daya hanya untuk menunggu jaringan atau disk.
         </p>
 
         <p>
-          Dahl bertaruh pada model berbeda: satu <em>event loop</em> yang tidak pernah menunggu. Setiap operasi I/O didaftarkan, lalu program lanjut mengerjakan hal lain sampai hasilnya siap. Untuk bahasanya, ia memilih JavaScript karena dua alasan. Google baru merilis mesin V8 yang cepat bersama peramban Chrome pada 2008, dan JavaScript belum punya pustaka I/O <em>blocking</em> bawaan, sehingga tidak ada kebiasaan lama yang harus dibongkar. Pengembang JavaScript sudah terbiasa dengan <em>callback</em> dari dunia peramban.
+          Dahl bertaruh pada model berbeda: satu <em>event loop</em> yang tidak pernah menunggu. Setiap operasi I/O didaftarkan, lalu program lanjut mengerjakan hal lain sampai hasilnya siap. Untuk bahasanya, ia memilih JavaScript karena dua alasan. Google baru merilis mesin V8 yang cepat bersama browser Chrome pada 2008, dan JavaScript belum punya pustaka I/O <em>blocking</em> bawaan, sehingga tidak ada kebiasaan lama yang harus dibongkar. Pengembang JavaScript sudah terbiasa dengan <em>callback</em> dari dunia browser.
         </p>
 
         <p>
@@ -589,7 +589,7 @@
 
         <h3>Brotli Masuk ke Inti Node pada 2019</h3>
         <p>
-          Brotli dikembangkan di Google oleh Jyrki Alakuijala dan Zoltán Szabadka. Format ini awalnya dirancang pada 2013 untuk mengompresi font web WOFF 2.0, lalu diperluas menjadi format kompresi umum dan dibakukan sebagai RFC 7932 pada 2016. Karena rasionya lebih baik daripada gzip untuk teks web, peramban dan CDN cepat mengadopsinya.
+          Brotli dikembangkan di Google oleh Jyrki Alakuijala dan Zoltán Szabadka. Format ini awalnya dirancang pada 2013 untuk mengompresi font web WOFF 2.0, lalu diperluas menjadi format kompresi umum dan dibakukan sebagai RFC 7932 pada 2016. Karena rasionya lebih baik daripada gzip untuk teks web, browser dan CDN cepat mengadopsinya.
         </p>
 
         <p>
@@ -602,7 +602,7 @@
 
         <h3>Penyesalan Ryan Dahl Soal Keamanan</h3>
         <p>
-          Pada 2018, Ryan Dahl kembali ke panggung JSConf EU dengan presentasi berjudul "10 Things I Regret About Node.js". Salah satu penyesalan yang ia sebut adalah soal keamanan. V8 sebenarnya adalah <em>sandbox</em> yang sangat baik di dalam peramban, tetapi Node membuang sekat itu dan memberi setiap skrip akses penuh ke jaringan, sistem berkas, dan proses. Di presentasi yang sama, Dahl memperkenalkan Deno, runtime baru yang menolak akses tersebut secara bawaan sampai diberi izin eksplisit.
+          Pada 2018, Ryan Dahl kembali ke panggung JSConf EU dengan presentasi berjudul "10 Things I Regret About Node.js". Salah satu penyesalan yang ia sebut adalah soal keamanan. V8 sebenarnya adalah <em>sandbox</em> yang sangat baik di dalam browser, tetapi Node membuang sekat itu dan memberi setiap skrip akses penuh ke jaringan, sistem berkas, dan proses. Di presentasi yang sama, Dahl memperkenalkan Deno, runtime baru yang menolak akses tersebut secara bawaan sampai diberi izin eksplisit.
         </p>
 
         <p>
@@ -689,7 +689,7 @@ if ($http_content_encoding ~* "br") {
         </p>
 
         <p>
-          Di luar urusan tambalan, insiden ini memberi cara pandang yang lebih jujur tentang Node. Node tidak rentan karena memakai JavaScript, dan Node juga tidak aman hanya karena memakai JavaScript. Ryan Dahl membangunnya pada 2009 sebagai jembatan antara bahasa yang aman dari sisi memori dan pustaka sistem yang ditulis dalam C, dan jembatan itulah yang membuat Node cepat sekaligus menjadi tempat sebagian besar celah seriusnya muncul—pola kerapuhan arsitektur yang serupa dengan krisis mesin interpreter pada <a href="/blog/php2shell-dan-sejarah-php">PHP2Shell di ekosistem web</a>. Memahami di mana jahitan itu berada membantu Anda menentukan prioritas: pantau rilis keamanan Node lewat milis nodejs-sec, jadikan pembaruan runtime sebagai rutinitas mingguan alih-alih proyek tahunan, dan perlakukan setiap data dari internet yang menyeberang ke lapisan native sebagai data yang paling perlu dicurigai.
+          Di luar urusan tambalan, insiden ini memberi cara pandang yang lebih jujur tentang Node. Node tidak rentan karena memakai JavaScript, dan Node juga tidak aman hanya karena memakai JavaScript. Ryan Dahl membangunnya pada 2009 sebagai jembatan antara bahasa yang aman dari sisi memori dan pustaka sistem yang ditulis dalam C, dan jembatan itulah yang membuat Node cepat sekaligus menjadi tempat sebagian besar celah seriusnya muncul, sebuah pola kerapuhan arsitektur yang serupa dengan krisis mesin interpreter pada <a href="/blog/php2shell-dan-sejarah-php">PHP2Shell di ekosistem web</a>. Memahami di mana jahitan itu berada membantu Anda menentukan prioritas: pantau rilis keamanan Node lewat milis nodejs-sec, jadikan pembaruan runtime sebagai rutinitas mingguan alih-alih proyek tahunan, dan perlakukan setiap data dari internet yang menyeberang ke lapisan native sebagai data yang paling perlu dicurigai.
         </p>
 
         <h2 id="referensi">Referensi</h2>
