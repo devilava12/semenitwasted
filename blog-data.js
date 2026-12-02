@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-38',
+      slug: 'mekanika-interaksi-sebagai-metafora-desain-website',
+      title: 'Teks Website Bisa Mengaku Ramah, tetapi Mekanika Interaksi yang Membentuk Pengalaman Pengguna',
+      date: '2026-12-02',
+      formattedDate: '2 Desember 2026',
+      readingTime: '19 min read',
+      category: 'design-systems',
+      categoryLabel: 'Design Systems',
+      tags: ['Interaction Design', 'Mechanics as Metaphor', 'Extra Credits', 'UI/UX', 'Pemula'],
+      featured: false,
+      excerpt: 'Teks website bisa mengaku ramah, tetapi mekanika interaksinya yang menentukan kesan pengguna. Bedah metafora desain, ludonarrative dissonance, dan audit UX.',
+      contentUrl: '/blog/mekanika-interaksi-sebagai-metafora-desain-website',
+      coverImage: 'assets/blog/cover-mekanika-interaksi-sebagai-metafora-desain-website.webp',
+      coverAlt: 'Selenia mendorong kubus gelap di atas meja grid dunia blok voxel sementara deretan blok ikon antarmuka putih bergeser menjauh di atas rel bercahaya ungu di atas susunan roda gigi dan tuas mekanis, dengan kucingnya mengintip dari balik meja dan papan simbol senyum tergantung miring di dinding latar.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-37',
       slug: 'css-scroll-driven-animations-baseline-dan-cara-kerjanya',
       title: 'CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya',
@@ -155,7 +172,7 @@
     {
       id: 'post-32',
       slug: 'cara-playtesting-dan-usability-testing-desain-website',
-      title: 'Kenapa Desain Website yang Sudah Jelas Tetap Bikin Pengunjung Bingung dan Pelajaran Playtesting dari Extra Credits',
+      title: 'Kenapa Desain Website yang Sudah Jelas Tetap Bikin Pengunjung Bingung dan Cara Playtesting untuk Mencegahnya',
       date: '2026-11-28',
       formattedDate: '28 November 2026',
       readingTime: '20 min read',
@@ -172,7 +189,7 @@
     {
       id: 'post-31',
       slug: 'kecanduan-game-vs-kompulsi-dan-cara-pulih',
-      title: 'Bermain Game Berjam-Jam Belum Tentu Kecanduan: Bedah Akar dan Cara Pulih dari Dua Video Extra Credits',
+      title: 'Bermain Game Berjam-Jam Belum Tentu Kecanduan: Bedah Akar Kompulsi dan Cara Pulihnya',
       date: '2026-11-26',
       formattedDate: '26 November 2026',
       readingTime: '14 min read',
@@ -189,7 +206,7 @@
     {
       id: 'post-30',
       slug: 'cara-menjadi-developer-berpikir-algoritmis-dan-kerja-tim',
-      title: 'Hafal Sintaks Saja Tidak Membuatmu Jadi Developer Andal dan Pelajaran dari Dua Video Extra Credits',
+      title: 'Hafal Sintaks Saja Tidak Membuatmu Jadi Developer Andal: Cara Berpikir Algoritmis dan Kerja Tim',
       date: '2026-11-24',
       formattedDate: '24 November 2026',
       readingTime: '31 min read',
@@ -206,7 +223,7 @@
     {
       id: 'post-29',
       slug: 'cara-menjadi-producer-dan-memimpin-tim-developer',
-      title: 'Producer Bukan Bos yang Hobi Menyuruh dan Pelajaran Memimpin Tim Developer dari Extra Credits',
+      title: 'Producer Bukan Bos yang Hobi Menyuruh dan Cara Memimpin Tim Developer dengan Benar',
       date: '2026-11-23',
       formattedDate: '23 November 2026',
       readingTime: '27 min read',
@@ -223,7 +240,7 @@
     {
       id: 'post-28',
       slug: 'masalah-praproduksi-desain-website-dan-produk',
-      title: 'Kenapa Proyek Website Sering Terjebak Revisi Panjang dan Pelajaran Praproduksi dari Extra Credits',
+      title: 'Kenapa Proyek Website Sering Terjebak Revisi Panjang dan Cara Mencegahnya Lewat Praproduksi',
       date: '2026-11-21',
       formattedDate: '21 November 2026',
       readingTime: '24 min read',
@@ -240,7 +257,7 @@
     {
       id: 'post-27',
       slug: 'cara-menjadi-desainer-website-dan-mitos-tukang-ide',
-      title: 'Kenapa Punya Ide Keren Saja Tidak Cukup untuk Menjadi Desainer Website dan Pelajaran Karier dari Extra Credits',
+      title: 'Kenapa Punya Ide Keren Saja Tidak Cukup untuk Menjadi Desainer Website dan Mitos Si Tukang Ide',
       date: '2026-11-19',
       formattedDate: '19 November 2026',
       readingTime: '21 min read',
@@ -342,7 +359,7 @@
     {
       id: 'post-21',
       slug: 'cara-berpikir-dan-menganalisis-desain-website',
-      title: 'Cara Berpikir dan Menganalisis Website seperti Desainer Lewat Pelajaran dari Dua Video Extra Credits',
+      title: 'Cara Berpikir dan Menganalisis Desain Website seperti Seorang Desainer',
       date: '2026-11-05',
       formattedDate: '5 November 2026',
       readingTime: '18 min read',

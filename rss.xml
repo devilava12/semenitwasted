@@ -8,6 +8,14 @@
     <language>id-ID</language>
     <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>Teks Website Bisa Mengaku Ramah, tetapi Mekanika Interaksi yang Membentuk Pengalaman Pengguna</title>
+      <link>https://semenitwasted.web.id/blog/mekanika-interaksi-sebagai-metafora-desain-website</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/mekanika-interaksi-sebagai-metafora-desain-website</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Design Systems</category>
+      <description>Teks website bisa mengaku ramah, tetapi mekanika interaksinya yang menentukan kesan pengguna. Bedah metafora desain, ludonarrative dissonance, dan audit UX.</description>
+    </item>
+    <item>
       <title>CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya</title>
       <link>https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya</guid>
@@ -72,7 +80,7 @@
       <description>Desain rapi di Figma sering macet saat pengguna tertekan. Pelajari pola Support-Driven UX, stress cases, dan audit antarmuka dari tiket pelanggan.</description>
     </item>
     <item>
-      <title>Kenapa Desain Website yang Sudah Jelas Tetap Bikin Pengunjung Bingung dan Pelajaran Playtesting dari Extra Credits</title>
+      <title>Kenapa Desain Website yang Sudah Jelas Tetap Bikin Pengunjung Bingung dan Cara Playtesting untuk Mencegahnya</title>
       <link>https://semenitwasted.web.id/blog/cara-playtesting-dan-usability-testing-desain-website</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-playtesting-dan-usability-testing-desain-website</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
@@ -80,7 +88,7 @@
       <description>Desain web terasa jelas bagimu tapi bikin pengunjung bingung? Bedah playtesting Extra Credits, usability testing 5 pengguna Nielsen, dan uji prototipe.</description>
     </item>
     <item>
-      <title>Bermain Game Berjam-Jam Belum Tentu Kecanduan: Bedah Akar dan Cara Pulih dari Dua Video Extra Credits</title>
+      <title>Bermain Game Berjam-Jam Belum Tentu Kecanduan: Bedah Akar Kompulsi dan Cara Pulihnya</title>
       <link>https://semenitwasted.web.id/blog/kecanduan-game-vs-kompulsi-dan-cara-pulih</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/kecanduan-game-vs-kompulsi-dan-cara-pulih</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
@@ -88,7 +96,7 @@
       <description>Main game lama belum tentu adiksi kimiawi. Bedah beda kecanduan game vs kompulsi dari Extra Credits, kriteria WHO ICD-11, dan cara pulih yang nyata.</description>
     </item>
     <item>
-      <title>Hafal Sintaks Saja Tidak Membuatmu Jadi Developer Andal dan Pelajaran dari Dua Video Extra Credits</title>
+      <title>Hafal Sintaks Saja Tidak Membuatmu Jadi Developer Andal: Cara Berpikir Algoritmis dan Kerja Tim</title>
       <link>https://semenitwasted.web.id/blog/cara-menjadi-developer-berpikir-algoritmis-dan-kerja-tim</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-menjadi-developer-berpikir-algoritmis-dan-kerja-tim</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
@@ -96,7 +104,7 @@
       <description>Hafal sintaks saja belum cukup untuk jadi developer andal. Bedah pola pikir algoritmis, baca kode, estimasi proyek, dan kerja tim ala Extra Credits.</description>
     </item>
     <item>
-      <title>Producer Bukan Bos yang Hobi Menyuruh dan Pelajaran Memimpin Tim Developer dari Extra Credits</title>
+      <title>Producer Bukan Bos yang Hobi Menyuruh dan Cara Memimpin Tim Developer dengan Benar</title>
       <link>https://semenitwasted.web.id/blog/cara-menjadi-producer-dan-memimpin-tim-developer</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-menjadi-producer-dan-memimpin-tim-developer</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
@@ -104,7 +112,7 @@
       <description>Proyek web sering macet saat producer bertingkah jadi bos. Bedah peran servant leadership, Iron Triangle, dan cara memimpin tim developer Extra Credits.</description>
     </item>
     <item>
-      <title>Kenapa Proyek Website Sering Terjebak Revisi Panjang dan Pelajaran Praproduksi dari Extra Credits</title>
+      <title>Kenapa Proyek Website Sering Terjebak Revisi Panjang dan Cara Mencegahnya Lewat Praproduksi</title>
       <link>https://semenitwasted.web.id/blog/masalah-praproduksi-desain-website-dan-produk</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/masalah-praproduksi-desain-website-dan-produk</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
@@ -112,7 +120,7 @@
       <description>Kenapa proyek website sering revisi berulang dan lembur? Bedah masalah praproduksi Extra Credits, jebakan Waterfall, vertical slice, dan pola kerja Pixar.</description>
     </item>
     <item>
-      <title>Kenapa Punya Ide Keren Saja Tidak Cukup untuk Menjadi Desainer Website dan Pelajaran Karier dari Extra Credits</title>
+      <title>Kenapa Punya Ide Keren Saja Tidak Cukup untuk Menjadi Desainer Website dan Mitos Si Tukang Ide</title>
       <link>https://semenitwasted.web.id/blog/cara-menjadi-desainer-website-dan-mitos-tukang-ide</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-menjadi-desainer-website-dan-mitos-tukang-ide</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -160,7 +168,7 @@
       <description>Bedah fakta kasus bank diretas Rp2 triliun (Crédit Mutuel Arkéa) dari video Bennix, aturan ganti rugi OJK vs syarat 3T LPS, dan cara mengamankan saldo.</description>
     </item>
     <item>
-      <title>Cara Berpikir dan Menganalisis Website seperti Desainer Lewat Pelajaran dari Dua Video Extra Credits</title>
+      <title>Cara Berpikir dan Menganalisis Desain Website seperti Seorang Desainer</title>
       <link>https://semenitwasted.web.id/blog/cara-berpikir-dan-menganalisis-desain-website</link>
       <guid isPermaLink="true">https://semenitwasted.web.id/blog/cara-berpikir-dan-menganalisis-desain-website</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>

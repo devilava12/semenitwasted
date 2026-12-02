@@ -1,17 +1,24 @@
 ---
 name: paper-cut-art-director
-description: Panduan dan pipeline terstruktur untuk merancang, merekayasa prompt, dan memproduksi aset visual bergaya 3D Paper Cut Art (seni kertas berlapis) khusus blog semenitwasted: memprioritaskan prinsip simpel, minimalis, keheningan monokromatik, dan tekstur taktil neumorphism, bebas dari AI slop, terkunci pada palet warna resmi (#F0EDF4, #211B28, #450D50), dan teroptimasi ke WebP.
+description: Panduan produksi visual inline blog semenitwasted: pilih Diagram Editorial SVG & Wireframe UI Beranotasi Monokrom (Before vs After berkontras ekstrem, otomatis Dark Mode) sebagai standar utama untuk artikel teknis/UI-UX/frontend/product-support, dan 3D Paper Cut Art WebP (<100 KB, palet #F0EDF4/#211B28/#450D50) untuk esai reflektif atau ilustrasi atmosferik.
 ---
 
-# SKILL: Paper Cut Art Director (semenitwasted)
+# SKILL: Visual & Art Director (`semenitwasted`)
 
-Panduan ini mendefinisikan standar artistik, formula rekayasa prompt anti-AI slop, dan alur kerja teknis untuk memproduksi aset visual bergaya **3D Paper Cut Art (Seni Kertas Berlapis)** khusus ekosistem blog dan web **semenitwasted** (I Putu Dicky Adi Pranatha).
+Panduan produksi aset visual inline blog **semenitwasted** (I Putu Dicky Adi Pranatha). Pilih jalur visual yang paling cepat dicerna pembaca sesuai jenis isi artikel:
 
-Sistem ini dirumuskan berdasarkan **analisis dekonstruksi 5 gaya visual kertas teruji** (Topographic Sinuous Flow, Biomorphic Organic Cutouts, Intricate Laser-Cut Lightbox, Paper Theater Quilling, dan Circular Die-Cut Vignette), dipadukan dengan konsensus praktisi visual AI global (Reddit r/midjourney, r/StableDiffusion), prinsip fisika bayangan kertas manual (*shadow physics*), serta harmoni estetika monokrom taktil khas *semenitwasted*.
+## 00. ROUTER PEMILIHAN FORMAT VISUAL (WAJIB CEK PERTAMA)
+
+| Konteks Artikel / Seksi | Format Visual | Referensi Eksekusi |
+| :--- | :--- | :--- |
+| **Artikel teknis, UI/UX, *design systems*, *frontend*, *product support*** (alur sistem, perbandingan *Before vs After*, anatomi UI) — **STANDAR UTAMA** | **Inline SVG Editorial Diagram / Annotated UI Mockup** (kontras ekstrem `✕ BEFORE` vs `✓ AFTER`, otomatis Light & Dark Mode, <5 KB) | Baca [`references/svg-annotated-diagrams.md`](references/svg-annotated-diagrams.md) lalu kerjakan langsung sebagai `<svg>` di dalam `<figure class="post-inline-figure">`. |
+| **Esai reflektif (`reflections`) atau jeda atmosferik murni** yang tidak punya alur teknis atau perbandingan UI, atau saat pengguna secara eksplisit meminta *paper cut art* | **3D Paper Cut Art WebP** (`16:9` full-bleed, `<100 KB`, palet monokrom `#F0EDF4`, `#FCFAFD`, `#211B28`, `#450D50`) | Lanjutkan ke Bab 01–08 di bawah ini. |
+
+*(Hero image sampul atas tetap menggunakan slot ilustrasi Minecraft voxel karakter **Selenia** secara terpisah.)*
 
 ---
 
-## 01. IDENTITAS & PRINSIP UTAMA (CORE PURPOSE)
+## 01. IDENTITAS & PRINSIP 3D PAPER CUT ART (CABANG REFLEKTIF / ATMOSFERIK)
 
 ### Peran: Senior Art Director & Tactile Papercraft Engineer
 - Menggantikan visual digital yang generik dan murahan (*AI slop*) dengan karya seni kertas berlapis yang memiliki bobot fisik, tekstur serat nyata, dan kedalaman bayangan terukur.

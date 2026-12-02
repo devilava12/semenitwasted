@@ -16,7 +16,7 @@ Produce or overhaul articles in `blog/*.html` and `blog-data.js` through three i
 
 - **`blog-article-writing` (Phase 1 & Phase 2):** Owns competitive/SERP structure, 4-pillar Information Gain, E-E-A-T, DOM layout (`blog/*.html`), and `blog-data.js` schema.
 - **`eli5` (Integrated Clarity Lens inside Stage 2 Writer — NOT a separate agent hop):** Owns plain-language explanation of dense mechanisms for beginner readers (`Pemula`), concrete analogies with stated limits, zero minimizers (*mudah, cukup, jelas, tentu saja*), zero em dashes (`—`), and choosing tables/diagrams when prose hides structure.
-- **`paper-cut-art-director` (Parallel Visual Sub-Agent in Stage 2):** Owns 16:9 monochrome 3D paper-cut cover and diagram assets (`#F0EDF4`, `#211B28`, `#450D50`) converted to WebP/SVG.
+- **`paper-cut-art-director` (Visual Direction in Stage 2):** Owns inline blog visuals via two branches: (1) **Default for technical, UI/UX, frontend & product-support posts:** Inline SVG Editorial Diagrams & Extreme-Contrast *Before vs After* Annotated UI Mockups (`references/svg-annotated-diagrams.md`, Light/Dark-mode CSS tokens, readable in 2–3 seconds); (2) **Optional parallel `image-generator` branch for purely reflective essays:** 16:9 monochrome 3D Paper Cut Art WebP (`#F0EDF4`, `#211B28`, `#450D50`, `<100 KB`). Hero cover slots stay manual for **Selenia** Minecraft voxel art (`<!-- TODO: ISI HERO IMAGE -->`, action-only description without physical/clothing details).
 - **`blog-curator` (Independent Stage 3 Auditor Sub-Agent):** Runs in a **fresh context** after writing finishes to eliminate author confirmation bias, stripping Indonesian AI tells (`naskah-id`), verifying factual claims (`[PERLU RUJUKAN]` when unverified), and checking technical SEO + JSON-LD `@graph`.
 
 ---
@@ -52,7 +52,10 @@ Produce or overhaul articles in `blog/*.html` and `blog-data.js` through three i
      - Write `blog/<slug>.html` matching the canonical DOM (`#readingProgressBar`, `[data-site-chrome]`, `main.post-main#main-content`, `.post-tldr-card`, `article.post-prose`, `<h2 id="referensi">Referensi</h2>`, `.post-navigator`) and JSON-LD `@graph` (`https://semenitwasted.web.id/blog/<slug>` without `.html`).
      - Register the post at the top of `BLOG_POSTS` in `blog-data.js` with accurate Brysbaert 200 WPM reading time.
      - Use contextual internal links to real existing `blog/*.html` slugs in prose and `.post-navigator`, while keeping external citations in `<h2 id="referensi">Referensi</h2>` (and optional attribution `.post-tldr-card`).
-3. **Parallel visual branch (when a new cover or diagram is needed):** In the same turn, spawn an **Art Director** sub-agent reading `.agents/skills/paper-cut-art-director/SKILL.md` to craft prompts, generate 16:9 visuals, convert to WebP in `assets/blog/`, and supply exact `width`, `height`, and descriptive `alt` text.
+3. **Visual branch (inline diagrams & optional Art Director):**
+   - **Default (technical, UI/UX, design systems, frontend, product support):** Have the Stage 2 Writer read `.agents/skills/paper-cut-art-director/references/svg-annotated-diagrams.md` and author 1–2 dark-mode-ready inline `<svg>` Editorial Diagrams / Extreme-Contrast *Before vs After* Annotated UI Mockups directly inside `<figure class="post-inline-figure">`.
+   - **Reflective fallback (only when a `reflections` essay has no technical flow/UI comparison, or when 3D Paper Cut Art is explicitly requested):** Spawn a parallel `image-generator` sub-agent following `.agents/skills/paper-cut-art-director/SKILL.md` (Bab 01–08), convert to WebP (`<100 KB`) in `assets/blog/`, and embed with exact `width`, `height`, and descriptive `alt`.
+   - **Hero cover slot:** Leave `<figure class="post-hero-figure">` as a manual Selenia Minecraft voxel placeholder (`<!-- TODO: ISI HERO IMAGE -->`, `coverImage: ''`) unless the user already supplied a hero image.
 
 **Completion criterion:** `blog/<slug>.html` and `blog-data.js` are written, contain 0 em dashes (`—`) in titles/headings/prose, and link only to real files.
 
