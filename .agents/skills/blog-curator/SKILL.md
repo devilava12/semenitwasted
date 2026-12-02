@@ -189,17 +189,20 @@ Periksa elemen berikut bila file HTML atau konfigurasi terkait tersedia:
 
 ---
 
-## 11. Alur Kerja Kurasi
+## 11. Alur Kerja Kurasi (Pemecahan 2 Sub-Agent: 3A Teknis/Fakta → 3B Bahasa Indonesia)
 
-Gunakan urutan ini agar perbaikan berprioritas dan tidak sekadar kosmetik:
+Untuk mencegah fokus terpecah dan pola AI baru yang muncul dari hasil suntingan sendiri, pisahkan kurasi ke **dua peran berurutan** (sebagai 2 sub-agent terpisah pada pipeline penuh, atau 2 sapuan terpisah saat kurasi mandiri):
 
-1. **Pahami konteks:** Identifikasi tujuan artikel, audiens, kategori, file yang harus diedit, pola template, dan batasan yang diberikan pengguna.
-2. **Audit sebelum menulis ulang:** Temukan kekuatan yang perlu dipertahankan, kekurangan faktual, masalah search intent, struktur, SEO, UX, serta gaya bahasa.
-3. **Prioritaskan masalah:** Dahulukan fakta salah, klaim tidak didukung, canonical/URL yang keliru, struktur rusak, tautan penting yang gagal, dan masalah yang menghalangi pembaca. Lanjutkan ke struktur dan bahasa.
-4. **Riset bila diperlukan:** Untuk klaim eksternal, fitur software, harga, kebijakan, standar, atau fakta yang berubah, verifikasi sumber terbaru bila akses web tersedia. Jangan mengarang hasil riset jika tidak bisa memeriksa sumber. Utamakan dokumentasi resmi Google dan changelog Search Central (perhatikan tanggal "terakhir diperbarui"); kebijakan dan fitur Search sering berubah beberapa kali setahun.
-5. **Edit secara konservatif:** Pertahankan isi yang sudah kuat. Jangan menulis ulang seluruh artikel jika perbaikan terarah sudah cukup.
-6. **Periksa hasil:** Baca ulang alur, akurasi, heading, tautan, metadata, konsistensi nada, dan kesesuaian dengan template.
-7. **Laporkan status:** Pisahkan hal yang sudah diperbaiki, hal yang belum dapat diverifikasi, dan rekomendasi opsional. Jangan menyebut pemeriksaan berhasil jika belum dilakukan.
+### Peran 3A — Audit Teknis, SEO & Fakta (`Fact & SEO Auditor`)
+1. **Pahami konteks & audit mekanis:** Jalankan `audit-blog.js --strict`, cek canonical URL (`https://semenitwasted.web.id/blog/<slug>`), JSON-LD `@graph` (tanpa `FAQPage` tersembunyi), `<time datetime>`, dimensi/aksesibilitas gambar & SVG, aturan tanpa nama kanal di judul, serta sinkronisasi `blog-data.js`.
+2. **Verifikasi fakta & rujukan:** Cek klaim utama, tanggal, atribusi, dan URL sitasi pada sumber primer. Tandai klaim yang belum terverifikasi dengan `[PERLU RUJUKAN: ...]`; jangan mengarang pengalaman pribadi.
+3. **Batas ruang lingkup 3A:** Perbaiki cacat teknis, fakta, dan struktur terlebih dahulu tanpa menyibukkan diri dengan polesan gaya bahasa, agar 3B menerima naskah yang sudah akurat secara faktual.
+
+### Peran 3B — Editor Bahasa Indonesia & Humanisasi (`Indonesian Language Editor`)
+1. **Sapuan baca-lantang (*read-aloud pass*):** Baca naskah utuh dari pembuka sampai penutup dengan fokus penuh pada rasa bahasa Indonesia alami (`bahasa-indonesia/references/core.md`) dan kejelasan pemula (`eli5`), tanpa mengubah fakta atau identifier teknis.
+2. **Buru kalke idiom halus & pengulangan lintas-bab:** Tangkap terjemahan harfiah idiom Inggris yang lolos audit mesin (mis. *"satu mata segar"*, *"retakan kepercayaan"*, *"keheningan visual"*, *"tameng legal"*, *"pikiran panik"*, *"Audit Bisukan Teks"*), hilangkan pengulangan pembuka kalimat bertitik dua lintas-bab (mis. *"Patokannya tegas:"* / *"Keputusannya tidak bisa ditawar:"*), buang titik dua kaku di subjudul, dan hindari penutup puitis tiga frasa yang terlalu simetris.
+3. **Cek ulang hasil suntingan sendiri (*anti-edit-induced tells*):** Sebelum selesai, pindai ulang seluruh frasa yang baru kamu tulis untuk memastikan suntinganmu sendiri tidak menciptakan pengulangan frasa baru di bab lain, lalu sinkronkan `wordCount`/`readingTime` jika jumlah kata berubah.
+4. **Laporkan status:** Pisahkan temuan yang sudah diperbaiki (3A dan 3B), hal yang belum dapat diverifikasi, dan `[PERLU RUJUKAN]` bila ada. Jangan menyebut pemeriksaan berhasil jika belum dilakukan.
 
 ---
 

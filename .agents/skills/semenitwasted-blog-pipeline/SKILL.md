@@ -1,38 +1,41 @@
 ---
 name: semenitwasted-blog-pipeline
 description: >-
-  Orchestrate the 3-agent Blueprint -> Write (+ ELI5 + Parallel Art Director) -> Curate
-  pipeline for researching, writing, illustrating, auditing, and publishing blog articles
-  on semenitwasted (blog/*.html + blog-data.js). Combines blog-article-writing, eli5
-  beginner clarity, paper-cut-art-director, and an independent blog-curator sub-agent so
-  author confirmation bias never hides AI tells, em dashes, or SEO/schema drift.
+  Orchestrate the 4-agent Blueprint -> Write (+ ELI5 + SVG Diagrams / Paper Cut Art) ->
+  Fact & SEO Audit (Stage 3A) -> Indonesian Language Edit (Stage 3B) pipeline for researching,
+  writing, illustrating, auditing, and publishing blog articles on semenitwasted (blog/*.html +
+  blog-data.js). Splits technical SEO/fact verification from Indonesian humanization across
+  separate fresh sub-agents so author confirmation bias and split attention never leave AI tells,
+  idiom calques, or schema drift behind.
 ---
 
 # semenitwasted Multi-Agent Blog Pipeline
 
-Produce or overhaul articles in `blog/*.html` and `blog-data.js` through three isolated agent roles (`Blueprint -> Write -> Curate`) so writing, beginner clarity (`eli5`), visual direction (`paper-cut-art-director`), and editorial/SEO auditing (`blog-curator`) never compete in a single polluted context window.
+Produce or overhaul articles in `blog/*.html` and `blog-data.js` through four isolated agent roles (`Blueprint -> Write -> Fact & SEO Audit -> Indonesian Language Edit`) so strategy, writing, technical SEO/fact auditing, and Indonesian read-aloud humanization never compete in the same context window.
 
 ## Why Each Skill Has a Distinct Role in the Pipeline
 
 - **`blog-article-writing` (Phase 1 & Phase 2):** Owns competitive/SERP structure, 4-pillar Information Gain, E-E-A-T, DOM layout (`blog/*.html`), and `blog-data.js` schema.
-- **`eli5` (Integrated Clarity Lens inside Stage 2 Writer — NOT a separate agent hop):** Owns plain-language explanation of dense mechanisms for beginner readers (`Pemula`), concrete analogies with stated limits, zero minimizers (*mudah, cukup, jelas, tentu saja*), zero em dashes (`—`), and choosing tables/diagrams when prose hides structure.
+- **`eli5` (Integrated Clarity Lens inside Stage 2 Writer & Stage 3B Language Editor):** Owns plain-language explanation of dense mechanisms for beginner readers (`Pemula`), concrete analogies with stated limits, zero minimizers (*mudah, cukup, jelas, tentu saja*), zero em dashes (`—`), and choosing tables/diagrams when prose hides structure.
 - **`paper-cut-art-director` (Visual Direction in Stage 2):** Owns inline blog visuals via two branches: (1) **Default for technical, UI/UX, frontend & product-support posts:** Inline SVG Editorial Diagrams & Extreme-Contrast *Before vs After* Annotated UI Mockups (`references/svg-annotated-diagrams.md`, Light/Dark-mode CSS tokens, readable in 2–3 seconds); (2) **Optional parallel `image-generator` branch for purely reflective essays:** 16:9 monochrome 3D Paper Cut Art WebP (`#F0EDF4`, `#211B28`, `#450D50`, `<100 KB`). Hero cover slots stay manual for **Selenia** Minecraft voxel art (`<!-- TODO: ISI HERO IMAGE -->`, action-only description without physical/clothing details).
-- **`blog-curator` (Independent Stage 3 Auditor Sub-Agent):** Runs in a **fresh context** after writing finishes to eliminate author confirmation bias, stripping Indonesian AI tells (`naskah-id`), verifying factual claims (`[PERLU RUJUKAN]` when unverified), and checking technical SEO + JSON-LD `@graph`.
+- **`blog-curator` (Split Across Two Independent Sequential Sub-Agents in Stage 3):**
+  - **Stage 3A — `Fact & SEO Auditor`:** Fresh context dedicated strictly to factual claims, citation URLs, E-E-A-T integrity, technical SEO, JSON-LD `@graph`, exact media/SVG dimensions, channel-name rules, and `blog-data.js` parity.
+  - **Stage 3B — `Indonesian Language Editor`:** Fresh context spawned **after Stage 3A finishes**, dedicated strictly to read-aloud Indonesian naturalness (`naskah-id`, *uji ucap alami*, English idiom calques), cross-section sentence rhythm, edit-induced repetition checks, ELI5 minimizer removal, and EYD V / KBBI polish.
 
 ---
 
-## Stage 1 — Blueprint & Topic Cluster Strategy (`Blueprint Strategist` Sub-Agent)
+## Stage 1 — SERP, PAA Content Gap & Topic Cluster Blueprint (`Blueprint Strategist` Sub-Agent)
 
 1. Run the live blog repository index extractor:
    ```powershell
    node ".agents/skills/semenitwasted-blog-pipeline/scripts/extract-blog-context.js" --index
    ```
 2. Spawn a read-only **Blueprint Strategist** sub-agent (`TypeName: research`, `Role: Blog Blueprint Strategist`) passing:
-   - The user's topic, source material (e.g., video/paper/experience), and target audience.
+   - The user's topic, source material (e.g., video/paper/optional first-person experience notes), and target audience.
    - The live `extract-blog-context.js --index` output.
-   - Brief: *"Read `.agents/skills/blog-article-writing/SKILL.md` (Section 02 / Phase 1). Audit `blog-data.js` for keyword cannibalization and select 2–3 real existing article slugs for contextual internal links and `.post-navigator`. Produce a compact **Phase 1 Content Blueprint**: (a) Next `id`, `slug`, `category`, `categoryLabel`, `tags`, and SEO Title/Meta Description (0 em dash); (b) BLUF (1–2 sentence direct answer); (c) 4 Information Gain pillars (Negative Knowledge, Empirical Benchmark, Friction Story, Decision Framework); (d) Complete `H1` / `H2` / `H3` outline (0 em dash, 0 chapter clichés like `Pendahuluan`/`Kesimpulan`/`Mengenal`/`Memahami`, practical final H2); (e) Primary references & internal link targets."*
+   - Brief: *"Read `.agents/skills/blog-article-writing/SKILL.md` (Section 02 / Phase 1). First, run `search_web` on the target Indonesian primary query and related beginner/community queries (Google Indonesia SERP, People Also Ask, Reddit/Quora/forum discussions) to inspect the top 3–5 ranking Indonesian pages and real user questions. Audit `blog-data.js` for keyword cannibalization and select 2–4 real existing article slugs for contextual internal links and `.post-navigator`. Produce a compact **Phase 1 Content Blueprint**: (a) **SERP & PAA Content Gap Summary** (what top 3–5 Indonesian results already cover, real PAA/community questions uncovered, and the exact missing angle our article fills); (b) Next `id`, `slug`, `category`, `categoryLabel`, `tags`, and SEO Title/Meta Description (0 em dash, zero channel/media names in `H1`/`<title>`/meta); (c) BLUF (1–2 sentence direct answer); (d) 4 Information Gain pillars (Negative Knowledge, Empirical Benchmark, Friction Story, Decision Framework — weaving in user-supplied first-person notes if provided, never inventing personal stories); (e) Complete `H1` / `H2` / `H3` outline answering the uncovered PAA/gap naturally in prose (0 em dash, 0 chapter clichés like `Pendahuluan`/`Kesimpulan`/`Mengenal`/`Memahami`, practical final H2) + inline SVG diagram plan; (f) Verified primary references & internal link targets."*
 
-**Completion criterion:** If the user asked for a blueprint/outline only, present the Stage 1 Blueprint and stop for feedback. If the user asked for a full article, proceed directly to Stage 2.
+**Completion criterion:** Live Indonesian SERP (3–5 top pages) and PAA/community gaps are explicitly documented in the blueprint with zero cannibalization against `blog-data.js`. If the user asked for a blueprint/outline only, present the Stage 1 Blueprint and stop for feedback. If the user asked for a full article, proceed directly to Stage 2.
 
 ---
 
@@ -61,22 +64,24 @@ Produce or overhaul articles in `blog/*.html` and `blog-data.js` through three i
 
 ---
 
-## Stage 3 — Independent Curation & Technical SEO Audit (`Blog Curator` Sub-Agent)
+## Stage 3 — Split Independent Curation (`Fact & SEO Auditor` -> `Indonesian Language Editor`)
 
-Never let the Writer sub-agent audit its own draft.
+Never let the Writer sub-agent audit its own draft, and never overload one curator with both technical/factual verification and read-aloud Indonesian editing. Run two sequential fresh sub-agents:
 
-1. Run the static mechanical auditor on the article:
+1. Run the static mechanical auditor on the draft:
    ```powershell
-   node ".agents/skills/semenitwasted-blog-pipeline/scripts/audit-blog.js" "blog/<slug>.html"
+   node ".agents/skills/semenitwasted-blog-pipeline/scripts/audit-blog.js" "blog/<slug>.html" --strict
    ```
-2. Spawn a fresh **Blog Curator** sub-agent (`Role: Independent Blog Curator`, `EnableWriteTools: true` when direct curation edits are expected, or `TypeName: research` when audit-only) passing:
-   - Target file path `blog/<slug>.html` and `blog-data.js`.
-   - The `audit-blog.js` output from step 1.
-   - Brief: *"Read `.agents/skills/blog-curator/SKILL.md`, `.agents/skills/bahasa-indonesia/references/core.md`, and `.agents/skills/eli5/SKILL.md`. Audit and surgically fix: (1) Any `FAIL`/`WARN` from `audit-blog.js`; (2) Indonesian AI tells (`naskah-id`: pembuka kosmik, subjek hilang karena kata depan, kata hubung 'di mana' tiruan Inggris, pengulangan 'Hal ini', klaim digelembungkan), translationese, and unnatural English-to-Indonesian collocation calques in titles/headings/prose (uji ucap alami, e.g., replace phrases no Indonesian speaker would say like 'pikiran panik'); (3) ELI5 clarity (no minimizers, clear analogy boundaries); (4) EYD Edisi V & KBBI accuracy; (5) Fact & E-E-A-T integrity (never invent first-person experience; mark unverified claims with `[PERLU RUJUKAN: ...]`); (6) JSON-LD `@graph`, canonical URL (`https://semenitwasted.web.id/blog/<slug>`), `<time datetime>`, and `blog-data.js` sync."*
-3. Re-run `audit-blog.js "blog/<slug>.html"` until 0 `FAIL`.
-4. Run `node build.js` to auto-inject `AUTO_TOC` & `AUTO_RELATED`, update `index.html`/`404.html`/`sitemap.xml`/`rss.xml`, and verify ` validateSEO(dist)` reports 0 issues.
+2. **Stage 3A — Spawn `Fact & SEO Auditor` Sub-Agent** (`Role: Fact & SEO Auditor`, `EnableWriteTools: true` when direct fixes are expected, or `TypeName: research` when audit-only) passing `blog/<slug>.html`, `blog-data.js`, and the `audit-blog.js` output:
+   - Brief: *"Read `.agents/skills/blog-curator/SKILL.md` (Sections 1, 3, 4, 6, 7, 8, 9, 10). Focus strictly on technical, factual, and schema accuracy — leave stylistic Indonesian polishing for Stage 3B. Verify and fix: (1) Any `FAIL`/`WARN` from `audit-blog.js --strict`; (2) Primary claims, dates, attributions, and citation URLs (never invent first-person experience; mark unverified claims with `[PERLU RUJUKAN: ...]`); (3) Canonical URL (`https://semenitwasted.web.id/blog/<slug>` without `.html`), JSON-LD `@graph` (zero invisible `FAQPage`), `<time datetime>` sync, exact image/SVG dimensions & accessibility (`width`/`height`/`alt`/`role="img"`), zero channel/media names in `<h1>`/`<title>`/meta/schema headline, Selenia action-only hero alt/caption rule, and `blog-data.js` parity."*
+   - **Completion criterion (Stage 3A):** Zero factual/citation defects, zero schema/canonical/dimension drift, and `blog-data.js` matches HTML.
+3. **Stage 3B — Spawn `Indonesian Language Editor` Sub-Agent** (a **separate fresh sub-agent** launched AFTER Stage 3A finishes; `Role: Indonesian Language Editor`, `EnableWriteTools: true`) passing `blog/<slug>.html` and `blog-data.js`:
+   - Brief: *"Read `.agents/skills/blog-curator/SKILL.md` (Sections 2 & 11), `.agents/skills/bahasa-indonesia/references/core.md`, and `.agents/skills/eli5/SKILL.md`. Focus 100% on Indonesian naturalness and ELI5 clarity — never alter verified facts, dates, URLs, or technical identifiers. Perform a full end-to-end read-aloud pass and surgically fix: (1) Indonesian AI tells (`naskah-id`: pembuka kosmik, subjek hilang karena kata depan, penghubung 'di mana' tiruan Inggris, pengulangan 'Hal ini', klaim digelembungkan); (2) Subtle English-to-Indonesian idiom/collocation calques that escape static regex (*uji ucap alami*, e.g. 'mata segar', 'retakan kepercayaan', 'keheningan visual', 'tameng legal', 'pikiran panik', 'Audit Bisukan Teks'); (3) Cross-section rhythm & edit-induced repetition (eliminate repeated colon-led decrees like 'Patokannya tegas:' / 'Keputusannya tidak bisa ditawar:', stiff colons in H2/H3, and overly symmetric poetic closing triads — then re-scan your own edits to confirm zero newly introduced duplicate phrases); (4) ELI5 clarity (strip subtle minimizers, ground dense terms immediately, keep explicit analogy limits) and EYD V / KBBI accuracy with `repo-natural` terms; (5) Re-sync `wordCount`, `timeRequired`, and `readingTime` across HTML, JSON-LD, and `blog-data.js` if word count shifted."*
+   - **Completion criterion (Stage 3B):** Full article reads aloud naturally in Indonesian from intro to closing paragraph, with zero idiom calques, zero cross-section repetitive decrees, and synced word count/reading time.
+4. Re-run `audit-blog.js "blog/<slug>.html" --strict` until `0 FAIL, 0 WARN`.
+5. Run `node build.js` to auto-inject `AUTO_TOC` & `AUTO_RELATED`, update `index.html`/`404.html`/`sitemap.xml`/`rss.xml`, and verify `validateSEO(dist)` reports `0 issue(s) found`.
 
-**Completion criterion:** `audit-blog.js` exits with 0 `FAIL`, the independent Blog Curator sign-off is complete, and `node build.js` finishes with `0 issue(s) found`.
+**Completion criterion (Stage 3):** Both Stage 3A (`Fact & SEO Auditor`) and Stage 3B (`Indonesian Language Editor`) sign-offs are complete, `audit-blog.js --strict` exits with `0 FAIL, 0 WARN`, and `node build.js` finishes with `0 issue(s) found`.
 
 ---
 
