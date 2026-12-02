@@ -55,6 +55,7 @@
 /blog/page/5/index.html /blog/page/5/ 301
 
 # Published blog posts (.html -> clean URL)
+/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya.html /blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya 301
 /blog/paradoks-ai-korea-selatan-kecurangan-ujian-dan-data-center.html /blog/paradoks-ai-korea-selatan-kecurangan-ujian-dan-data-center 301
 /blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt.html /blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt 301
 /blog/penipuan-deepfake-suara-dan-celah-liveness-check.html /blog/penipuan-deepfake-suara-dan-celah-liveness-check 301

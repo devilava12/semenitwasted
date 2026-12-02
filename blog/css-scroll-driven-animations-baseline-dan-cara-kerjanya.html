@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Scroll-Driven Animations Resmi Baseline | semenitwasted</title>
+  <meta name="description"
+    content="CSS Scroll-Driven Animations resmi Baseline usai Firefox 159 rilis. Pelajari beda scroll() dan view(), alur compositor thread, serta jebakan implementasinya.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-nav.svg">
+  <link rel="canonical" href="https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya">
+  <link rel="alternate" type="application/rss+xml" title="semenitwasted Blog RSS Feed"
+    href="https://semenitwasted.web.id/rss.xml">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="semenitwasted">
+  <meta property="og:url" content="https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya">
+  <meta property="og:title" content="CSS Scroll-Driven Animations Resmi Baseline | semenitwasted">
+  <meta property="og:description"
+    content="CSS Scroll-Driven Animations resmi Baseline usai Firefox 159 rilis. Pelajari beda scroll() dan view(), alur compositor thread, serta jebakan implementasinya.">
+  <meta property="og:image" content="https://semenitwasted.web.id/assets/blog/cover-css-scroll-driven-animations-baseline-dan-cara-kerjanya.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Scroll-Driven Animations Resmi Baseline | semenitwasted">
+  <meta name="twitter:description"
+    content="CSS Scroll-Driven Animations resmi Baseline usai Firefox 159 rilis. Pelajari beda scroll() dan view(), alur compositor thread, serta jebakan implementasinya.">
+  <meta name="twitter:image" content="https://semenitwasted.web.id/assets/blog/cover-css-scroll-driven-animations-baseline-dan-cara-kerjanya.webp">
+
+  <!-- Structured Data: Schema.org @graph (BlogPosting, BreadcrumbList, Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://semenitwasted.web.id/#website",
+        "name": "semenitwasted",
+        "url": "https://semenitwasted.web.id/",
+        "inLanguage": "id-ID",
+        "publisher": {
+          "@id": "https://semenitwasted.web.id/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://semenitwasted.web.id/#organization",
+        "name": "semenitwasted",
+        "url": "https://semenitwasted.web.id/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://semenitwasted.web.id/#logo",
+          "url": "https://semenitwasted.web.id/assets/logo-nav.svg"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://semenitwasted.web.id/#person",
+        "name": "I Putu Dicky Adi Pranatha",
+        "alternateName": "semenitwasted",
+        "jobTitle": "Designer & Product Support Professional",
+        "url": "https://semenitwasted.web.id/about",
+        "image": "https://semenitwasted.web.id/assets/avatar-illustration.png",
+        "sameAs": [
+          "https://www.linkedin.com/in/reionnyx/",
+          "https://www.instagram.com/reionportfolio/",
+          "https://stock.adobe.com/contributor/207802543/dicky",
+          "https://thenounproject.com/creator/ReionDesign/",
+          "https://www.flaticon.com/authors/reion"
+        ],
+        "email": "mailto:semenitwasted@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bali, Indonesia"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "ITB STIKOM Bali"
+        },
+        "knowsAbout": [
+          "UI/UX Design",
+          "Design Systems",
+          "Usability Testing",
+          "Product Support",
+          "Customer Support",
+          "Frontend Development",
+          "Web Accessibility",
+          "Vector Icon Design"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#webpage",
+        "url": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya",
+        "name": "CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya",
+        "description": "CSS Scroll-Driven Animations resmi Baseline usai Firefox 159 rilis. Pelajari beda scroll() dan view(), alur compositor thread, serta jebakan implementasinya.",
+        "inLanguage": "id-ID",
+        "isPartOf": {
+          "@id": "https://semenitwasted.web.id/#website"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#primaryimage"
+        },
+        "breadcrumb": {
+          "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#article"
+        }
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#article",
+        "mainEntityOfPage": {
+          "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#webpage"
+        },
+        "headline": "CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya",
+        "description": "CSS Scroll-Driven Animations resmi Baseline usai Firefox 159 rilis. Pelajari beda scroll() dan view(), alur compositor thread, serta jebakan implementasinya.",
+        "image": {
+          "@type": "ImageObject",
+          "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#primaryimage",
+          "url": "https://semenitwasted.web.id/assets/blog/cover-css-scroll-driven-animations-baseline-dan-cara-kerjanya.webp",
+          "contentUrl": "https://semenitwasted.web.id/assets/blog/cover-css-scroll-driven-animations-baseline-dan-cara-kerjanya.webp",
+          "width": 1024,
+          "height": 576,
+          "caption": "Tuas mekanis menggerakkan deretan kartu di sepanjang rel vertikal bercahaya ungu secara serempak dengan bilah indikator progres di sisi kanan."
+        },
+        "datePublished": "2026-12-02T09:05:00+08:00",
+        "dateModified": "2026-12-02T09:05:00+08:00",
+        "inLanguage": "id-ID",
+        "articleSection": "Frontend & Code",
+        "keywords": "CSS Scroll Animations, Baseline 2026, Web Performance, Frontend Architecture, Pemula",
+        "wordCount": 2205,
+        "timeRequired": "PT13M",
+        "author": {
+          "@id": "https://semenitwasted.web.id/#person"
+        },
+        "publisher": {
+          "@id": "https://semenitwasted.web.id/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://semenitwasted.web.id/blog#blog"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "CSS Scroll-Driven Animations"
+          },
+          {
+            "@type": "Thing",
+            "name": "Baseline 2026"
+          },
+          {
+            "@type": "Thing",
+            "name": "Web Performance"
+          },
+          {
+            "@type": "Thing",
+            "name": "Compositor Thread"
+          },
+          {
+            "@type": "Thing",
+            "name": "Frontend Architecture"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "WebPage",
+            "name": "W3C. Scroll-driven Animations Module Level 1.",
+            "url": "https://www.w3.org/TR/scroll-animations-1/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. Firefox 159 for developers.",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/159"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. CSS scroll-driven animations.",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. animation-timeline CSS property.",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Chrome for Developers. Animate elements on scroll with Scroll-driven animations.",
+            "url": "https://developer.chrome.com/docs/css-ui/scroll-driven-animations"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://semenitwasted.web.id/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://semenitwasted.web.id/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya",
+            "item": "https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../assets/fonts/rubik.css">
+  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../site-chrome.js"></script>
+</head>
+
+<body>
+  <!-- Scroll Reading Progress Indicator -->
+  <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
+
+  <div class="portfolio-page-wrapper blog-page-wrapper">
+
+    <!-- Global Navigation via site-chrome.js with relative base path -->
+    <div data-site-chrome data-active-page="blog" data-base-path="../"></div>
+
+    <main class="post-main" id="main-content">
+
+      <!-- Breadcrumbs -->
+      <nav class="post-breadcrumb" aria-label="Breadcrumbs">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Frontend &amp; Code</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="post-header">
+        <h1 class="post-title">CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya</h1>
+        <div class="post-meta-row">
+          <span>Oleh <a href="/about" rel="author" class="post-author-link"><strong>I Putu Dicky Adi Pranatha</strong></a></span>
+          <span aria-hidden="true">&bull;</span>
+          <time datetime="2026-12-02">2 Desember 2026</time>
+          <span aria-hidden="true">&bull;</span>
+          <span>13 min read</span>
+          <span aria-hidden="true">&bull;</span>
+          <span class="category-pill-sm">Frontend &amp; Code</span>
+        </div>
+      </header>
+
+      <!-- Post Cover Hero Figure -->
+      <figure class="post-hero-figure">
+        <div class="post-hero-frame">
+          <img src="../assets/blog/cover-css-scroll-driven-animations-baseline-dan-cara-kerjanya.webp"
+            alt="Ilustrasi bengkel dunia blok voxel menampilkan seorang karakter menarik tuas mekanis untuk menggerakkan empat panel kartu gading ke atas sepanjang rel vertikal bercahaya ungu, sementara seekor kucing duduk di bawah menatap deretan kartu dan bilah indikator progres ungu yang terisi di sisi kanan."
+            class="post-hero-img" width="1024" height="576" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="post-figure-caption">Tuas mekanis menggerakkan deretan kartu di sepanjang rel vertikal bercahaya ungu secara serempak dengan bilah indikator progres di sisi kanan.</figcaption>
+      </figure>
+
+      <!-- TL;DR Summary Bento Card -->
+      <div class="post-tldr-card" role="region" aria-label="Quick Summary">
+        <span class="tldr-badge">TL;DR / Ringkasan Cepat</span>
+        <ul class="tldr-list">
+          <li><strong>Resmi Baseline Newly Available:</strong> Rilis Firefox 159 pada 27 Oktober 2026 mengaktifkan CSS Scroll-Driven Animations secara bawaan, menyusul Chrome 115 dan Safari 26 sehingga fitur ini hadir lintas tiga mesin utama <em>browser</em>.</li>
+          <li><strong>Beda <code>scroll()</code> dan <code>view()</code>:</strong> Fungsi <code>scroll()</code> mengikat progres animasi ke jarak gulir kontainer dari 0% hingga 100%, sedangkan <code>view()</code> melacak posisi masuk dan keluar satu elemen di dalam area pandang.</li>
+          <li><strong>Batas Kegunaan dan Pengaman Wajib:</strong> Animasi tetap macet jika mengubah properti <em>layout</em> seperti <code>width</code> dan berisiko membuat konten hilang bila aturan animasi tidak dibungkus <code>@supports</code> serta <code>prefers-reduced-motion</code>.</li>
+        </ul>
+      </div>
+
+      <!-- AUTO_TOC_START -->
+      <details class="post-toc-card">
+        <summary class="post-toc-summary">
+          <span>Daftar Isi Artikel</span>
+          <span class="post-toc-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <nav aria-label="Daftar isi artikel">
+          <ol class="post-toc-list">
+            <li><a href="#mengapa-event-scroll-javascript-sering-tersendat-sebelum-css-mengambil-alih">Mengapa Event Scroll JavaScript Sering Tersendat Sebelum CSS Mengambil Alih</a></li>
+            <li><a href="#dua-mesin-penggerak-di-balik-animation-timeline-yang-punya-fungsi-berbeda">Dua Mesin Penggerak di Balik animation-timeline yang Punya Fungsi Berbeda</a></li>
+            <li><a href="#empat-jebakan-implementasi-yang-sering-mematikan-konten-dan-performa">Empat Jebakan Implementasi yang Sering Mematikan Konten dan Performa</a></li>
+            <li><a href="#kerangka-keputusan-antara-css-scroll-driven-animations-dan-javascript">Kerangka Keputusan Antara CSS Scroll-Driven Animations dan JavaScript</a></li>
+            <li><a href="#pola-produksi-bilah-progres-dan-kartu-muncul-halus-yang-aman-dirilis">Pola Produksi Bilah Progres dan Kartu Muncul Halus yang Aman Dirilis</a></li>
+          </ol>
+        </nav>
+      </details>
+      <!-- AUTO_TOC_END -->
+
+      <!-- Article Body -->
+      <article class="post-prose">
+        <p>
+          <strong>Rilis Firefox 159 pada 27 Oktober 2026 resmi membawa CSS Scroll-Driven Animations ke status Baseline di tiga mesin <em>browser</em> utama, memungkinkan animasi berbasis gulir berjalan di <em>compositor thread</em> tanpa skrip pemantau posisi. Meski demikian, fitur ini hanya cocok untuk gerak visual yang terikat pada posisi gulir, bukan logika pemicu satu arah atau perubahan data DOM.</strong>
+        </p>
+
+        <p>
+          Selama bertahun-tahun, pengembang web menulis JavaScript hanya untuk membuat bilah progres baca di atas artikel atau kartu yang meluncur naik saat halaman digeser. Ketika pengguna menggulir cepat di ponsel kelas menengah, tampilan kerap tersendat karena perhitungan posisi berebut waktu eksekusi dengan skrip lain.
+        </p>
+
+        <p>
+          Kini, setelah Safari, Chrome, Edge, dan Firefox sama-sama mendukung <code>animation-timeline</code> secara bawaan, menyalin pustaka animasi gulir JavaScript hanya menambah beban prosesor. Sebaliknya, memindahkan seluruh efek ke CSS tanpa menjaga batas properti <em>compositor</em> dan aksesibilitas justru berisiko menghilangkan konten dari layar.
+        </p>
+
+        <p>
+          Tulisan ini mengurai cara kerja jalur render gulir, beda fungsi <code>scroll()</code> dan <code>view()</code>, empat jebakan implementasi yang wajib dicegah, serta batas memilih antara CSS dan <code>IntersectionObserver</code>.
+        </p>
+
+        <h2 id="mengapa-event-scroll-javascript-sering-tersendat-sebelum-css-mengambil-alih">Mengapa Event Scroll JavaScript Sering Tersendat Sebelum CSS Mengambil Alih</h2>
+
+        <p>
+          Sebelum ada spesifikasi W3C CSS Scroll-Driven Animations, cara menyinkronkan posisi elemen dengan jari pengguna adalah mendengarkan <em>event</em> <code>scroll</code> lewat JavaScript. Masalahnya bukan pada bahasa JavaScript, melainkan pada antrean kerja di dalam arsitektur <em>browser</em>.
+        </p>
+
+        <p>
+          Setiap halaman digeser, <em>browser</em> wajib menggambar ulang <em>frame</em> baru dalam hitungan milidetik. Layar 60 Hz hanya memberi jatah 16,67 milidetik per <em>frame</em>, sedangkan layar 120 Hz menyusutkan jatah itu menjadi 8,33 milidetik.
+        </p>
+
+        <h3 id="perbedaan-jalur-main-thread-dan-compositor-thread-saat-pengguna-menggulir-layar">Perbedaan Jalur Main Thread dan Compositor Thread Saat Pengguna Menggulir Layar</h3>
+
+        <p>
+          Untuk melihat penyebab animasi gulir tersendat (<em>jank</em>), kenali dua jalur kerja <em>browser</em>: <em>main thread</em> dan <em>compositor thread</em>. Jalur <em>main thread</em> mengurus penguraian HTML, eksekusi JavaScript, perhitungan <em>style</em>, tata letak (<em>layout</em>), serta penggambaran piksel awal (<em>paint</em>).
+        </p>
+
+        <p>
+          Sebaliknya, <em>compositor thread</em> memadukan lapisan gambar yang sudah jadi dan menggesernya lewat GPU. Bayangkan toko buku dengan satu meja kasir utama tempat semua pesanan, pembungkusan, dan cek stok mengantre, berbeda dengan ban berjalan di pintu keluar yang hanya menggeser kotak buku yang sudah rapi. <strong>Batas analogi meja kasir ini:</strong> kasir manusia bisa memprioritaskan pelanggan tertentu, sedangkan <em>main thread</em> memproses antrean secara berurutan sehingga satu skrip 50 milidetik otomatis menahan seluruh pembaruan tata letak.
+        </p>
+
+        <p>
+          Saat <em>listener</em> <code>scroll</code> membaca tinggi dokumen lalu mengubah <code>width</code> atau <code>top</code>, eksekusinya tertahan di <em>main thread</em>. Halaman memang tetap bergulir, tetapi elemen animasinya tertinggal di belakang jari pengguna.
+        </p>
+
+        <figure class="post-inline-figure" style="margin: 32px 0;">
+          <div class="post-hero-frame">
+            <img src="../assets/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya-inline-1.webp"
+              alt="Ilustrasi seni kertas 3D monokrom berlapis menampilkan dua jalur paralel: jalur bawah berwarna arang gelap memperlihatkan tumpukan kartu kertas tersumbat di celah sempit sebagai gambaran kemacetan main thread, sedangkan jalur atas berwarna putih gading meluncur mulus dengan penunjuk origami sejajar bilah progres bertingkat di sisi kanan sebagai gambaran compositor thread."
+              class="post-hero-img" width="1376" height="768" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="post-figure-caption">Perbandingan jalur kerja <em>browser</em>: jalur bawah menggambarkan antrean padat di <em>main thread</em> yang mudah tersendat, sedangkan jalur atas menggambarkan pita <em>compositor thread</em> yang bergerak selaras dengan posisi gulir.</figcaption>
+        </figure>
+
+        <p>
+          CSS Scroll-Driven Animations memberi tahu mesin render relasi matematis antara jarak gulir dan perubahan visual sejak awal. Selama properti yang diubah ramah GPU, <em>compositor thread</em> menghitung progres animasi langsung tanpa membangunkan JavaScript.
+        </p>
+
+        <h3 id="membaca-status-baseline-newly-available-setelah-firefox-159-rilis">Membaca Status Baseline Newly Available Setelah Firefox 159 Rilis</h3>
+
+        <p>
+          Dukungan lintas vendor untuk spesifikasi ini berjalan bertahap lebih dari tiga tahun. Menurut dokumentasi Chrome for Developers, dukungan perdana hadir di Google Chrome 115 dan <em>browser</em> berbasis Chromium seperti Microsoft Edge pada Juli 2023.
+        </p>
+
+        <p>
+          Di sisi Apple, WebKit menambahkannya di Safari 26, lalu memperkenalkan <em>Threaded Scroll-driven Animations</em> di Safari 26.4 agar properti seperti <code>opacity</code>, <code>transform</code>, <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>filter</code>, dan <code>backdrop-filter</code> berjalan di luar <em>main thread</em>.
+        </p>
+
+        <p>
+          Potongan terakhir masuk lewat Firefox 159 pada 27 Oktober 2026. Catatan rilis resmi MDN Web Docs untuk Firefox 159 (pelacakan bug 1324602) mengonfirmasi CSS scroll-driven animations aktif secara bawaan tanpa <em>flag</em> eksperimen.
+        </p>
+
+        <p>
+          Dukungan serentak di Chrome, Edge, Safari, dan Firefox menetapkan status <strong>Baseline Newly Available</strong>. Versi terbaru seluruh <em>browser</em> utama kini menjalankannya, meski perangkat lama tetap membutuhkan aturan pengaman.
+        </p>
+
+        <h2 id="dua-mesin-penggerak-di-balik-animation-timeline-yang-punya-fungsi-berbeda">Dua Mesin Penggerak di Balik animation-timeline yang Punya Fungsi Berbeda</h2>
+
+        <p>
+          Animasi CSS biasa mengikuti garis waktu berbasis detik, dari awal hingga selesai durasi. Properti <code>animation-timeline</code> mengganti pengukur waktu tersebut dengan jarak gulir sebagai penentu progres dari 0% hingga 100%.
+        </p>
+
+        <p>
+          Spesifikasi W3C Scroll-driven Animations Module Level 1 menyediakan dua fungsi anonim utama: <code>scroll()</code> dan <code>view()</code>. Keduanya tampak serupa di kode, tetapi melacak hal yang berbeda.
+        </p>
+
+        <h3 id="kapan-memakai-fungsi-scroll-untuk-progres-kontainer-dan-bilah-baca">Kapan Memakai Fungsi scroll() untuk Progres Kontainer dan Bilah Baca</h3>
+
+        <p>
+          Fungsi <code>scroll()</code> mengukur jarak gulir sebuah kontainer gulir (<em>scroll container</em>) dari awal sampai akhir. Ketika halaman di puncak, progres bernilai 0%; saat <em>scrollbar</em> menyentuh dasar, progres mencapai 100%.
+        </p>
+
+        <p>
+          Anggap <code>scroll()</code> seperti pelampung meteran air di tangki utama gedung yang hanya mencatat persentase tinggi air dari kosong ke penuh. <strong>Batas analogi meteran tangki ini:</strong> tangki membaca satu arah di kontainer tunggal, sedangkan <code>scroll(&lt;scroller&gt; &lt;axis&gt;)</code> menerima parameter sumber (<code>nearest</code>, <code>root</code>, atau <code>self</code>) dan sumbu (<code>block</code>, <code>inline</code>, <code>x</code>, atau <code>y</code>).
+        </p>
+
+        <p>
+          Fungsi ini tepat untuk bilah progres baca dokumen, warna <em>header</em> yang berubah seiring jarak gulir, atau indikator kontainer gulir horizontal:
+        </p>
+
+        <pre><code>@keyframes isiProgresBaca {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  animation-name: isiProgresBaca;
+  animation-timing-function: linear;
+  animation-timeline: scroll(root block);
+}</code></pre>
+
+        <p>
+          Memakai <code>transform: scaleX()</code> dengan <code>width: 100%</code> tetap menjaga animasi di <em>compositor</em>, selaras dengan pola <a href="/blog/mikro-interaksi-taktil-pada-komponen-web">mikro-interaksi CSS yang memprioritaskan properti ringan GPU</a>. Jika target berada di luar kontainer gulir, gunakan garis waktu bernama lewat <code>scroll-timeline-name</code> dan <code>timeline-scope</code> pada elemen induk bersama.
+        </p>
+
+        <h3 id="kapan-memakai-fungsi-view-untuk-elemen-yang-baru-masuk-layar">Kapan Memakai Fungsi view() untuk Elemen yang Baru Masuk Layar</h3>
+
+        <p>
+          Berbeda dari <code>scroll()</code>, fungsi <code>view()</code> melacak satu elemen spesifik saat melintasi area pandang (<em>scrollport</em>). Nilai 0% dimulai ketika tepi pertama elemen menyentuh batas masuk layar dan berakhir di 100% saat tepi terakhirnya keluar layar.
+        </p>
+
+        <p>
+          Jika <code>scroll()</code> menyerupai meteran tangki gedung, <code>view()</code> bekerja seperti sensor cahaya di pintu masuk lantai yang menghitung persentase posisi orang sejak ujung sepatu masuk ambang pintu hingga punggungnya keluar di seberang. <strong>Batas analogi sensor pintu ini:</strong> sensor pintu biasa hanya menyala atau mati secara biner, sedangkan <code>view()</code> menghasilkan nilai progres kontinu 0% hingga 100%.
+        </p>
+
+        <p>
+          Gunakan <code>view()</code> untuk kartu artikel yang muncul halus, efek kedalaman foto (<em>parallax</em>) ringan, atau judul yang memudar saat keluar layar:
+        </p>
+
+        <pre><code>@keyframes munculKartu {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bento-card {
+  animation-name: munculKartu;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}</code></pre>
+
+        <p>
+          Setiap kartu melacak posisinya sendiri relatif terhadap <em>viewport</em> tanpa pengenal unik satu per satu. Baris terakhir <code>animation-range</code> menentukan kapan animasi dimulai dan selesai agar kartu tidak telat terlihat.
+        </p>
+
+        <h2 id="empat-jebakan-implementasi-yang-sering-mematikan-konten-dan-performa">Empat Jebakan Implementasi yang Sering Mematikan Konten dan Performa</h2>
+
+        <p>
+          Dukungan bawaan di semua <em>browser</em> utama tidak menjamin kode bebas gangguan. Kesalahan memilih properti atau melewatkan aturan pengaman berisiko memperlambat gulir dan menyembunyikan konten dari pengunjung.
+        </p>
+
+        <h3 id="mengapa-properti-layout-tetap-macet-dan-konten-hilang-saat-aksesibilitas-aktif">Mengapa Properti Layout Tetap Macet dan Konten Hilang Saat Aksesibilitas Aktif</h3>
+
+        <p>
+          Jebakan pertama terjadi saat mengira semua properti CSS otomatis berjalan cepat bersama <code>animation-timeline</code>. Mengubah <code>height</code>, <code>margin-top</code>, <code>padding</code>, <code>top</code>, atau <code>width</code> tetap memicu perhitungan tata letak ulang di <em>main thread</em>. Di Safari 26.4, eksekusi terpisah di luar <em>main thread</em> hanya berlaku bagi properti ramah <em>compositor</em> seperti <code>opacity</code>, <code>transform</code>, <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>filter</code>, dan <code>backdrop-filter</code>.
+        </p>
+
+        <p>
+          Jebakan kedua mengancam keterbacaan situs ketika pengguna mengaktifkan preferensi gerak berkurang (<em>reduced motion</em>). Pada kartu dengan <code>from { opacity: 0; }</code> dan <code>animation-fill-mode: both</code>, memotong durasi animasi ke <code>0.01ms</code> tidak memengaruhi linimasa berbasis gulir, sehingga kartu bisa tertahan di posisi <code>opacity: 0</code> jika <code>animation-timeline</code> tidak dilepas.
+        </p>
+
+        <p>
+          Oleh karena itu, bungkus seluruh aturan animasi gulir di dalam <code>@media (prefers-reduced-motion: no-preference)</code>. Keadaan bawaan elemen tetap berada pada <code>opacity: 1</code> sehingga pengguna yang sensitif terhadap gerak melihat seluruh informasi secara utuh.
+        </p>
+
+        <h3 id="lupa-mengatur-animation-range-dan-pagar-supports-di-browser-lama">Lupa Mengatur animation-range dan Pagar @supports di Browser Lama</h3>
+
+        <p>
+          Jebakan ketiga muncul saat memakai <code>view()</code> tanpa mengatur <code>animation-range</code>. Tanpa batas rentang, 0% dimulai di tepi bawah layar dan baru menyentuh 100% ketika elemen keluar melewati tepi atas.
+        </p>
+
+        <p>
+          Bayangkan tirai panggung yang diikat penuh ke langkah penari dari pintu kanan ke pintu kiri: saat penari di tengah panggung, tirai baru terbuka separuh. <strong>Batas analogi tirai panggung ini:</strong> kecepatan tarikan tirai manusia bisa diubah sewaktu-waktu, sedangkan <code>animation-range</code> mengunci pemetaan linear pada kata kunci fase tetap seperti <code>entry</code>, <code>contain</code>, <code>exit</code>, dan <code>cover</code>.
+        </p>
+
+        <p>
+          Menulis <code>animation-range: entry 0% cover 30%</code> menyelesaikan animasi masuk pada sepertiga lintasan awal layar. Kartu sudah tampil tajam dan terbaca utuh tepat saat berada di zona pandang utama mata.
+        </p>
+
+        <p>
+          Jebakan keempat adalah urutan properti CSS dan ketiadaan <code>@supports</code>. Menulis properti ringkas <code>animation: ...</code> di bawah <code>animation-timeline</code> akan mereset <code>animation-timeline</code> kembali ke <code>auto</code>. Pada <em>browser</em> lama yang belum mengenal <code>animation-timeline</code>, aturan <code>animation-name</code> tetap terbaca dan berisiko menahan elemen pada <code>opacity: 0</code> jika tidak dibungkus pagar <code>@supports (animation-timeline: view())</code>.
+        </p>
+
+        <h2 id="kerangka-keputusan-antara-css-scroll-driven-animations-dan-javascript">Kerangka Keputusan Antara CSS Scroll-Driven Animations dan JavaScript</h2>
+
+        <p>
+          Memindahkan seluruh interaksi gulir ke CSS sama kelirunya dengan tetap mengandalkan <em>event</em> <code>scroll</code> JavaScript untuk bilah baca. Keduanya bekerja di ranah berbeda.
+        </p>
+
+        <h3 id="batas-jelas-tugas-yang-tetap-membutuhkan-intersectionobserver">Batas Jelas Tugas yang Tetap Membutuhkan IntersectionObserver</h3>
+
+        <p>
+          CSS Scroll-Driven Animations murni deklaratif dan selalu bergerak bolak-balik mengikuti posisi gulir (<em>scrubbing</em>). Jika pengguna menggulir mundur ke atas, animasi CSS ikut mundur persis mengikuti posisi halaman.
+        </p>
+
+        <p>
+          Sebaliknya, tugas yang membutuhkan efek samping logika atau manipulasi DOM tetap memerlukan <code>IntersectionObserver</code>:
+        </p>
+
+        <ul>
+          <li><strong>Memuat data atau gambar tunda (<em>lazy loading</em>):</strong> Mengambil data JSON dari server atau memuat berkas media saat mendekati layar memerlukan JavaScript.</li>
+          <li><strong>Mengirim sinyal analitik pembacaan:</strong> Mencatat seberapa jauh pembaca menggulir bagian tertentu tidak dapat dikirim oleh CSS.</li>
+          <li><strong>Menandai tautan aktif daftar isi:</strong> Memperbarui atribut <code>aria-current="true"</code> di navigasi samping menuntut akses DOM untuk pembaca layar.</li>
+          <li><strong>Mengendalikan pemutaran media dan animasi satu kali:</strong> Menjeda video otomatis saat keluar layar atau memicu animasi <em>one-shot reveal</em> yang tetap menetap saat digulir balik lebih tepat ditangani <code>IntersectionObserver</code>.</li>
+        </ul>
+
+        <p>
+          Memilih alat yang sesuai porsinya tanpa menambah kerumitan sejalan dengan pendekatan <a href="/blog/eksplorasi-monokrom-kontras-tanpa-warna-dekoratif">membangun antarmuka terukur yang menjaga hierarki visual tetap bersih</a>.
+        </p>
+
+        <h3 id="perbandingan-langsung-event-scroll-intersectionobserver-scroll-dan-view">Perbandingan Langsung Event Scroll, IntersectionObserver, scroll(), dan view()</h3>
+
+        <p>
+          Pakai matriks berikut sebagai acuan sebelum menentukan mekanisme animasi gulir di proyek baru:
+        </p>
+
+        <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
+          aria-label="Perbandingan Event Scroll, IntersectionObserver, scroll(), dan view()">
+          <table class="post-prose-table post-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 20%;">Pendekatan</th>
+                <th scope="col" style="width: 20%;">Jalur Eksekusi</th>
+                <th scope="col" style="width: 30%;">Skenario Paling Tepat</th>
+                <th scope="col" style="width: 30%;">Kondisi Wajib Dihindari</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>JavaScript <code>scroll</code> <em>Event</em></strong></td>
+                <td><em>Main thread</em> pada tiap langkah gulir (meski memakai <code>passive: true</code>)</td>
+                <td>Integrasi khusus yang menghitung koordinat presisi antar kanvas kustom.</td>
+                <td>Bilah progres baca, efek muncul kartu massal, dan paralaks biasa karena rentan <em>jank</em>.</td>
+              </tr>
+              <tr>
+                <td><strong><code>IntersectionObserver</code></strong></td>
+                <td>Asinkron di <em>browser</em>, <em>callback</em> masuk ke <em>main thread</em> saat ambang terlewati</td>
+                <td><em>Lazy loading</em> data, pelacakan analitik, penanda daftar isi aktif, serta pemicu satu arah.</td>
+                <td>Animasi kontinu <em>frame</em> demi <em>frame</em> yang mengikuti kecepatan jari pengguna.</td>
+              </tr>
+              <tr>
+                <td><strong>CSS <code>scroll()</code></strong></td>
+                <td><em>Compositor thread</em> (bila memakai properti ramah GPU seperti <code>transform</code>)</td>
+                <td>Bilah progres dokumen, <em>header</em> menyusut kontinu, dan indikator kontainer gulir horizontal.</td>
+                <td>Melacak kapan satu kartu tertentu di tengah halaman mulai tampak di layar.</td>
+              </tr>
+              <tr>
+                <td><strong>CSS <code>view()</code></strong></td>
+                <td><em>Compositor thread</em> (bila memakai properti ramah GPU tanpa memicu <em>layout</em>)</td>
+                <td>Efek muncul atau skala kartu saat masuk <em>viewport</em>, kedalaman foto ringan, serta transisi posisi kontinu.</td>
+                <td>Efek samping DOM, pengambilan data jaringan, atau animasi satu kali yang tidak boleh mundur.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Aturan praktisnya jelas: hentikan pemakaian <em>event listener</em> <code>scroll</code> mentah untuk animasi antarmuka harian. Awali dari CSS <code>scroll()</code> atau <code>view()</code> untuk gerak visual, lalu gunakan <code>IntersectionObserver</code> ketika kode membutuhkan perubahan DOM atau aksi asinkron.
+        </p>
+
+        <h2 id="pola-produksi-bilah-progres-dan-kartu-muncul-halus-yang-aman-dirilis">Pola Produksi Bilah Progres dan Kartu Muncul Halus yang Aman Dirilis</h2>
+
+        <p>
+          Tempelkan pola produksi berikut yang sudah menggabungkan pagar <code>@supports</code>, pengaman <code>prefers-reduced-motion</code>, serta urutan deklarasi properti yang aman:
+        </p>
+
+        <pre><code>/* Keadaan bawaan aman: seluruh kartu tetap terlihat dan bilah tersembunyi rapi */
+.scroll-reveal-card {
+  opacity: 1;
+  transform: none;
+}
+
+.reading-progress-css {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) and (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress-css {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 3px;
+      transform-origin: left center;
+      animation: cssScrollProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .scroll-reveal-card {
+      animation: cssViewReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes cssScrollProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes cssViewReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</code></pre>
+
+        <p>
+          Setelah memasangnya di komponen uji, lakukan lima pemeriksaan singkat berikut sebelum merilis ke produksi:
+        </p>
+
+        <ol>
+          <li><strong>Cek urutan deklarasi <code>animation</code>:</strong> Pastikan <code>animation-timeline</code> dan <code>animation-range</code> ditulis setelah properti ringkas <code>animation</code> agar nilainya tidak tereset ke <code>auto</code>.</li>
+          <li><strong>Audit properti di <code>@keyframes</code>:</strong> Pertahankan hanya <code>transform</code>, <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>opacity</code>, atau <code>filter</code> ringan; singkirkan perubahan <code>width</code>, <code>height</code>, atau <code>margin</code>.</li>
+          <li><strong>Uji simulasi <em>Reduced Motion</em> di DevTools:</strong> Aktifkan preferensi gerak berkurang di panel <em>Rendering</em> untuk memastikan seluruh kartu tetap terlihat pada <code>opacity: 1</code>.</li>
+          <li><strong>Periksa kartu paling bawah halaman:</strong> Gulir hingga mentok ke <em>footer</em> untuk memastikan kartu terbawah tetap mencapai <code>cover 28%</code> dan tampil utuh saat jarak gulir habis.</li>
+          <li><strong>Rencanakan penghapusan skrip pemantau lama:</strong> Jika halaman masih memakai <code>window.addEventListener('scroll', ...)</code> hanya untuk mengisi bilah progres baca, pindahkan tugas tersebut ke blok CSS di atas agar <em>main thread</em> lebih lega.</li>
+        </ol>
+
+        <p>
+          Status Baseline pada CSS Scroll-Driven Animations menyelesaikan masalah lama performa gulir yang selama ini membebani perangkat pengguna, asalkan dipakai pada ranah gerak visual yang tepat dan dijaga dengan pagar aksesibilitas sejak baris pertama. Sebagai bacaan pendamping tentang pembersihan arsitektur web modern, lihat juga ulasan <a href="/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt">alasan <em>browser</em> menyingkirkan fitur warisan seperti XSLT</a> demi menjaga platform web tetap aman dan ringan.
+        </p>
+
+        <h2 id="referensi">Referensi</h2>
+        <ul>
+          <li>W3C. <em>Scroll-driven Animations Module Level 1</em>. <a
+              href="https://www.w3.org/TR/scroll-animations-1/" target="_blank"
+              rel="noopener noreferrer">https://www.w3.org/TR/scroll-animations-1/</a></li>
+          <li>MDN Web Docs. <em>Firefox 159 for developers</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/159" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/159</a></li>
+          <li>MDN Web Docs. <em>CSS scroll-driven animations</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations</a></li>
+          <li>MDN Web Docs. <em>animation-timeline CSS property</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline</a></li>
+          <li>Chrome for Developers. <em>Animate elements on scroll with Scroll-driven animations</em>. <a
+              href="https://developer.chrome.com/docs/css-ui/scroll-driven-animations" target="_blank"
+              rel="noopener noreferrer">https://developer.chrome.com/docs/css-ui/scroll-driven-animations</a></li>
+        </ul>
+      </article>
+
+      <!-- AUTO_AUTHOR_START -->
+      <aside class="post-author-card" aria-label="Tentang Penulis">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <div class="post-author-body">
+          <span class="post-author-eyebrow">Tentang Penulis</span>
+          <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>
+          <p class="post-author-bio">Praktisi Product &amp; Customer Support serta UI/UX Designer berbasis di Bali (S1 Teknologi Informasi, ITB STIKOM Bali). Berpengalaman sejak 2015 menangani dukungan teknis, implementasi produk, serta merancang sistem desain dan antarmuka web di semenitwasted.</p>
+          <div class="post-author-actions">
+            <a href="/about" class="post-author-btn">Profil &amp; Pengalaman</a>
+            <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer" class="post-author-btn">LinkedIn</a>
+            <a href="/contact" class="post-author-btn">Diskusi</a>
+          </div>
+        </div>
+      </aside>
+      <!-- AUTO_AUTHOR_END -->
+
+      <!-- AUTO_RELATED_START -->
+      <section class="post-related-section" aria-label="Artikel terkait di kategori Frontend &amp; Code">
+        <h2 class="post-related-heading">Baca Juga di Topik Frontend &amp; Code</h2>
+        <div class="post-related-grid">
+          <a href="/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt" class="post-related-card">
+            <span class="post-related-meta">1 Desember 2026 &bull; 13 min read</span>
+            <span class="post-related-title">Satu Tab Chrome Bisa Menembus Sistem Operasi Lewat CVE-2026-134401, dan Alasan XSLT Dihapus</span>
+          </a>
+          <a href="/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya" class="post-related-card">
+            <span class="post-related-meta">30 November 2026 &bull; 23 min read</span>
+            <span class="post-related-title">MCP Adalah Colokan Universal AI yang Mengubah Alur Figma ke Kode tapi Membawa Risiko Keamanan Baru</span>
+          </a>
+          <a href="/blog/mikro-interaksi-taktil-pada-komponen-web" class="post-related-card">
+            <span class="post-related-meta">29 November 2026 &bull; 16 min read</span>
+            <span class="post-related-title">Kenapa Tombol Web Sering Terasa Mati dan Cara Memberi Rasa Tekan Taktil dengan CSS</span>
+          </a>
+        </div>
+      </section>
+      <!-- AUTO_RELATED_END -->
+
+      <!-- Next & Prev Navigation -->
+      <nav class="post-navigator" aria-label="Article navigation">
+        <a href="/blog/paradoks-ai-korea-selatan-kecurangan-ujian-dan-data-center" class="post-nav-card">
+          <span class="nav-direction">&larr; Artikel Sebelumnya</span>
+          <span class="nav-article-title">Kenapa Korea Selatan Menangkap Pelaku Kecurangan Ujian AI, tetapi Menggelontorkan Rp13.000 Triliun untuk Data Center</span>
+        </a>
+        <a href="/blog/mikro-interaksi-taktil-pada-komponen-web" class="post-nav-card">
+          <span class="nav-direction">Artikel Terkait &rarr;</span>
+          <span class="nav-article-title">Kenapa Tombol Web Sering Terasa Mati dan Cara Memberi Rasa Tekan Taktil dengan CSS</span>
+        </a>
+      </nav>
+
+    </main>
+
+    <!-- Footer (Matching semenitwasted layout) -->
+    <footer class="portfolio-footer">
+      <div class="footer-left">
+        <span class="footer-brand">semenitwasted</span>
+        <span class="footer-subtitle">Design · Icons · Illustration · Web</span>
+      </div>
+      <div class="footer-platforms" aria-label="Platform links">
+        <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="LinkedIn">
+          <img src="../assets/linkedin.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+        <a href="https://stock.adobe.com/contributor/207802543/dicky" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Adobe Stock">
+          <img src="../assets/adobe-stock.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://www.canva.com/p/gambar-reion" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Canva">
+          <img src="../assets/canva.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://thenounproject.com/creator/ReionDesign/" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="The Noun Project">
+          <img src="../assets/noun-project.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+        <a href="https://www.flaticon.com/authors/reion" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Flaticon">
+          <img src="../assets/flaticon.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Reading Progress Script -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('readingProgressBar');
+      if (!bar) return;
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0;
+      bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+
+</html>

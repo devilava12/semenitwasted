@@ -6,7 +6,15 @@
     <atom:link href="https://semenitwasted.web.id/rss.xml" rel="self" type="application/rss+xml" />
     <description>Ruang catatan digital seputar desain antarmuka, rekayasa kode frontend, keamanan web, dan refleksi berkarya oleh I Putu Dicky Adi Pranatha.</description>
     <language>id-ID</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya</title>
+      <link>https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Frontend &amp; Code</category>
+      <description>CSS Scroll-Driven Animations resmi Baseline usai Firefox 159 rilis. Pelajari beda scroll() dan view(), alur compositor thread, serta jebakan implementasinya.</description>
+    </item>
     <item>
       <title>Kenapa Korea Selatan Menangkap Pelaku Kecurangan Ujian AI, tetapi Menggelontorkan Rp13.000 Triliun untuk Data Center</title>
       <link>https://semenitwasted.web.id/blog/paradoks-ai-korea-selatan-kecurangan-ujian-dan-data-center</link>

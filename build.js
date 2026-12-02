@@ -304,12 +304,12 @@ function buildBlogSubpageHtml({ pageNumber, totalPages, pagePosts, totalPosts, c
   <meta property="og:title" content="${pageTitle}">
   <meta property="og:description"
     content="${escapeHtml(pageDesc)}">
-  <meta property="og:image" content="${SITE_ORIGIN}/assets/card-center.png">
+  <meta property="og:image" content="${SITE_ORIGIN}/assets/profile-portrait.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${pageTitle}">
   <meta name="twitter:description"
     content="${escapeHtml(pageDesc)}">
-  <meta name="twitter:image" content="${SITE_ORIGIN}/assets/card-center.png">
+  <meta name="twitter:image" content="${SITE_ORIGIN}/assets/profile-portrait.webp">
 
   <link rel="canonical" href="${canonicalUrl}">
   <link rel="prev" href="${prevUrl}">${nextLinkTag}

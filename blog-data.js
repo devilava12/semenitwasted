@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-37',
+      slug: 'css-scroll-driven-animations-baseline-dan-cara-kerjanya',
+      title: 'CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya',
+      date: '2026-12-02',
+      formattedDate: '2 Desember 2026',
+      readingTime: '13 min read',
+      category: 'frontend-code',
+      categoryLabel: 'Frontend & Code',
+      tags: ['CSS Scroll Animations', 'Baseline 2026', 'Web Performance', 'Frontend Architecture', 'Pemula'],
+      featured: false,
+      excerpt: 'CSS Scroll-Driven Animations resmi Baseline usai Firefox 159 rilis. Pelajari beda scroll() dan view(), alur compositor thread, serta jebakan implementasinya.',
+      contentUrl: '/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya',
+      coverImage: 'assets/blog/cover-css-scroll-driven-animations-baseline-dan-cara-kerjanya.webp',
+      coverAlt: 'Ilustrasi bengkel dunia blok voxel menampilkan seorang karakter menarik tuas mekanis untuk menggerakkan empat panel kartu gading ke atas sepanjang rel vertikal bercahaya ungu, sementara seekor kucing duduk di bawah menatap deretan kartu dan bilah indikator progres ungu yang terisi di sisi kanan.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-36',
       slug: 'paradoks-ai-korea-selatan-kecurangan-ujian-dan-data-center',
       title: 'Kenapa Korea Selatan Menangkap Pelaku Kecurangan Ujian AI, tetapi Menggelontorkan Rp13.000 Triliun untuk Data Center',
