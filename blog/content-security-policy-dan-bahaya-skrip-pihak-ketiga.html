@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bahaya Skrip Pihak Ketiga dan Cara Mengunci Web dengan CSP | semenitwasted</title>
+  <meta name="description"
+    content="Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-nav.svg">
+  <link rel="canonical" href="https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga">
+  <link rel="alternate" type="application/rss+xml" title="semenitwasted Blog RSS Feed"
+    href="https://semenitwasted.web.id/rss.xml">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="semenitwasted">
+  <meta property="og:url"
+    content="https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga">
+  <meta property="og:title" content="Bahaya Skrip Pihak Ketiga dan Cara Mengunci Web dengan CSP | semenitwasted">
+  <meta property="og:description"
+    content="Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.">
+  <meta property="og:image" content="https://semenitwasted.web.id/assets/profile-portrait.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bahaya Skrip Pihak Ketiga dan Cara Mengunci Web dengan CSP | semenitwasted">
+  <meta name="twitter:description"
+    content="Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.">
+  <meta name="twitter:image" content="https://semenitwasted.web.id/assets/profile-portrait.webp">
+
+  <!-- Structured Data: Schema.org @graph (BlogPosting, BreadcrumbList, Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://semenitwasted.web.id/#website",
+        "name": "semenitwasted",
+        "url": "https://semenitwasted.web.id/",
+        "inLanguage": "id-ID",
+        "publisher": {
+          "@id": "https://semenitwasted.web.id/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://semenitwasted.web.id/#organization",
+        "name": "semenitwasted",
+        "url": "https://semenitwasted.web.id/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://semenitwasted.web.id/#logo",
+          "url": "https://semenitwasted.web.id/assets/logo-nav.svg"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://semenitwasted.web.id/#person",
+        "name": "I Putu Dicky Adi Pranatha",
+        "alternateName": "semenitwasted",
+        "jobTitle": "Designer & Product Support Professional",
+        "url": "https://semenitwasted.web.id/about",
+        "image": "https://semenitwasted.web.id/assets/avatar-illustration.png",
+        "sameAs": [
+          "https://www.linkedin.com/in/reionnyx/",
+          "https://www.instagram.com/reionportfolio/",
+          "https://stock.adobe.com/contributor/207802543/dicky",
+          "https://thenounproject.com/creator/ReionDesign/",
+          "https://www.flaticon.com/authors/reion"
+        ],
+        "email": "mailto:semenitwasted@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bali, Indonesia"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "ITB STIKOM Bali"
+        },
+        "knowsAbout": [
+          "UI/UX Design",
+          "Design Systems",
+          "Usability Testing",
+          "Product Support",
+          "Customer Support",
+          "Frontend Development",
+          "Web Accessibility",
+          "Vector Icon Design"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#webpage",
+        "url": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga",
+        "name": "Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya",
+        "description": "Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.",
+        "inLanguage": "id-ID",
+        "isPartOf": {
+          "@id": "https://semenitwasted.web.id/#website"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#primaryimage"
+        },
+        "breadcrumb": {
+          "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#article"
+        }
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#article",
+        "mainEntityOfPage": {
+          "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#webpage"
+        },
+        "headline": "Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya",
+        "description": "Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.",
+        "image": {
+          "@type": "ImageObject",
+          "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#primaryimage",
+          "url": "https://semenitwasted.web.id/assets/profile-portrait.webp",
+          "contentUrl": "https://semenitwasted.web.id/assets/profile-portrait.webp"
+        },
+        "datePublished": "2026-12-03T09:05:00+08:00",
+        "dateModified": "2026-12-03T09:05:00+08:00",
+        "inLanguage": "id-ID",
+        "articleSection": "Frontend & Code",
+        "keywords": "Content Security Policy, Web Security, Third-Party Scripts, Strict CSP, Pemula",
+        "wordCount": 2341,
+        "timeRequired": "PT13M",
+        "author": {
+          "@id": "https://semenitwasted.web.id/#person"
+        },
+        "publisher": {
+          "@id": "https://semenitwasted.web.id/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://semenitwasted.web.id/blog#blog"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Content Security Policy"
+          },
+          {
+            "@type": "Thing",
+            "name": "Web Security"
+          },
+          {
+            "@type": "Thing",
+            "name": "Third-Party Scripts"
+          },
+          {
+            "@type": "Thing",
+            "name": "Strict CSP"
+          },
+          {
+            "@type": "Thing",
+            "name": "Subresource Integrity"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "WebPage",
+            "name": "Optimizely. (2026, November). Web Experimentation Security Incident Update.",
+            "url": "https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update"
+          },
+          {
+            "@type": "BlogPosting",
+            "name": "Helme, S. / Report URI. (2026, November). World's Largest Brands Infected With Malware Via Optimizely.",
+            "url": "https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. Content Security Policy (CSP).",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy"
+          },
+          {
+            "@type": "WebPage",
+            "name": "MDN Web Docs. Subresource Integrity.",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+          },
+          {
+            "@type": "Article",
+            "name": "web.dev. Mitigate cross-site scripting (XSS) with a strict Content Security Policy (CSP).",
+            "url": "https://web.dev/articles/strict-csp"
+          },
+          {
+            "@type": "WebPage",
+            "name": "OWASP Cheat Sheet Series. Content Security Policy Cheat Sheet.",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://semenitwasted.web.id/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://semenitwasted.web.id/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya",
+            "item": "https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../assets/fonts/rubik.css">
+  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../site-chrome.js"></script>
+</head>
+
+<body>
+  <!-- Scroll Reading Progress Indicator -->
+  <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
+
+  <div class="portfolio-page-wrapper blog-page-wrapper">
+
+    <!-- Global Navigation via site-chrome.js with relative base path -->
+    <div data-site-chrome data-active-page="blog" data-base-path="../"></div>
+
+    <main class="post-main" id="main-content">
+
+      <!-- Breadcrumbs -->
+      <nav class="post-breadcrumb" aria-label="Breadcrumbs">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Frontend &amp; Code</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="post-header">
+        <h1 class="post-title">Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya</h1>
+        <div class="post-meta-row">
+          <span>Oleh <a href="/about" rel="author" class="post-author-link"><strong>I Putu Dicky Adi Pranatha</strong></a></span>
+          <span aria-hidden="true">&bull;</span>
+          <time datetime="2026-12-03">3 Desember 2026</time>
+          <span aria-hidden="true">&bull;</span>
+          <span>13 min read</span>
+          <span aria-hidden="true">&bull;</span>
+          <span class="category-pill-sm">Frontend &amp; Code</span>
+        </div>
+      </header>
+
+      <!-- Post Cover Hero Figure (Manual Placeholder) -->
+      <figure class="post-hero-figure">
+        <!-- TODO: ISI HERO IMAGE -->
+        <div class="post-hero-frame" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; background: var(--surface-soft, #F5F0F8);">
+          <span class="tldr-badge" style="margin-bottom: 10px;">Slot Hero Image (Manual)</span>
+          <p style="margin: 0; max-width: 560px; font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary, #756A7D);">
+            <strong>Konsep Adegan Voxel Minecraft:</strong> Selenia berjaga di gerbang tembok blok voxel sambil memegang papan segel bercahaya ungu untuk memeriksa setiap blok skrip analitik yang melewati portal jaringan menuju meja formulir pengunjung, sementara kucingnya menutup tuas jalur keluar agar blok data pribadi tidak terseret keluar oleh skrip asing dari menara CDN di kejauhan.
+          </p>
+        </div>
+        <figcaption class="post-figure-caption">Selenia memeriksa setiap blok skrip yang melintasi gerbang browser di dunia blok voxel sebelum menyentuh formulir pengunjung, sementara kucingnya menahan tuas jalur keluar agar data sesi tidak bocor.</figcaption>
+      </figure>
+
+      <!-- TL;DR Summary Bento Card -->
+      <div class="post-tldr-card" role="region" aria-label="Quick Summary">
+        <span class="tldr-badge">TL;DR / Ringkasan Cepat</span>
+        <ul class="tldr-list">
+          <li><strong>Bahaya Skrip Eksternal di DOM:</strong> Skrip analitik, <em>tag manager</em>, atau <em>widget</em> pihak ketiga punya hak akses penuh di dalam <em>browser</em> pengunjung, sehingga penyusupan di server vendor langsung membahayakan formulir dan sesi pengguna tanpa menyentuh server situsmu.</li>
+          <li><strong>Keterbatasan Allowlist dan SRI:</strong> Daftar domain aman di CSP klasik tetap bisa ditembus jika domain tepercaya itu ikut disusupi, sedangkan <em>Subresource Integrity</em> (SRI) tidak bisa dipakai untuk skrip dinamis yang isinya terus berubah.</li>
+          <li><strong>Pertahanan Strict CSP dan Pemangkasan Skrip:</strong> Ganti daftar domain dengan <code>nonce</code> dan <code>'strict-dynamic'</code>, kunci pengiriman data keluar lewat <code>connect-src</code>, uji dulu lewat mode <code>Report-Only</code>, lalu pangkas skrip eksternal yang tidak lagi terpakai.</li>
+        </ul>
+      </div>
+
+      <!-- AUTO_TOC_START -->
+      <details class="post-toc-card">
+        <summary class="post-toc-summary">
+          <span>Daftar Isi Artikel</span>
+          <span class="post-toc-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <nav aria-label="Daftar isi artikel">
+          <ol class="post-toc-list">
+            <li><a href="#ketika-skrip-analitik-dari-domain-resmi-berubah-menjadi-penyusup-di-browser">Ketika Skrip Analitik dari Domain Resmi Berubah Menjadi Penyusup di Browser</a></li>
+            <li><a href="#titik-buta-allowlist-domain-dan-subresource-integrity-pada-skrip-dinamis">Titik Buta Allowlist Domain dan Subresource Integrity pada Skrip Dinamis</a></li>
+            <li><a href="#beda-peran-csp-cors-dan-sri-dalam-melindungi-sesi-browser">Beda Peran CSP, CORS, dan SRI dalam Melindungi Sesi Browser</a></li>
+            <li><a href="#merancang-strict-csp-dan-pembatasan-koneksi-tanpa-mematikan-fitur-produksi">Merancang Strict CSP dan Pembatasan Koneksi Tanpa Mematikan Fitur Produksi</a></li>
+            <li><a href="#memangkas-skrip-pihak-ketiga-sebelum-menulis-aturan-header-pertama">Memangkas Skrip Pihak Ketiga Sebelum Menulis Aturan Header Pertama</a></li>
+          </ol>
+        </nav>
+      </details>
+      <!-- AUTO_TOC_END -->
+
+      <!-- Article Body -->
+      <article class="post-prose">
+        <p>
+          <strong>Satu skrip pihak ketiga yang terinfeksi bisa membajak halaman web langsung dari <em>browser</em> pengunjung meskipun server dan sertifikat HTTPS milikmu bersih. Untuk memutus jalur eksekusi sekaligus pengiriman data keluar, kamu perlu memasang <em>Content Security Policy</em> (CSP) ketat dengan <code>nonce</code> dan pembatasan <code>connect-src</code>.</strong>
+        </p>
+
+        <p>
+          Pola serangan ini terbukti pada insiden 16 November 2026 yang menimpa Optimizely Web Experimentation. Penyerang tidak membobol pusat data media atau bank besar, melainkan mengeksploitasi celah pada alur pendaftaran dan manajemen akun Optimizely untuk menyamar sebagai pemilik akun lalu menyisipkan kode ke kolom <em>Project JavaScript</em> pelanggan.
+        </p>
+
+        <p>
+          Peneliti keamanan Scott Helme dari Report URI menganalisis 1.611 cuplikan kode (<em>snippet</em>) dan menemukan 188 di antaranya terinfeksi di 178 organisasi, termasuk BBC, CNN, Zoom, Salesforce, GitLab, IKEA, HSBC, dan Equifax. Karena ditayangkan oleh sistem resmi, <code>cdn.optimizely.com</code> mengirim payload itu dengan sertifikat TLS valid sebelum Optimizely menutup celah dalam hitungan jam di hari yang sama.
+        </p>
+
+        <p>
+          Memercayai vendor tanpa pagar teknis membuat halaman web rentan terhadap pencurian nomor kartu pembayaran (<em>card skimming</em>), penggantian dompet kripto (<em>crypto-clipping</em>), pencurian <em>cookie</em> sesi, pengambilan tangkapan layar, hingga pengiriman <em>exploit kit</em> seluler. Artikel ini membedah mengapa server yang bersih tetap gagal menahan serangan di <em>browser</em>, titik buta aturan daftar domain lama dan SRI, beda CSP, CORS, serta SRI, rancangan Strict CSP, hingga audit 15 menit lewat DevTools.
+        </p>
+
+        <h2 id="ketika-skrip-analitik-dari-domain-resmi-berubah-menjadi-penyusup-di-browser">Ketika Skrip Analitik dari Domain Resmi Berubah Menjadi Penyusup di Browser</h2>
+
+        <p>
+          Tim produk terbiasa menanam satu tag <code>&lt;script&gt;</code> untuk analitik, uji A/B, atau <em>widget chat</em> pelanggan agar cepat berjalan. Begitu baris itu terpasang, banyak pengelola menganggap situs aman karena skrip berasal dari penyedia terkenal dengan alamat HTTPS.
+        </p>
+
+        <p>
+          Anggapan itu keliru. Begitu halaman memuat skrip eksternal tanpa pembatasan tambahan, <em>browser</em> memberi hak akses yang persis sama kepada kode tamu tersebut seperti kode buatan tim developermu sendiri.
+        </p>
+
+        <h3>Mengapa Server yang Bersih Tetap Gagal Melindungi Sesi Pengunjung</h3>
+
+        <p>
+          Banyak pengelola situs merasa terlindungi karena server <em>backend</em> bebas celah, <em>firewall</em> aplikasi web aktif, dan hasil pemindaian <em>malware</em> di server bersih. Seluruh pertahanan di sisi server itu tidak lagi ikut menjaga begitu halaman HTML sampai di perangkat pengunjung.
+        </p>
+
+        <p>
+          Di dalam <em>browser</em>, seluruh JavaScript berjalan dalam satu lingkungan halaman (<em>origin</em>) dan DOM yang sama. Skrip analitik bisa membaca kata sandi yang sedang diketik, mengintip kolom nomor kartu sebelum terkirim, menyalin token dari <code>localStorage</code>, dan mengambil <em>cookie</em> tanpa atribut <code>HttpOnly</code>. Kebocoran di sisi klien ini sama fatalnya dengan insiden pada tulisan <a href="/blog/apa-itu-database-sejarah-dan-kebocoran-data">anatomi kebocoran data aplikasi konsumen</a>, saat satu celah akses membuat data bocor sebelum menyentuh <em>database</em> utama.
+        </p>
+
+        <h3>Alur Serangan Rantai Pasok Lewat CDN Vendor Tepercaya</h3>
+
+        <p>
+          Serangan rantai pasok (<em>supply chain attack</em>) di sisi <em>frontend</em> tidak membutuhkan peretasan CDN atau pemalsuan sertifikat TLS. Pada kasus Optimizely 16 November 2026, penyebabnya bukan <em>CDN cache poisoning</em> maupun peretasan server korban, melainkan penyalahgunaan jalur rilis resmi di dalam sistem vendor.
+        </p>
+
+        <p>
+          Bayangkan seorang kurir pos berseragam resmi menyerahkan paket bersegel asli dari percetakan langgananmu. Satpam lobi membiarkannya masuk karena segel pengirim sah, padahal penyusup di percetakan itu sempat menyelipkan selembar instruksi palsu di dalam paket. Perumpamaan ini memang punya batas: di gedung fisik, penerima masih sempat membaca isi surat sebelum bertindak, sedangkan mesin JavaScript <em>browser</em> langsung mengeksekusi setiap baris kode skrip tanpa meminta izin ulang.
+        </p>
+
+        <p>
+          Optimizely mengonfirmasi kurang dari 5% pelanggannya terdampak sebelum payload diblokir pada hari yang sama. Namun, jeda beberapa jam sebelum pemblokiran tetap membuat skrip jahat sempat berjalan di jutaan sesi pengunjung, persis seperti pelajaran soal celah rantai pasok pada kisah <a href="/blog/ssh-adalah-cara-kerja-dan-kisah-celah-xz-utils">celah XZ Utils di dependensi server Linux</a>.
+        </p>
+
+        <figure class="post-inline-figure" style="margin: 32px 0;">
+          <div style="background: var(--surface, #FCFAFD); border: 1px solid var(--border, #E4DCE9); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-depth, 4px 4px 4px rgb(69 13 80 / 12%));">
+            <svg viewBox="0 0 880 430" role="img" aria-labelledby="svg-alur-csp-title svg-alur-csp-desc"
+              style="width: 100%; height: auto; display: block; font-family: var(--font-sans, Rubik, system-ui, sans-serif);">
+              <title id="svg-alur-csp-title">Alur Akses Skrip Pihak Ketiga di DOM Browser vs Pembatasan Kebijakan CSP</title>
+              <desc id="svg-alur-csp-desc">Perbandingan dua alur: sisi kiri menunjukkan skrip CDN resmi masuk penuh ke DOM lalu mengirim data keluar; sisi kanan menunjukkan Strict CSP memblokir skrip tanpa nonce dan connect-src menutup jalur keluar.</desc>
+
+              <!-- PANEL KIRI: BEFORE -->
+              <rect x="10" y="10" width="414" height="410" rx="12" fill="var(--surface-soft, #F5F0F8)" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <rect x="28" y="26" width="260" height="26" rx="13" fill="#C23B3B"/>
+              <text x="158" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#FFFFFF">&#x2715; BEFORE: AKSES DOM TANPA BATAS</text>
+
+              <rect x="28" y="68" width="378" height="58" rx="8" fill="var(--surface, #FCFAFD)" stroke="var(--border, #E4DCE9)" stroke-width="1.4"/>
+              <text x="44" y="91" font-size="12" font-weight="700" fill="var(--text-primary, #211B28)">1. cdn.vendor.com (TLS Valid)</text>
+              <text x="44" y="110" font-size="11" fill="var(--text-secondary, #756A7D)">Sertifikat HTTPS sah; isi skrip disusupi di vendor</text>
+
+              <line x1="217" y1="126" x2="217" y2="146" stroke="#C23B3B" stroke-width="2"/>
+              <polygon points="211,142 223,142 217,150" fill="#C23B3B"/>
+
+              <rect x="28" y="152" width="378" height="72" rx="8" fill="var(--text-primary, #211B28)"/>
+              <text x="44" y="177" font-size="12" font-weight="700" fill="var(--surface, #FCFAFD)">2. Eksekusi Penuh di DOM Browser</text>
+              <text x="44" y="196" font-size="11" fill="var(--surface, #FCFAFD)">Baca nomor kartu bank, token sesi,</text>
+              <text x="44" y="212" font-size="11" fill="var(--surface, #FCFAFD)" opacity="0.9">dan localStorage di halaman aktif</text>
+
+              <line x1="217" y1="224" x2="217" y2="244" stroke="#C23B3B" stroke-width="2"/>
+              <polygon points="211,240 223,240 217,248" fill="#C23B3B"/>
+
+              <rect x="28" y="250" width="378" height="64" rx="8" fill="#C23B3B"/>
+              <text x="44" y="276" font-size="12" font-weight="700" fill="#FFFFFF">3. Kirim Data ke Domain Penyerang</text>
+              <text x="44" y="295" font-size="11" fill="#FFFFFF" opacity="0.95">fetch() atau sendBeacon kirim data keluar</text>
+
+              <text x="28" y="356" font-size="13" font-weight="700" fill="#C23B3B">Server bersih, sesi tetap bobol</text>
+              <text x="28" y="377" font-size="12" fill="var(--text-secondary, #756A7D)">Hak skrip vendor disamakan dengan skrip inti.</text>
+
+              <!-- Panah Pemisah Tengah -->
+              <circle cx="440" cy="200" r="18" fill="var(--color-shadow, #450D50)"/>
+              <text x="440" y="205" text-anchor="middle" font-size="16" font-weight="700" fill="var(--surface, #FCFAFD)">&rarr;</text>
+
+              <!-- PANEL KANAN: AFTER -->
+              <rect x="456" y="10" width="414" height="410" rx="12" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <rect x="474" y="26" width="268" height="26" rx="13" fill="var(--color-shadow, #450D50)"/>
+              <text x="608" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="var(--surface, #FCFAFD)">&#x2713; AFTER: STRICT CSP + CONNECT-SRC</text>
+
+              <rect x="474" y="68" width="378" height="58" rx="8" fill="var(--surface-soft, #F5F0F8)" stroke="var(--border, #E4DCE9)" stroke-width="1.4"/>
+              <text x="490" y="91" font-size="12" font-weight="700" fill="var(--text-primary, #211B28)">1. Tag &lt;script nonce="..."&gt;</text>
+              <text x="490" y="110" font-size="11" fill="var(--text-secondary, #756A7D)">Hanya skrip ber-nonce acak yang diizinkan jalan</text>
+
+              <line x1="663" y1="126" x2="663" y2="146" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <polygon points="657,142 669,142 663,150" fill="var(--color-shadow, #450D50)"/>
+
+              <rect x="474" y="152" width="378" height="72" rx="8" fill="var(--surface, #FCFAFD)" stroke="var(--border, #E4DCE9)" stroke-width="1.4"/>
+              <text x="490" y="177" font-size="12" font-weight="700" fill="var(--text-primary, #211B28)">2. Injeksi Asing Tanpa Nonce Ditolak</text>
+              <text x="490" y="196" font-size="11" fill="var(--text-secondary, #756A7D)">Skrip inline sisipan dan tag liar dari luar</text>
+              <text x="490" y="212" font-size="11" fill="var(--text-secondary, #756A7D)">langsung diblokir sebelum dieksekusi</text>
+
+              <line x1="663" y1="224" x2="663" y2="244" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <polygon points="657,240 669,240 663,248" fill="var(--color-shadow, #450D50)"/>
+
+              <rect x="474" y="250" width="378" height="64" rx="8" fill="var(--surface-soft, #F5F0F8)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <text x="490" y="276" font-size="12" font-weight="700" fill="var(--color-shadow, #450D50)">3. connect-src 'self' Mengunci Tujuan</text>
+              <text x="490" y="295" font-size="11" fill="var(--text-secondary, #756A7D)">Pengiriman ke domain asing ditolak dan dicatat</text>
+
+              <text x="474" y="356" font-size="13" font-weight="700" fill="var(--color-shadow, #450D50)">Eksekusi dan jalur keluar terkunci</text>
+              <text x="474" y="377" font-size="12" fill="var(--text-secondary, #756A7D)">Data kartu dan token sesi tidak bisa dicuri keluar tab.</text>
+            </svg>
+          </div>
+          <figcaption class="post-figure-caption">Perbandingan alur eksekusi skrip di browser: tanpa kebijakan ketat, skrip dari CDN resmi bisa mencuri isi formulir lalu mengirimkannya keluar secara diam-diam, sedangkan Strict CSP dan connect-src membatasi eksekusi sekaligus menutup jalur keluar jaringan.</figcaption>
+        </figure>
+
+        <h2 id="titik-buta-allowlist-domain-dan-subresource-integrity-pada-skrip-dinamis">Titik Buta Allowlist Domain dan Subresource Integrity pada Skrip Dinamis</h2>
+
+        <p>
+          Sebagian developer merasa urusan keamanan selesai setelah menulis header <code>Content-Security-Policy</code> berisi daftar domain atau menambahkan atribut <code>integrity</code> pada tag skrip. Di sistem produksi nyata, dua cara lama itu punya titik buta yang sering baru ketahuan setelah insiden terjadi.
+        </p>
+
+        <h3>Alasan Daftar Domain Aman pada CSP Klasik Tetap Bisa Ditembus</h3>
+
+        <p>
+          Kebijakan CSP generasi awal bertumpu pada <em>allowlist</em>, misalnya <code>script-src 'self' https://cdn.vendor.com https://*.googleapis.com</code>. Pendekatan daftar domain ini bisa ditembus dalam tiga situasi nyata:
+        </p>
+
+        <ul>
+          <li><strong>Domain tepercaya menjadi sumber serangan:</strong> Jika akun atau server <code>cdn.vendor.com</code> diambil alih seperti insiden <code>cdn.optimizely.com</code>, aturan <em>allowlist</em> tetap mengizinkan skrip jahat itu berjalan karena domainnya terdaftar sebagai sumber aman.</li>
+          <li><strong><em>Wildcard</em> dan celah skrip lama di CDN publik:</strong> Riset keamanan Google di web.dev menemukan bahwa mayoritas kebijakan berbasis <em>allowlist</em> menyimpan celah bypass lewat <em>endpoint</em> JSONP, <em>library</em> lama seperti AngularJS di CDN publik, atau file unggahan pengguna pada domain <em>cloud</em> yang sama.</li>
+          <li><strong>Aturan <code>'unsafe-inline'</code> melumpuhkan proteksi:</strong> Banyak tim menyelipkan <code>'unsafe-inline'</code> agar cuplikan analitik inline lama tetap jalan, padahal token itu langsung mengizinkan injeksi tag <code>&lt;script&gt;</code> lewat celah XSS mana pun.</li>
+        </ul>
+
+        <p>
+          Pola memberi izin luas kepada sumber eksternal ini mirip dengan risiko integrasi agen AI pada tulisan <a href="/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya">cara kerja Model Context Protocol dan ancaman Tool Poisoning</a>. Menarik batas kepercayaan hanya dari nama sumber tidak menjamin isi instruksi di dalamnya aman.
+        </p>
+
+        <h3>Batas Kemampuan Subresource Integrity Menghadapi Skrip yang Selalu Berubah</h3>
+
+        <p>
+          Dokumentasi MDN Web Docs menjelaskan <strong>Subresource Integrity (SRI)</strong> lewat atribut <code>integrity="sha384-..."</code> bersama <code>crossorigin="anonymous"</code>. Sebelum menjalankan file eksternal, <em>browser</em> menghitung hash kriptografis dari file yang diunduh lalu membatalkan eksekusi jika nilainya meleset walau satu bit.
+        </p>
+
+        <p>
+          SRI bekerja presisi untuk <em>library</em> statis berversi tetap seperti <code>chart.js@4.4.0</code>. Sebaliknya, SRI <strong>tidak bisa dipakai</strong> pada skrip dinamis seperti <em>tag manager</em>, skrip eksperimen A/B, atau <em>widget chat</em> pelanggan yang isinya berubah rutin dari dasbor vendor. Begitu vendor memperbarui konfigurasi eksperimen tanpa mengganti URL, hash SRI langsung tidak cocok dan <em>browser</em> memblokir skrip vendor tersebut.
+        </p>
+
+        <h2 id="beda-peran-csp-cors-dan-sri-dalam-melindungi-sesi-browser">Beda Peran CSP, CORS, dan SRI dalam Melindungi Sesi Browser</h2>
+
+        <p>
+          Developer pemula sering mencampuradukkan <strong>CSP</strong>, <strong>CORS</strong> (<em>Cross-Origin Resource Sharing</em>), dan <strong>SRI</strong>. Mengira CORS bisa menahan pencurian data formulir lewat XSS akan menyisakan lubang besar, sebab ketiganya memang kunci berbeda untuk tiga pintu yang berlainan:
+        </p>
+
+        <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
+          aria-label="Perbandingan Fungsional CSP, CORS, dan SRI dalam Keamanan Browser">
+          <table class="post-prose-table post-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 17%;">Parameter</th>
+                <th scope="col" style="width: 28%;">Content Security Policy (CSP)</th>
+                <th scope="col" style="width: 28%;">Cross-Origin Resource Sharing (CORS)</th>
+                <th scope="col" style="width: 27%;">Subresource Integrity (SRI)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tujuan Utama</strong></td>
+                <td>Membatasi sumber skrip, stylesheet, dan tujuan jaringan yang boleh dipanggil halaman web.</td>
+                <td>Mengatur situs asing mana yang boleh membaca respons API milikmu lewat skrip <em>browser</em>.</td>
+                <td>Memastikan file eksternal tidak dimodifikasi dari hash versi aslinya.</td>
+              </tr>
+              <tr>
+                <td><strong>Penentu Aturan</strong></td>
+                <td>Server halaman web lewat header HTTP ke <em>browser</em> pengunjung.</td>
+                <td>Server penyedia API lewat header <code>Access-Control-Allow-Origin</code>.</td>
+                <td>Developer HTML lewat atribut <code>integrity</code> dan <code>crossorigin</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Celah yang Luput</strong></td>
+                <td>Skrip terinfeksi yang lolos izin tetap jalan; serangan sisi server tidak dibendung di sini.</td>
+                <td>Tidak menahan skrip jahat di halamanmu dan tidak berlaku bagi klien non-<em>browser</em> seperti <code>curl</code>.</td>
+                <td>Tidak dapat dipakai pada skrip dinamis yang isinya berubah tanpa ganti URL versi.</td>
+              </tr>
+              <tr>
+                <td><strong>Kapan Wajib Dipakai</strong></td>
+                <td>Selalu aktif di halaman produksi, khususnya login, formulir, dan pembayaran.</td>
+                <td>Saat frontend perlu mengambil data API dari domain atau subdomain berbeda.</td>
+                <td>Saat memuat <em>library</em> statis dengan versi terkunci dari CDN publik.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          CORS melindungi server API dari pembacaan situs asing, bukan melindungi DOM halamanmu dari skrip penyusup. Jadikan CSP sebagai pagar utama halaman, lalu pasangkan SRI pada setiap <em>library</em> statis pihak ketiga.
+        </p>
+
+        <h2 id="merancang-strict-csp-dan-pembatasan-koneksi-tanpa-mematikan-fitur-produksi">Merancang Strict CSP dan Pembatasan Koneksi Tanpa Mematikan Fitur Produksi</h2>
+
+        <p>
+          Panduan resmi Google web.dev dan OWASP Cheat Sheet Series menyarankan untuk meninggalkan daftar domain panjang dan beralih ke <strong>Strict CSP</strong>, yang memakai token kriptografis unik di setiap pemuatan halaman sekaligus mengunci tujuan koneksi keluar.
+        </p>
+
+        <h3>Mengganti Allowlist dengan Nonce, Hash, dan Strict Dynamic</h3>
+
+        <p>
+          Strict CSP mengganti daftar domain di <code>script-src</code> dengan tanda acak sekali pakai bernama <strong>nonce</strong> (<em>number used once</em>) atau nilai <strong>hash</strong> SHA-256, lalu memadukannya dengan <code>'strict-dynamic'</code>.
+        </p>
+
+        <p>
+          Bayangkan bedanya daftar nama perusahaan dengan kartu akses sekali pakai. Pada daftar nama perusahaan (<em>allowlist</em>), siapa pun yang membawa kartu nama mitra bisa masuk gedung, termasuk pencuri kartu. Sebaliknya, <code>nonce</code> bekerja seperti sandi sekali pakai yang dicetak khusus untuk satu tamu pada satu kunjungan itu saja. Namun ada satu batas penting dari perumpamaan ini. Satpam gedung masih bisa mencocokkan wajah tamu, sedangkan <em>browser</em> hanya memeriksa apakah string <code>nonce</code> pada header HTTP <code>Content-Security-Policy</code> sama persis dengan atribut <code>nonce</code> di tag <code>&lt;script&gt;</code> pada HTML yang sama. Karena itu, nilai <code>nonce</code> harus dibuat acak setiap kali halaman diminta dan tidak boleh ikut tersimpan di <em>cache</em> HTML statis. Untuk situs statis murni yang tidak bisa membuat header secara dinamis, gunakan hash SHA-256 dari isi skrip inline.
+        </p>
+
+        <pre><code>Content-Security-Policy:
+  script-src 'nonce-r4nd0mCryst4l9f8a' 'strict-dynamic' https: 'unsafe-inline';
+  object-src 'none';
+  base-uri 'none';</code></pre>
+
+        <p>
+          <em>Browser</em> modern mengabaikan <code>https:</code> dan <code>'unsafe-inline'</code> begitu melihat <code>'nonce-...'</code> dan <code>'strict-dynamic'</code>, sementara skrip tepercaya ber-<em>nonce</em> diizinkan memuat dependensi turunannya secara aman. Direktif <code>object-src 'none'</code> dan <code>base-uri 'none'</code> menutup celah plugin serta pembajakan URL dasar, melengkapi isolasi proses tingkat sistem seperti yang dibahas pada <a href="/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt">cara sandbox Chromium menahan kode asing di balik Broker dan Target</a>.
+        </p>
+
+        <h3>Mengunci Jalur Pencurian Data Melalui Direktif connect-src</h3>
+
+        <p>
+          Jika skrip vendor yang sudah diberi <code>nonce</code> sah disusupi di server asalnya, skrip itu tetap berjalan. Pertahanan lapis kedua memutus jalur pengiriman data curian memakai <code>connect-src</code> (untuk membatasi <code>fetch()</code>, <code>XMLHttpRequest</code>, <code>sendBeacon()</code>, dan WebSocket) bersama penguncian <code>img-src</code> dan <code>form-action</code>:
+        </p>
+
+        <pre><code>Content-Security-Policy:
+  default-src 'self';
+  script-src 'nonce-r4nd0mCryst4l9f8a' 'strict-dynamic';
+  connect-src 'self' https://api.situsmu.id https://analytics-resmi.vendor.com;
+  img-src 'self' data: https://cdn-gambar.situsmu.id;
+  form-action 'self';
+  frame-ancestors 'none';
+  object-src 'none';
+  base-uri 'none';</code></pre>
+
+        <p>
+          Membatasi <code>connect-src</code> tanpa mengunci <code>img-src</code> tetap menyisakan celah penyelundupan data lewat parameter URL pada tag gambar tersembunyi, sehingga keduanya perlu dikunci bersamaan.
+        </p>
+
+        <h3>Transisi dari Mode Report-Only Menuju Pemblokiran Penuh</h3>
+
+        <p>
+          Mengaktifkan pemblokiran ketat secara mendadak berisiko memutus tombol pembayaran atau widget sah. Pada pembaruan tanggal 25 November 2026, Optimizely mencatat bahwa situs utama <code>www.optimizely.com</code> memakai CSP ketat sementara halaman seperti <code>login.optimizely.com</code> menjalankan mode <code>Report-Only</code> lebih dulu sebelum beralih ke pemblokiran penuh. Header <code>Content-Security-Policy-Report-Only</code> memantau pelanggaran tanpa mengganggu tampilan pengguna:
+        </p>
+
+        <pre><code>Reporting-Endpoints: csp-endpoint="https://situsmu.id/csp-reports"
+Content-Security-Policy-Report-Only:
+  default-src 'self';
+  script-src 'nonce-r4nd0mCryst4l9f8a' 'strict-dynamic';
+  connect-src 'self' https://api.situsmu.id;
+  object-src 'none';
+  base-uri 'none';
+  report-to csp-endpoint;</code></pre>
+
+        <p>
+          Setelah memantau log laporan selama satu hingga dua minggu dan memastikan tidak ada fitur inti yang ikut terblokir, ganti nama header menjadi <code>Content-Security-Policy</code> agar aturan berjalan penuh.
+        </p>
+
+        <figure class="post-inline-figure" style="margin: 32px 0;">
+          <div style="background: var(--surface, #FCFAFD); border: 1px solid var(--border, #E4DCE9); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-depth, 4px 4px 4px rgb(69 13 80 / 12%));">
+            <svg viewBox="0 0 880 410" role="img" aria-labelledby="svg-before-after-csp-title svg-before-after-csp-desc"
+              style="width: 100%; height: auto; display: block; font-family: var(--font-sans, Rubik, system-ui, sans-serif);">
+              <title id="svg-before-after-csp-title">Perbandingan Ekstrem Kebijakan CSP: Allowlist Longgar vs Strict CSP</title>
+              <desc id="svg-before-after-csp-desc">Panel kiri penuh daftar domain wildcard, unsafe-inline, dan connect-src terbuka; panel kanan lapang dengan satu kartu Strict CSP memakai nonce, strict-dynamic, dan connect-src terkunci.</desc>
+
+              <!-- PANEL KIRI: BEFORE -->
+              <rect x="10" y="10" width="414" height="390" rx="12" fill="var(--surface-soft, #F5F0F8)" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <rect x="28" y="26" width="236" height="26" rx="13" fill="#C23B3B"/>
+              <text x="146" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#FFFFFF">&#x2715; BEFORE: ALLOWLIST LONGGAR</text>
+
+              <rect x="28" y="64" width="378" height="252" rx="10" fill="var(--text-primary, #211B28)" opacity="0.14"/>
+              <rect x="28" y="64" width="378" height="252" rx="10" fill="none" stroke="#C23B3B" stroke-opacity="0.45" stroke-width="1.2"/>
+
+              <rect x="40" y="76" width="354" height="30" rx="6" fill="var(--text-primary, #211B28)"/>
+              <text x="52" y="95" font-size="10.5" font-weight="700" fill="var(--surface, #FCFAFD)">script-src 'self' 'unsafe-inline' 'unsafe-eval'</text>
+
+              <rect x="40" y="112" width="354" height="28" rx="6" fill="var(--surface, #FCFAFD)" stroke="var(--border, #E4DCE9)" stroke-width="1"/>
+              <text x="52" y="130" font-size="10.5" fill="var(--text-secondary, #756A7D)">*.cdn-vendor.com *.storage-awan.net https:</text>
+
+              <rect x="40" y="146" width="354" height="28" rx="6" fill="var(--surface, #FCFAFD)" stroke="var(--border, #E4DCE9)" stroke-width="1"/>
+              <text x="52" y="164" font-size="10.5" fill="var(--text-secondary, #756A7D)">https://tag.marketing.com https://widget.chat.io</text>
+
+              <rect x="40" y="180" width="354" height="30" rx="6" fill="var(--surface, #FCFAFD)" stroke="#C23B3B" stroke-width="1.2"/>
+              <text x="52" y="199" font-size="10.5" font-weight="700" fill="#C23B3B">connect-src * ; img-src * ; form-action *</text>
+
+              <rect x="52" y="224" width="330" height="58" rx="8" fill="#C23B3B"/>
+              <text x="217" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Celah Ganda: XSS Inline Lolos &amp; Jalur</text>
+              <text x="217" y="266" text-anchor="middle" font-size="10.5" fill="#FFFFFF" opacity="0.95">Kirim Data Terbuka ke Semua Domain Asing</text>
+
+              <text x="28" y="346" font-size="13" font-weight="700" fill="#C23B3B">Header panjang tetapi rapuh ditembus</text>
+              <text x="28" y="366" font-size="12" fill="var(--text-secondary, #756A7D)">'unsafe-inline' &amp; wildcard menggugurkan proteksi.</text>
+
+              <!-- Panah Pemisah Tengah -->
+              <circle cx="440" cy="190" r="18" fill="var(--color-shadow, #450D50)"/>
+              <text x="440" y="195" text-anchor="middle" font-size="16" font-weight="700" fill="var(--surface, #FCFAFD)">&rarr;</text>
+
+              <!-- PANEL KANAN: AFTER -->
+              <rect x="456" y="10" width="414" height="390" rx="12" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <rect x="474" y="26" width="268" height="26" rx="13" fill="var(--color-shadow, #450D50)"/>
+              <text x="608" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="var(--surface, #FCFAFD)">&#x2713; AFTER: STRICT CSP + CONNECT-SRC</text>
+
+              <rect x="474" y="64" width="378" height="252" rx="10" fill="var(--surface-soft, #F5F0F8)" stroke="var(--border, #E4DCE9)" stroke-width="1.2"/>
+
+              <rect x="498" y="102" width="330" height="162" rx="10" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <text x="518" y="128" font-size="12.5" font-weight="700" fill="var(--text-primary, #211B28)">Header Produksi Ringkas</text>
+
+              <rect x="518" y="142" width="290" height="28" rx="6" fill="var(--surface-soft, #F5F0F8)"/>
+              <text x="530" y="160" font-size="11" font-weight="600" fill="var(--color-shadow, #450D50)">script-src 'nonce-...' 'strict-dynamic'</text>
+
+              <rect x="518" y="178" width="290" height="28" rx="6" fill="var(--surface-soft, #F5F0F8)"/>
+              <text x="530" y="196" font-size="11" font-weight="600" fill="var(--text-primary, #211B28)">object-src 'none'; base-uri 'none'</text>
+
+              <rect x="518" y="214" width="290" height="28" rx="6" fill="var(--surface-soft, #F5F0F8)"/>
+              <text x="530" y="232" font-size="11" font-weight="600" fill="var(--text-primary, #211B28)">connect-src 'self' https://api.situs.id</text>
+
+              <text x="663" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-secondary, #756A7D)">Tanpa allowlist rapuh · Koneksi keluar terkunci</text>
+
+              <text x="474" y="346" font-size="13" font-weight="700" fill="var(--color-shadow, #450D50)">Ringkas dan kebal bypass domain</text>
+              <text x="474" y="366" font-size="12" fill="var(--text-secondary, #756A7D)">Skrip tanpa nonce gagal jalan; tujuan fetch terbatas.</text>
+            </svg>
+          </div>
+          <figcaption class="post-figure-caption">Perbandingan ekstrem Before vs After pada kebijakan CSP: daftar domain panjang dengan wildcard dan 'unsafe-inline' tetap membuka celah XSS serta pengiriman data bebas, sedangkan Strict CSP memakai nonce acak, 'strict-dynamic', dan daftar connect-src yang sempit.</figcaption>
+        </figure>
+
+        <h2 id="memangkas-skrip-pihak-ketiga-sebelum-menulis-aturan-header-pertama">Memangkas Skrip Pihak Ketiga Sebelum Menulis Aturan Header Pertama</h2>
+
+        <p>
+          Kebijakan CSP paling rapi tidak sanggup menolong halaman yang dipenuhi belasan <em>tracking pixel</em> kampanye lama dan <em>widget</em> usang. Langkah paling efektif sebelum menulis aturan header adalah memangkas jumlah skrip eksternal, sejalan dengan prinsip pada tulisan <a href="/blog/mengapa-web-pribadi-perlu-kembali-ke-prinsip-sederhana">mengembalikan arsitektur web ke fondasi sederhana</a> agar pintu masuk serangan tetap sedikit.
+        </p>
+
+        <p>
+          Jalankan audit 15 menit berikut di DevTools <em>browser</em> pada proyek webmu hari ini:
+        </p>
+
+        <ol>
+          <li><strong>Buka tab Network dan filter <code>JS</code> (3 menit):</strong> Muat ulang halaman utama, login, dan pembayaran sambil mengaktifkan <em>Disable cache</em>.</li>
+          <li><strong>Pisahkan sumber pemanggil skrip eksternal (3 menit):</strong> Cek kolom <em>Initiator</em> dan <em>Domain</em> untuk mencatat skrip luar serta subskrip bawaan <em>tag manager</em>.</li>
+          <li><strong>Lacak tujuan <code>Fetch/XHR</code> (3 menit):</strong> Isi formulir tes dan periksa domain tujuan yang dipanggil skrip eksternal.</li>
+          <li><strong>Singkirkan skrip bekas kampanye lama dan bersihkan halaman sensitif (3 menit):</strong> Hapus skrip yang tidak lagi aktif, lalu cabut skrip pemasaran dari halaman login dan pembayaran.</li>
+          <li><strong>Nyalakan <code>Content-Security-Policy-Report-Only</code> (3 menit):</strong> Uji Strict CSP di mode pantau untuk mendata kebutuhan <code>nonce</code> dan <code>connect-src</code>.</li>
+        </ol>
+
+        <p>
+          Gunakan panduan pilah berikut untuk menentukan nasib setiap skrip yang kamu temukan:
+        </p>
+
+        <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
+          aria-label="Panduan Pilah Skrip Pihak Ketiga dan Pengaturan CSP">
+          <table class="post-prose-table post-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 32%;">Kondisi Skrip Pihak Ketiga</th>
+                <th scope="col" style="width: 28%;">Keputusan</th>
+                <th scope="col" style="width: 40%;">Langkah Teknis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><em>Tracking pixel</em> lama atau <em>widget</em> tanpa penanggung jawab aktif</strong></td>
+                <td>Hapus permanen dari HTML dan <em>tag manager</em>.</td>
+                <td>Jangan beri pengecualian CSP; tutup celahnya langsung.</td>
+              </tr>
+              <tr>
+                <td><strong><em>Library</em> statis berversi tetap dari CDN publik</strong></td>
+                <td>Simpan di server sendiri atau kunci memakai SRI.</td>
+                <td>Tambahkan <code>integrity="sha384-..."</code> dan <code>crossorigin="anonymous"</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Analitik atau <em>widget chat</em> dinamis di halaman konten</strong></td>
+                <td>Izinkan lewat <code>nonce</code> dan batasi domain tujuan.</td>
+                <td>Pasang <code>nonce</code> per halaman, <code>'strict-dynamic'</code>, dan daftar sempit di <code>connect-src</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Skrip pemasaran atau uji A/B di halaman login dan <em>checkout</em></strong></td>
+                <td>Cabut dari halaman sensitif.</td>
+                <td>Sisakan hanya skrip milik sendiri dan gerbang pembayaran resmi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Menjaga server <em>backend</em> saja tidak akan melindungi pengunjung jika kode asing masih bebas berjalan di <em>browser</em> mereka. Bersihkan dulu skrip yang tidak lagi terpakai lewat DevTools, uji Strict CSP dalam mode <code>Report-Only</code>, lalu kunci tujuan pengiriman data di <code>connect-src</code> sebelum mengaktifkan pemblokiran penuh.
+        </p>
+
+        <h2 id="referensi">Referensi</h2>
+        <ul>
+          <li>Optimizely. (2026, November). <em>Web Experimentation Security Incident Update</em>. <a
+              href="https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update"
+              target="_blank"
+              rel="noopener noreferrer">https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update</a>
+          </li>
+          <li>Helme, S. / Report URI. (2026, November). <em>World's Largest Brands Infected With Malware Via
+              Optimizely</em>. <a
+              href="https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/"
+              target="_blank"
+              rel="noopener noreferrer">https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/</a>
+          </li>
+          <li>MDN Web Docs. <em>Content Security Policy (CSP)</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy</a>
+          </li>
+          <li>MDN Web Docs. <em>Subresource Integrity</em>. <a
+              href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" target="_blank"
+              rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity</a>
+          </li>
+          <li>web.dev. <em>Mitigate cross-site scripting (XSS) with a strict Content Security Policy (CSP)</em>. <a
+              href="https://web.dev/articles/strict-csp" target="_blank"
+              rel="noopener noreferrer">https://web.dev/articles/strict-csp</a></li>
+          <li>OWASP Cheat Sheet Series. <em>Content Security Policy Cheat Sheet</em>. <a
+              href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+              target="_blank"
+              rel="noopener noreferrer">https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- AUTO_AUTHOR_START -->
+      <aside class="post-author-card" aria-label="Tentang Penulis">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <div class="post-author-body">
+          <span class="post-author-eyebrow">Tentang Penulis</span>
+          <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>
+          <p class="post-author-bio">Praktisi Product &amp; Customer Support serta UI/UX Designer berbasis di Bali (S1 Teknologi Informasi, ITB STIKOM Bali). Berpengalaman sejak 2015 menangani dukungan teknis, implementasi produk, serta merancang sistem desain dan antarmuka web di semenitwasted.</p>
+          <div class="post-author-actions">
+            <a href="/about" class="post-author-btn">Profil &amp; Pengalaman</a>
+            <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer" class="post-author-btn">LinkedIn</a>
+            <a href="/contact" class="post-author-btn">Diskusi</a>
+          </div>
+        </div>
+      </aside>
+      <!-- AUTO_AUTHOR_END -->
+
+      <!-- AUTO_RELATED_START -->
+      <section class="post-related-section" aria-label="Artikel terkait di kategori Frontend &amp; Code">
+        <h2 class="post-related-heading">Baca Juga di Topik Frontend &amp; Code</h2>
+        <div class="post-related-grid">
+          <a href="/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya" class="post-related-card">
+            <span class="post-related-meta">2 Desember 2026 &bull; 13 min read</span>
+            <span class="post-related-title">CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya</span>
+          </a>
+          <a href="/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt" class="post-related-card">
+            <span class="post-related-meta">1 Desember 2026 &bull; 13 min read</span>
+            <span class="post-related-title">Satu Tab Chrome Bisa Menembus Sistem Operasi Lewat CVE-2026-134401, dan Alasan XSLT Dihapus</span>
+          </a>
+          <a href="/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya" class="post-related-card">
+            <span class="post-related-meta">30 November 2026 &bull; 23 min read</span>
+            <span class="post-related-title">MCP Adalah Colokan Universal AI yang Mengubah Alur Figma ke Kode tapi Membawa Risiko Keamanan Baru</span>
+          </a>
+        </div>
+      </section>
+      <!-- AUTO_RELATED_END -->
+
+      <!-- Next & Prev Navigation -->
+      <nav class="post-navigator" aria-label="Article navigation">
+        <a href="/blog/mekanika-interaksi-sebagai-metafora-desain-website" class="post-nav-card">
+          <span class="nav-direction">&larr; Artikel Sebelumnya</span>
+          <span class="nav-article-title">Teks Website Bisa Mengaku Ramah, tetapi Mekanika Interaksi yang Membentuk Pengalaman Pengguna</span>
+        </a>
+        <a href="/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt" class="post-nav-card">
+          <span class="nav-direction">Artikel Terkait &rarr;</span>
+          <span class="nav-article-title">Satu Tab Chrome Bisa Menembus Sistem Operasi Lewat CVE-2026-134401, dan Alasan XSLT Dihapus</span>
+        </a>
+      </nav>
+
+    </main>
+
+    <!-- Footer (Matching semenitwasted layout) -->
+    <footer class="portfolio-footer">
+      <div class="footer-left">
+        <span class="footer-brand">semenitwasted</span>
+        <span class="footer-subtitle">Design · Icons · Illustration · Web</span>
+      </div>
+      <div class="footer-platforms" aria-label="Platform links">
+        <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="LinkedIn">
+          <img src="../assets/linkedin.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+        <a href="https://stock.adobe.com/contributor/207802543/dicky" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Adobe Stock">
+          <img src="../assets/adobe-stock.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://www.canva.com/p/gambar-reion" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Canva">
+          <img src="../assets/canva.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://thenounproject.com/creator/ReionDesign/" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="The Noun Project">
+          <img src="../assets/noun-project.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+        <a href="https://www.flaticon.com/authors/reion" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Flaticon">
+          <img src="../assets/flaticon.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Reading Progress Script -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('readingProgressBar');
+      if (!bar) return;
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0;
+      bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+
+</html>

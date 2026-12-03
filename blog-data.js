@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-39',
+      slug: 'content-security-policy-dan-bahaya-skrip-pihak-ketiga',
+      title: 'Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya',
+      date: '2026-12-03',
+      formattedDate: '3 Desember 2026',
+      readingTime: '13 min read',
+      category: 'frontend-code',
+      categoryLabel: 'Frontend & Code',
+      tags: ['Content Security Policy', 'Web Security', 'Third-Party Scripts', 'Strict CSP', 'Pemula'],
+      featured: false,
+      excerpt: 'Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.',
+      contentUrl: '/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga',
+      coverImage: '',
+      coverAlt: 'Selenia memeriksa setiap blok skrip yang melintasi gerbang browser di dunia blok voxel sebelum menyentuh formulir pengunjung, sementara kucingnya menahan tuas jalur keluar agar data sesi tidak bocor.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-38',
       slug: 'mekanika-interaksi-sebagai-metafora-desain-website',
       title: 'Teks Website Bisa Mengaku Ramah, tetapi Mekanika Interaksi yang Membentuk Pengalaman Pengguna',

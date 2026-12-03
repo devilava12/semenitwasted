@@ -6,7 +6,15 @@
     <atom:link href="https://semenitwasted.web.id/rss.xml" rel="self" type="application/rss+xml" />
     <description>Ruang catatan digital seputar desain antarmuka, rekayasa kode frontend, keamanan web, dan refleksi berkarya oleh I Putu Dicky Adi Pranatha.</description>
     <language>id-ID</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya</title>
+      <link>https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga</link>
+      <guid isPermaLink="true">https://semenitwasted.web.id/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Frontend &amp; Code</category>
+      <description>Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.</description>
+    </item>
     <item>
       <title>Teks Website Bisa Mengaku Ramah, tetapi Mekanika Interaksi yang Membentuk Pengalaman Pengguna</title>
       <link>https://semenitwasted.web.id/blog/mekanika-interaksi-sebagai-metafora-desain-website</link>

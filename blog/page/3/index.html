@@ -144,7 +144,7 @@
           <div class="blog-category-filter" role="group" aria-label="Filter by category" id="categoryFilterGroup">
             <button type="button" class="category-pill active" data-category="all" aria-pressed="true">
               <span>All Topics</span>
-              <span class="pill-count" id="count-all">38</span>
+              <span class="pill-count" id="count-all">39</span>
             </button>
             <button type="button" class="category-pill" data-category="design-systems" aria-pressed="false">
               <span>Design Systems</span>
@@ -152,7 +152,7 @@
             </button>
             <button type="button" class="category-pill" data-category="frontend-code" aria-pressed="false">
               <span>Frontend &amp; Code</span>
-              <span class="pill-count" id="count-frontend-code">11</span>
+              <span class="pill-count" id="count-frontend-code">12</span>
             </button>
             <button type="button" class="category-pill" data-category="product-support" aria-pressed="false">
               <span>Product &amp; Support</span>
@@ -172,10 +172,39 @@
       <section class="blog-catalog-section" aria-labelledby="catalog-heading">
         <div class="catalog-header">
           <h2 id="catalog-heading" class="catalog-heading">All Articles</h2>
-          <span class="catalog-status" id="catalogStatus" aria-live="polite">Showing 17&ndash;24 of 38 essays &bull; Page 3 of 5</span>
+          <span class="catalog-status" id="catalogStatus" aria-live="polite">Showing 17&ndash;24 of 39 essays &bull; Page 3 of 5</span>
         </div>
 
         <div class="blog-articles-grid" id="blogGridContainer">
+          <article class="article-bento-card has-cover" data-category="frontend-code" data-tags="ssh openssh veritasium xz utils pemula">
+            <a href="/blog/ssh-adalah-cara-kerja-dan-kisah-celah-xz-utils" class="article-cover-link" tabindex="-1" aria-hidden="true">
+              <div class="article-cover-frame">
+                <img src="../../../assets/blog/Minecraft%20Sunset%20Gaming%20Haven.webp" alt="Ilustrasi suasana meja komputer bernuansa senja dengan monitor menampilkan dunia blok dan jendela terminal jarak jauh, melambangkan pengelolaan server dari kamar sendiri lewat protokol SSH" class="article-cover-img" width="800" height="450" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <div class="article-card-body">
+              <div class="card-meta">
+                <span class="category-pill-sm">Frontend &amp; Code</span>
+                <span class="meta-separator" aria-hidden="true">&bull;</span>
+                <span class="reading-time">24 min read</span>
+              </div>
+              <h3 class="card-title">
+                <a href="/blog/ssh-adalah-cara-kerja-dan-kisah-celah-xz-utils">SSH Adalah Kunci Utama Server Internet dan Kisah Nyata Saat Seluruh Dunia Hampir Diretas Tanpa Sadar</a>
+              </h3>
+              <p class="card-excerpt">
+                Pahami apa itu SSH dengan bahasa sederhana. Simak sejarah Tatu Ylönen 1995, cara kerja Public Key &amp; Private Key, dan kisah celah XZ Utils dari Veritasium.
+              </p>
+              <div class="card-footer">
+                <time datetime="2026-11-16" class="card-date">16 November 2026</time>
+                <div class="tags-cluster">
+                  <span class="tag-chip">#SSH</span>
+                  <span class="tag-chip">#OpenSSH</span>
+                  <span class="tag-chip">#Veritasium</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="article-bento-card has-cover" data-category="reflections" data-tags="ai governance bennix wall street geopolitik china pemula">
             <a href="/blog/kenapa-miliarder-dunia-memperlambat-ai-dan-faktor-china" class="article-cover-link" tabindex="-1" aria-hidden="true">
               <div class="article-cover-frame">
@@ -378,35 +407,6 @@
               </div>
             </div>
           </article>
-
-          <article class="article-bento-card has-cover" data-category="design-systems" data-tags="choice paralysis hicks law ux psychology web design pemula">
-            <a href="/blog/choice-paralysis-dan-cara-melihat-desain-website" class="article-cover-link" tabindex="-1" aria-hidden="true">
-              <div class="article-cover-frame">
-                <img src="../../../assets/blog/Purple-Eyed%20Cat%20Peeking%20Up.webp" alt="Ilustrasi perancang produk mengamati antarmuka melalui kaca pembesar ditemani kucing bermata ungu yang mengintip dari balik meja, menyederhanakan layar yang penuh banyak tombol di kiri menjadi satu tampilan jernih bertanda centang di kanan" class="article-cover-img" width="800" height="450" loading="lazy" decoding="async">
-              </div>
-            </a>
-            <div class="article-card-body">
-              <div class="card-meta">
-                <span class="category-pill-sm">Design Systems</span>
-                <span class="meta-separator" aria-hidden="true">&bull;</span>
-                <span class="reading-time">10 min read</span>
-              </div>
-              <h3 class="card-title">
-                <a href="/blog/choice-paralysis-dan-cara-melihat-desain-website">Kenapa Terlalu Banyak Pilihan di Website Bikin Pengunjung Kabur dan Cara Melatih Mata Melihat Desain</a>
-              </h3>
-              <p class="card-excerpt">
-                Pahami apa itu choice paralysis dan Hukum Hick dalam desain website. Pelajari cara merapikan menu, mencegah bingung, dan melatih mata menganalisis UX.
-              </p>
-              <div class="card-footer">
-                <time datetime="2026-11-01" class="card-date">1 November 2026</time>
-                <div class="tags-cluster">
-                  <span class="tag-chip">#Choice Paralysis</span>
-                  <span class="tag-chip">#Hicks Law</span>
-                  <span class="tag-chip">#UX Psychology</span>
-                </div>
-              </div>
-            </div>
-          </article>
         </div>
 
         <!-- Empty State (When search returns 0 items) -->
@@ -435,7 +435,7 @@
             <li><a href="/blog/page/5/#catalog-heading" class="pagination-btn pagination-btn--num" aria-label="Go to page 5">5</a></li>
             <li><a href="/blog/page/4/#catalog-heading" class="pagination-btn pagination-btn--next" rel="next" aria-label="Go to next page, page 4">Next &rarr;</a></li>
           </ul>
-          <p class="pagination-summary">Page 3 of 5 &bull; 38 total essays</p>
+          <p class="pagination-summary">Page 3 of 5 &bull; 39 total essays</p>
         </nav>
       </section>
 
