@@ -247,8 +247,8 @@
           <a class="daune-toc-item" href="#aplikasi">
             <span class="daune-toc-num">09</span>
             <span class="daune-toc-text">
-              <strong>Simulasi Aplikasi</strong>
-              <span>Hangtag linen, kartu emboss &amp; label kain</span>
+              <strong>Simulasi Aplikasi &amp; 3D</strong>
+              <span>Neon box 3D interaktif, hangtag &amp; label kain</span>
             </span>
           </a>
         </nav>
@@ -895,19 +895,156 @@
         </div>
       </section>
 
-      <!-- 09. SIMULASI APLIKASI IDENTITAS -->
+      <!-- 09. SIMULASI APLIKASI IDENTITAS & 3D NEON BOX -->
       <section class="daune-section reveal-item" id="aplikasi" aria-labelledby="aplikasi-title">
         <header class="daune-section-header">
           <div class="daune-eyebrow">
             <span class="daune-eyebrow-dot" aria-hidden="true"></span>
-            09 · SIMULASI APLIKASI IDENTITAS
+            09 · SIMULASI APLIKASI &amp; 3D NEON BOX
           </div>
-          <h2 id="aplikasi-title">Penerapan identitas pada media fisik dan digital.</h2>
+          <h2 id="aplikasi-title">Penerapan identitas pada signage 3D, media fisik, dan digital.</h2>
           <p class="daune-section-lead">
-            Simulasi editorial berikut menggambarkan bagaimana sistem logo, palet warna, dan tipografi Daune bekerja
-            berdampingan pada label tekstil, kartu cetak, serta header digital.
+            Putar simulasi <strong>Neon Box 3D</strong> secara langsung untuk meninjau proporsi kotak sesuai zona aman
+            logo (<code>6.77x × 4x</code>), lalu uji kombinasi varian logo, warna akrilik, dan pencahayaan malam.
           </p>
         </header>
+
+        <!-- Interactive 3D Neon Box Studio -->
+        <div class="daune-neon-studio" id="neonbox-3d">
+          <div class="daune-stage-controls daune-neon-controls">
+            <div class="daune-control-group">
+              <span class="daune-control-label" id="nbVariantLabel">Pilih Varian Logo</span>
+              <div class="daune-segmented" role="tablist" aria-labelledby="nbVariantLabel">
+                <button type="button" class="daune-seg-btn is-active" role="tab" aria-selected="true"
+                  aria-controls="dauneNeonViewport" data-nb-logo="olive">Olive Utama</button>
+                <button type="button" class="daune-seg-btn" role="tab" aria-selected="false"
+                  aria-controls="dauneNeonViewport" data-nb-logo="sage">Aksen Sage</button>
+                <button type="button" class="daune-seg-btn" role="tab" aria-selected="false"
+                  aria-controls="dauneNeonViewport" data-nb-logo="earth">Aksen Earth</button>
+                <button type="button" class="daune-seg-btn" role="tab" aria-selected="false"
+                  aria-controls="dauneNeonViewport" data-nb-logo="white">Reverse Putih</button>
+              </div>
+            </div>
+
+            <div class="daune-control-group">
+              <span class="daune-control-label" id="nbColorLabel">Pilih Warna Neon Box</span>
+              <div class="daune-bg-switcher" role="group" aria-labelledby="nbColorLabel">
+                <button type="button" class="daune-bg-btn is-active" data-nb-box="linen" aria-pressed="true">
+                  <span class="daune-swatch daune-bg-dot daune-bg-dot--linen" aria-hidden="true"></span>
+                  <span>Linen</span>
+                </button>
+                <button type="button" class="daune-bg-btn" data-nb-box="sand" aria-pressed="false">
+                  <span class="daune-swatch daune-bg-dot daune-bg-dot--sand" aria-hidden="true"></span>
+                  <span>Beige</span>
+                </button>
+                <button type="button" class="daune-bg-btn" data-nb-box="forest" aria-pressed="false">
+                  <span class="daune-swatch daune-bg-dot daune-bg-dot--forest" aria-hidden="true"></span>
+                  <span>Olive</span>
+                </button>
+                <button type="button" class="daune-bg-btn" data-nb-box="earth" aria-pressed="false">
+                  <span class="daune-swatch daune-bg-dot daune-bg-dot--earth" aria-hidden="true"></span>
+                  <span>Earth</span>
+                </button>
+                <button type="button" class="daune-bg-btn" data-nb-box="dark" aria-pressed="false">
+                  <span class="daune-swatch daune-bg-dot daune-bg-dot--dark" aria-hidden="true"></span>
+                  <span>Gelap</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="daune-canvas daune-neon-viewport" id="dauneNeonViewport" role="tabpanel"
+            data-lighting="night" data-box="linen" data-show-grid="false">
+            <div class="daune-neon-hud-top">
+              <span class="daune-neon-hint">
+                <span aria-hidden="true">⟳</span> Geser untuk memutar 360° · Panah keyboard didukung
+              </span>
+              <span class="daune-neon-angle" id="dauneNeonAngle" aria-live="off">Y: -22° · X: 10°</span>
+            </div>
+
+            <div class="daune-neon-interactive" id="dauneNeonInteractive" tabindex="0" role="application"
+              aria-label="Model 3D Neon Box Daune Eco Print. Geser dengan mouse atau sentuh untuk memutar, atau gunakan tombol panah keyboard. Tekan R untuk mereset sudut.">
+              <div class="daune-nb-halo" aria-hidden="true"></div>
+              <div class="daune-nb-scene">
+                <div class="daune-nb-rig" id="dauneNeonRig">
+                  <!-- Front Acrylic Illuminated Face -->
+                  <div class="daune-nb-face daune-nb-face--front">
+                    <div class="daune-nb-acrylic">
+                      <div class="daune-nb-sheen" aria-hidden="true"></div>
+                      <img id="dauneNeonLogoImg" src="assets/daune-logo-olive.webp" width="1024" height="429"
+                        decoding="async" draggable="false"
+                        alt="Logo Daune Eco Print pada permukaan akrilik Neon Box 3D" class="daune-nb-logo">
+                      <!-- Exact Safe Zone Overlay (x = 14.75% horizontal, 25% vertical -> 6.774x x 4x) -->
+                      <div class="daune-nb-grid" aria-hidden="true">
+                        <span class="daune-nb-grid-corner daune-nb-grid-corner--tl">x</span>
+                        <span class="daune-nb-grid-corner daune-nb-grid-corner--tr">x</span>
+                        <span class="daune-nb-grid-corner daune-nb-grid-corner--bl">x</span>
+                        <span class="daune-nb-grid-corner daune-nb-grid-corner--br">x</span>
+                        <span class="daune-nb-grid-inner"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Back Housing Plate with Wall Mount Brackets -->
+                  <div class="daune-nb-face daune-nb-face--back" aria-hidden="true">
+                    <span class="daune-nb-screw daune-nb-screw--tl"></span>
+                    <span class="daune-nb-screw daune-nb-screw--tr"></span>
+                    <span class="daune-nb-screw daune-nb-screw--bl"></span>
+                    <span class="daune-nb-screw daune-nb-screw--br"></span>
+                    <div class="daune-nb-bracket daune-nb-bracket--left"></div>
+                    <div class="daune-nb-bracket daune-nb-bracket--right"></div>
+                    <div class="daune-nb-specplate">
+                      <strong>DAUNE ECO PRINT</strong>
+                      <span>SIGNAGE BOX · RASIO 6.77x × 4x</span>
+                      <span>CLEAR SPACE 1x · LED BACKLIT</span>
+                    </div>
+                  </div>
+
+                  <!-- Side, Top & Bottom Aluminum / Matte Casing Faces -->
+                  <div class="daune-nb-face daune-nb-face--right" aria-hidden="true">
+                    <span class="daune-nb-vents"></span>
+                  </div>
+                  <div class="daune-nb-face daune-nb-face--left" aria-hidden="true">
+                    <span class="daune-nb-vents"></span>
+                  </div>
+                  <div class="daune-nb-face daune-nb-face--top" aria-hidden="true"></div>
+                  <div class="daune-nb-face daune-nb-face--bottom" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="daune-nb-floor-shadow" aria-hidden="true"></div>
+            </div>
+
+            <div class="daune-neon-hud-bottom">
+              <div class="daune-neon-presets" role="group" aria-label="Preset sudut pandang 3D">
+                <button type="button" class="daune-nb-tool is-active" data-nb-preset="hero" aria-pressed="true">3/4 Depan</button>
+                <button type="button" class="daune-nb-tool" data-nb-preset="front" aria-pressed="false">Depan</button>
+                <button type="button" class="daune-nb-tool" data-nb-preset="side" aria-pressed="false">Samping</button>
+                <button type="button" class="daune-nb-tool" data-nb-preset="back" aria-pressed="false">Belakang</button>
+              </div>
+              <div class="daune-neon-toggles">
+                <button type="button" class="daune-nb-tool is-active" id="dauneNeonLightBtn" aria-pressed="true">
+                  <span aria-hidden="true">☀</span>
+                  <span>Lampu Nyala</span>
+                </button>
+                <button type="button" class="daune-nb-tool" id="dauneNeonGridBtn" aria-pressed="false">
+                  <span aria-hidden="true">#</span>
+                  <span>Grid Safe Zone (x)</span>
+                </button>
+                <button type="button" class="daune-nb-tool" id="dauneNeonSpinBtn" aria-pressed="false">
+                  <span aria-hidden="true">↻</span>
+                  <span>Auto-Putar</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="daune-stage-footer daune-neon-footer">
+              <span class="daune-stage-meta" id="dauneNeonCaption">Varian Utama (Olive Green penuh) · Akrilik Linen (#FCFAF6) · Proporsi 6.77x × 4x</span>
+              <span class="daune-contrast-badge is-ok" id="dauneNeonContrast" role="status" aria-live="polite">
+                <span aria-hidden="true">✓</span> Kontras Direkomendasikan
+              </span>
+            </div>
+          </div>
+        </div>
 
         <div class="daune-mockup-grid">
           <!-- Mockup 1: Hangtag Tekstil Linen -->
