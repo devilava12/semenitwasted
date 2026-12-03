@@ -1,0 +1,1738 @@
+/* ==========================================================================
+   SEMENITWASTED — DAUNE ECO PRINT BRAND GUIDELINE STYLESHEET
+   Strictly locked to library.html (#tokens, #components, #motion) & library.css
+   ========================================================================== */
+
+/* --- 1. Scoped SSOT Tokens --- */
+.daune-page {
+  --color-light: #F0EDF4;
+  --color-dark: #211B28;
+  --color-shadow: #450D50;
+  --background: var(--color-light);
+  --surface: #FCFAFD;
+  --surface-soft: #F5F0F8;
+  --surface-canvas: #EDE7F2;
+  --border: #E4DCE9;
+  --border-focus: var(--color-shadow);
+  --text-primary: var(--color-dark);
+  --text-secondary: #756A7D;
+  --text-muted: #9E93A6;
+  --strong: var(--color-dark);
+  --shadow-primary: 18px 18px 16px rgb(69 13 80 / 20%);
+  --shadow-depth: 4px 4px 4px rgb(69 13 80 / 25%);
+  --shadow-hover: 8px 8px 8px rgb(69 13 80 / 22%);
+  --shadow-pressed: 2px 2px 2px rgb(69 13 80 / 25%);
+  --radius-card: 10px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 200ms;
+  --dur-reveal: 400ms;
+  --dur-move: 500ms;
+  --reveal-distance: 12px;
+  --lift: -2px;
+  --stagger-step: 50ms;
+  --tap-min: 44px;
+  --status-ok-bg: #EBF5EC;
+  --status-ok-fg: #1E5631;
+  --status-warn-bg: #FFF4E5;
+  --status-warn-fg: #8A4B08;
+  --status-err-bg: #FDECEC;
+  --status-err-fg: #9B1C1C;
+}
+
+[data-theme="dark"] .daune-page {
+  --background: #18121E;
+  --surface: #221B2B;
+  --surface-soft: #2B2336;
+  --surface-canvas: #1E1726;
+  --border: #3B3248;
+  --border-focus: #F7F4FA;
+  --text-primary: #F7F4FA;
+  --text-secondary: #B8AFC0;
+  --text-muted: #9B8EA6;
+  --strong: #FAF8FC;
+  --color-shadow: #D8B5E4;
+  --shadow-primary: 18px 18px 24px rgba(0, 0, 0, 0.46);
+  --shadow-depth: 4px 4px 8px rgba(0, 0, 0, 0.36);
+  --shadow-hover: 8px 8px 14px rgba(0, 0, 0, 0.40);
+  --shadow-pressed: 2px 2px 4px rgba(0, 0, 0, 0.36);
+  --status-ok-bg: rgba(46, 160, 67, 0.16);
+  --status-ok-fg: #8CE09A;
+  --status-warn-bg: rgba(210, 153, 34, 0.18);
+  --status-warn-fg: #F5C76B;
+  --status-err-bg: rgba(248, 81, 73, 0.18);
+  --status-err-fg: #FCA5A5;
+}
+
+/* Scoped Brand Specimen Tokens ONLY inside .daune-swatch / .daune-canvas (theme-invariant) */
+.daune-swatch,
+.daune-canvas {
+  --daune-forest: #4A5A3F;
+  --daune-sage: #8BA97B;
+  --daune-earth: #8B6F56;
+  --daune-sand: #D9C9B3;
+  --daune-linen: #FCFAF6;
+  --daune-ink: #211B28;
+}
+
+/* Specimen-only typography classes */
+.daune-font-didot {
+  font-family: 'GFS Didot', Georgia, serif;
+}
+
+.daune-font-montserrat {
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.daune-page main {
+  padding-bottom: 128px;
+}
+
+/* --- 2. Scroll Reveal & Entrance --- */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--dur-reveal) var(--ease-out),
+              transform var(--dur-reveal) var(--ease-out);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- 3. Breadcrumb --- */
+.daune-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 40px 0 40px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.daune-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 4px;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-micro) var(--ease-out),
+              background-color var(--dur-micro) var(--ease-out);
+}
+
+.daune-breadcrumb a:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.daune-breadcrumb-sep {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+/* --- 4. Eyebrow Pill --- */
+.daune-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: fit-content;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: rgb(69 13 80 / 8%);
+  color: var(--color-shadow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-depth);
+}
+
+[data-theme="dark"] .daune-eyebrow {
+  background: rgb(216 181 228 / 12%);
+}
+
+.daune-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-shadow);
+}
+
+/* --- 5. Hero & Facts --- */
+.daune-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.daune-hero-copy,
+.daune-facts,
+.daune-section,
+.daune-next {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.daune-hero-copy {
+  padding: 40px 28px;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.daune-hero h1,
+.daune-section h2,
+.daune-next h2 {
+  margin: 0;
+  color: var(--strong);
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.daune-hero h1 {
+  font-size: clamp(2.125rem, 1.5rem + 2.2vw, 3.25rem);
+}
+
+.daune-intro {
+  margin: 24px 0 36px;
+  max-width: 60ch;
+  color: var(--text-secondary);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.75;
+}
+
+.daune-hero-actions,
+.daune-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.daune-action-btn {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  border: 1px solid transparent;
+}
+
+.daune-action-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.daune-facts {
+  padding: 32px 28px;
+  box-shadow: var(--shadow-depth);
+  display: grid;
+  gap: 20px;
+  align-content: center;
+}
+
+.daune-fact-item + .daune-fact-item {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.daune-facts p {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.daune-facts strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* --- 6. Hero Cover Showcase Split --- */
+.daune-cover-showcase {
+  margin: 0 0 64px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-primary);
+  overflow: hidden;
+}
+
+.daune-cover-split {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.daune-cover-pane {
+  padding: 64px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: 340px;
+}
+
+.daune-cover-pane--linen {
+  background: var(--daune-linen);
+}
+
+.daune-cover-pane--forest {
+  background: var(--daune-forest);
+}
+
+.daune-cover-logo {
+  width: min(100%, 360px);
+  height: auto;
+  display: block;
+}
+
+.daune-pane-label,
+.daune-pane-code {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.daune-pane-label--dark,
+.daune-pane-code--dark {
+  color: #4A5A3F;
+}
+
+.daune-pane-label--light,
+.daune-pane-code--light {
+  color: #FCFAF6;
+}
+
+.daune-cover-showcase figcaption {
+  padding: 20px 32px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  background: var(--surface);
+}
+
+/* --- 7. Shared Section Shell --- */
+.daune-section {
+  padding: 40px 28px;
+  margin-bottom: 56px;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  scroll-margin-top: 96px;
+}
+
+.daune-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.daune-section h2 {
+  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.375rem);
+}
+
+.daune-section-lead {
+  margin: 16px 0 0;
+  max-width: 64ch;
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+
+.daune-prose-block {
+  display: grid;
+  gap: 20px;
+  max-width: 66ch;
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.daune-prose-block p {
+  margin: 0;
+}
+
+.daune-prose-block strong {
+  color: var(--text-primary);
+}
+
+/* --- 8. Daftar Isi Interaktif (01-09) --- */
+.daune-toc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.daune-toc-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--tap-min);
+  padding: 16px 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-depth);
+  transition: transform var(--dur-ui) var(--ease-out),
+              box-shadow var(--dur-ui) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out);
+}
+
+.daune-toc-item:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.daune-toc-item:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.daune-toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-shadow);
+}
+
+.daune-toc-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.daune-toc-text strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--strong);
+}
+
+.daune-toc-text span {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* --- 9. Pilar Identitas (01) --- */
+.daune-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-pillar-card {
+  padding: 32px 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.daune-pillar-num {
+  font-family: Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-shadow);
+}
+
+.daune-pillar-card h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--strong);
+}
+
+.daune-pillar-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* --- 10. Interactive Logo Stage (02) --- */
+.daune-stage-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.daune-stage-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.daune-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.daune-control-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+/* Segmented Control (#cmp-tabs) */
+.daune-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.daune-seg-btn {
+  appearance: none;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-depth);
+  transition: transform var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out);
+}
+
+.daune-seg-btn.is-active {
+  background: var(--strong);
+  color: var(--surface);
+  border-color: var(--strong);
+  font-weight: 600;
+  box-shadow: var(--shadow-pressed);
+}
+
+.daune-seg-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.daune-seg-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Background Switcher */
+.daune-bg-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.daune-bg-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-depth);
+  transition: transform var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out);
+}
+
+.daune-bg-btn.is-active {
+  border-color: var(--strong);
+  font-weight: 600;
+  box-shadow: var(--shadow-pressed);
+}
+
+.daune-bg-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.daune-bg-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.daune-bg-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(33, 27, 40, 0.25);
+  flex-shrink: 0;
+}
+
+.daune-bg-dot--linen { background: var(--daune-linen); }
+.daune-bg-dot--sand { background: var(--daune-sand); }
+.daune-bg-dot--forest { background: var(--daune-forest); }
+.daune-bg-dot--dark { background: var(--daune-ink); }
+
+/* Stage Canvas */
+.daune-logo-stage {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  padding: 72px 32px 28px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  background: var(--daune-linen);
+  transition: background-color var(--dur-ui) var(--ease-out);
+}
+
+.daune-logo-stage[data-bg="linen"] { background: var(--daune-linen); }
+.daune-logo-stage[data-bg="sand"] { background: var(--daune-sand); }
+.daune-logo-stage[data-bg="forest"] { background: var(--daune-forest); }
+.daune-logo-stage[data-bg="dark"] { background: var(--daune-ink); }
+
+.daune-stage-logo {
+  width: min(100%, 420px);
+  height: auto;
+  display: block;
+}
+
+.daune-stage-footer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.daune-stage-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #4A5A3F;
+}
+
+.daune-logo-stage[data-bg="forest"] .daune-stage-meta,
+.daune-logo-stage[data-bg="dark"] .daune-stage-meta {
+  color: #FCFAF6;
+}
+
+.daune-contrast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.daune-contrast-badge.is-ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok-fg);
+}
+
+.daune-contrast-badge.is-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-fg);
+}
+
+/* 4 Variants Grid */
+.daune-variants-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-variant-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.daune-variant-preview {
+  padding: 40px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 176px;
+  border-bottom: 1px solid var(--border);
+}
+
+.daune-variant-preview--linen { background: var(--daune-linen); }
+.daune-variant-preview--forest { background: var(--daune-forest); }
+
+.daune-variant-preview img {
+  width: min(100%, 220px);
+  height: auto;
+  display: block;
+}
+
+.daune-variant-body {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.daune-variant-body h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--strong);
+}
+
+.daune-variant-body p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+/* --- 11. Safe Zone & Grid (03) --- */
+.daune-safezone-board {
+  background: var(--daune-linen);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 40px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daune-safezone-diagram {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 800 / 420;
+}
+
+.daune-safezone-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.daune-safezone-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.daune-specs-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.daune-spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.daune-spec-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.daune-spec-cell strong {
+  font-size: 0.9375rem;
+  color: var(--strong);
+}
+
+/* --- 12. Logo Placement (04) --- */
+.daune-placement-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-placement-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.daune-placement-card h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--strong);
+}
+
+.daune-placement-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.daune-placement-stage {
+  background: var(--daune-linen);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  min-height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daune-frame {
+  background: #FFFFFF;
+  border: 1.5px solid #4A5A3F;
+  border-radius: 4px;
+  padding: 12px;
+  position: relative;
+}
+
+.daune-frame--landscape {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 16 / 10;
+}
+
+.daune-frame--portrait {
+  height: 160px;
+  aspect-ratio: 3 / 4;
+}
+
+.daune-frame--square {
+  width: 152px;
+  aspect-ratio: 1 / 1;
+}
+
+.daune-frame-margin {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed #8BA97B;
+  position: relative;
+}
+
+.daune-frame-logo {
+  position: absolute;
+  width: 68px;
+  height: auto;
+}
+
+.daune-pos-tl { top: 8px; left: 8px; }
+.daune-pos-tc { top: 8px; left: 50%; transform: translateX(-50%); }
+.daune-pos-center { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 84px; }
+
+.daune-anchor-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8BA97B;
+}
+
+.daune-dot-tl { top: 8px; left: 8px; }
+.daune-dot-tr { top: 8px; right: 8px; }
+.daune-dot-bl { bottom: 8px; left: 8px; }
+.daune-dot-br { bottom: 8px; right: 8px; }
+.daune-dot-bc { bottom: 8px; left: 50%; transform: translateX(-50%); }
+
+/* --- 13. Palet Warna & Uji Latar (05) --- */
+.daune-swatches-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-swatch-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.daune-swatch-block {
+  height: 152px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.daune-swatch-block--forest { background: var(--daune-forest); }
+.daune-swatch-block--sage { background: var(--daune-sage); }
+.daune-swatch-block--earth { background: var(--daune-earth); }
+.daune-swatch-block--sand { background: var(--daune-sand); }
+
+.daune-swatch-role {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.daune-swatch-role--light {
+  color: #FCFAF6;
+  background: rgba(33, 27, 40, 0.25);
+}
+
+.daune-swatch-role--dark {
+  color: #211B28;
+  background: rgba(252, 250, 246, 0.65);
+}
+
+.daune-swatch-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.daune-swatch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.daune-swatch-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--strong);
+}
+
+.daune-copy-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-depth);
+  transition: transform var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out);
+}
+
+.daune-copy-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.daune-copy-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.daune-color-specs {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.daune-color-specs div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
+.daune-color-specs dt {
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.daune-color-specs dd {
+  margin: 0;
+  font-family: Consolas, monospace;
+  color: var(--text-primary);
+}
+
+.daune-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 12px;
+}
+
+.daune-subheading {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--strong);
+}
+
+.daune-bg-test-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-bg-test-tile {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  padding: 44px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 212px;
+}
+
+.daune-bg-test--forest { background: var(--daune-forest); }
+.daune-bg-test--sage { background: var(--daune-sage); }
+.daune-bg-test--earth { background: var(--daune-earth); }
+.daune-bg-test--sand { background: var(--daune-sand); }
+
+.daune-bg-test-tile img {
+  width: min(100%, 200px);
+  height: auto;
+  display: block;
+}
+
+.daune-tile-caption {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.daune-tile-caption--light { color: #FCFAF6; }
+.daune-tile-caption--dark { color: #211B28; }
+
+/* --- 14. Larangan Penggunaan Logo (06) --- */
+.daune-dont-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-dont-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.daune-dont-stage {
+  width: 100%;
+  min-height: 168px;
+  background: var(--daune-linen);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 28px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.daune-dont-img {
+  width: min(100%, 190px);
+  height: auto;
+  display: block;
+}
+
+.daune-dont--stretch {
+  transform: scaleX(1.38) scaleY(0.66);
+}
+
+.daune-dont--rotate {
+  transform: rotate(-16deg);
+}
+
+.daune-dont--recolor {
+  filter: hue-rotate(190deg) saturate(3.2) brightness(1.1);
+}
+
+.daune-dont--shadow {
+  filter: drop-shadow(8px 10px 6px rgba(0, 0, 0, 0.55));
+}
+
+.daune-dont--outline {
+  filter: drop-shadow(1px 0 0 #E11D48) drop-shadow(-1px 0 0 #E11D48)
+          drop-shadow(0 1px 0 #E11D48) drop-shadow(0 -1px 0 #E11D48);
+}
+
+.daune-dont-stage--crop {
+  justify-content: flex-start;
+}
+
+.daune-dont--rearrange {
+  transform: translateX(-28%) skewX(-14deg);
+}
+
+.badge--error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--status-err-bg);
+  color: var(--status-err-fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.daune-dont-card h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--strong);
+}
+
+/* --- 15. Format Media & Rasio Media Sosial (07) --- */
+.daune-social-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-social-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.daune-social-card h3 {
+  margin: 0;
+  font-family: Consolas, monospace;
+  font-size: 1rem;
+  color: var(--strong);
+}
+
+.daune-social-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.daune-social-stage {
+  background: var(--surface-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daune-ratio-box {
+  position: relative;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(33, 27, 40, 0.16);
+}
+
+.daune-ratio--story {
+  height: 184px;
+  aspect-ratio: 9 / 16;
+  background: var(--daune-forest);
+}
+
+.daune-ratio--feed {
+  height: 184px;
+  aspect-ratio: 4 / 5;
+  background: var(--daune-sand);
+}
+
+.daune-ratio--popup {
+  height: 168px;
+  aspect-ratio: 1 / 1;
+  background: var(--daune-earth);
+}
+
+.daune-ratio-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(252, 250, 246, 0.88);
+  color: #211B28;
+}
+
+.daune-ratio-logo {
+  width: 78%;
+  height: auto;
+  display: block;
+}
+
+/* --- 16. Tipografi Brand (08) --- */
+.daune-type-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.daune-type-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.daune-type-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.daune-type-specimen {
+  font-size: clamp(4rem, 3rem + 3.5vw, 6rem);
+  line-height: 1;
+  color: var(--strong);
+}
+
+.daune-type-name {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--strong);
+}
+
+.daune-type-charset {
+  margin: 0;
+  padding: 20px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.daune-type-usage {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* --- 17. Simulasi Aplikasi Identitas (09) --- */
+.daune-mockup-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.daune-mockup-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.daune-mockup-card h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--strong);
+}
+
+.daune-mockup-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.daune-mockup-stage {
+  background: var(--surface-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 36px 24px;
+  min-height: 268px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daune-mockup-stage--stack {
+  flex-direction: column;
+  gap: 16px;
+}
+
+.daune-hangtag {
+  position: relative;
+  width: 148px;
+  padding: 36px 16px 20px;
+  border-radius: 8px;
+  background: var(--daune-sand);
+  border: 1px solid rgba(74, 90, 63, 0.25);
+  box-shadow: 0 8px 16px rgba(33, 27, 40, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.daune-hangtag-cord {
+  position: absolute;
+  top: -18px;
+  width: 2px;
+  height: 26px;
+  background: #8B6F56;
+}
+
+.daune-hangtag-hole {
+  position: absolute;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-canvas);
+  border: 1.5px solid #8B6F56;
+}
+
+.daune-hangtag-logo {
+  width: 108px;
+  height: auto;
+  display: block;
+}
+
+.daune-hangtag-note {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: #4A5A3F;
+}
+
+.daune-print-card {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 16 / 10;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--daune-forest);
+  box-shadow: 0 10px 18px rgba(33, 27, 40, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.daune-print-logo {
+  width: 132px;
+  height: auto;
+  display: block;
+}
+
+.daune-print-rule {
+  width: 48px;
+  height: 1px;
+  background: rgba(252, 250, 246, 0.45);
+}
+
+.daune-print-sub {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #FCFAF6;
+}
+
+.daune-fabric-label {
+  width: 100%;
+  max-width: 220px;
+  padding: 16px 24px;
+  background: var(--daune-earth);
+  border: 1px dashed rgba(252, 250, 246, 0.55);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daune-fabric-logo {
+  width: 112px;
+  height: auto;
+  display: block;
+}
+
+.daune-digital-header {
+  width: 100%;
+  max-width: 240px;
+  padding: 12px 16px;
+  background: var(--daune-linen);
+  border: 1px solid rgba(74, 90, 63, 0.22);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.daune-header-logo {
+  width: 84px;
+  height: auto;
+  display: block;
+}
+
+.daune-header-lines {
+  display: flex;
+  gap: 8px;
+}
+
+.daune-header-lines span {
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(74, 90, 63, 0.35);
+}
+
+/* --- 18. Next Navigation --- */
+.daune-next {
+  padding: 40px 28px;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.daune-next-copy p {
+  margin: 12px 0 0;
+  max-width: 58ch;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* --- 19. Toast Notification (#cmp-feedback) --- */
+.daune-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-card);
+  background: var(--strong);
+  color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.daune-toast[hidden] {
+  display: none;
+}
+
+.daune-toast-dot {
+  font-weight: 700;
+}
+
+/* --- 20. Pointer-Fine Hover Enhancements ONLY --- */
+@media (hover: hover) and (pointer: fine) {
+  .daune-breadcrumb a:hover {
+    color: var(--strong);
+    background-color: var(--surface-soft);
+  }
+
+  .daune-toc-item:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-hover);
+    border-color: var(--strong);
+  }
+
+  .daune-seg-btn:hover:not(.is-active),
+  .daune-bg-btn:hover:not(.is-active),
+  .daune-copy-btn:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-hover);
+    border-color: var(--strong);
+  }
+}
+
+/* --- 21. Responsive Breakpoints --- */
+@media (min-width: 640px) {
+  .daune-cover-split {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .daune-toc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .daune-variants-grid,
+  .daune-swatches-grid,
+  .daune-bg-test-grid,
+  .daune-dont-grid,
+  .daune-type-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .daune-specs-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .daune-specs-strip--four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .daune-section {
+    padding: 56px 48px;
+    margin-bottom: 80px;
+    gap: 44px;
+  }
+
+  .daune-cover-showcase {
+    margin-bottom: 80px;
+  }
+
+  .daune-cover-pane {
+    padding: 72px 48px;
+    min-height: 380px;
+  }
+
+  .daune-logo-stage {
+    padding: 80px 44px 32px;
+    min-height: 416px;
+  }
+
+  .daune-safezone-board {
+    padding: 56px 40px;
+  }
+
+  .daune-type-card {
+    padding: 44px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .daune-breadcrumb {
+    margin: 48px 0 48px;
+  }
+
+  .daune-hero {
+    grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+    align-items: stretch;
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+
+  .daune-hero-copy {
+    padding: 56px 56px;
+  }
+
+  .daune-facts {
+    padding: 40px 36px;
+    gap: 24px;
+  }
+
+  .daune-cover-showcase {
+    margin-bottom: 96px;
+  }
+
+  .daune-cover-pane {
+    padding: 88px 56px;
+    min-height: 432px;
+  }
+
+  .daune-section {
+    padding: 64px 64px;
+    margin-bottom: 96px;
+    gap: 48px;
+  }
+
+  .daune-stage-controls {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 24px 28px;
+  }
+
+  .daune-logo-stage {
+    padding: 96px 56px 32px;
+    min-height: 448px;
+  }
+
+  .daune-safezone-board {
+    padding: 64px 48px;
+  }
+
+  .daune-swatch-block {
+    height: 176px;
+  }
+
+  .daune-toc-grid,
+  .daune-pillars-grid,
+  .daune-placement-grid,
+  .daune-dont-grid,
+  .daune-social-grid,
+  .daune-mockup-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .daune-variants-grid,
+  .daune-swatches-grid,
+  .daune-bg-test-grid,
+  .daune-specs-strip--four {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .daune-next {
+    padding: 56px 64px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* --- 22. Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .daune-page {
+    --reveal-distance: 0px;
+    --lift: 0px;
+    --stagger-step: 0ms;
+    --dur-reveal: 150ms;
+    --dur-move: 150ms;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .daune-toc-item,
+  .daune-seg-btn,
+  .daune-bg-btn,
+  .daune-copy-btn,
+  .daune-logo-stage,
+  .daune-breadcrumb a {
+    transition: none;
+  }
+}
+
+/* --- 23. Forced Colors (High Contrast) --- */
+@media (forced-colors: active) {
+  .daune-hero-copy,
+  .daune-facts,
+  .daune-section,
+  .daune-next,
+  .daune-toc-item,
+  .daune-seg-btn,
+  .daune-bg-btn,
+  .daune-copy-btn,
+  .daune-action-btn,
+  .daune-toast {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .daune-seg-btn.is-active,
+  .daune-bg-btn.is-active {
+    border: 2px solid Highlight;
+  }
+}

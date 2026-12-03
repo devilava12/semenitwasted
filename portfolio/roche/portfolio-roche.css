@@ -243,6 +243,38 @@
   font-weight: 700;
 }
 
+.case-inline-link,
+.case-fact-link {
+  color: var(--strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.2s var(--ease-tactile),
+              text-decoration-color 0.2s var(--ease-tactile);
+}
+
+.case-fact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.case-inline-link:hover,
+.case-fact-link:hover {
+  color: var(--color-shadow);
+  text-decoration-color: currentColor;
+}
+
+.case-inline-link:focus-visible,
+.case-fact-link:focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 /* --- 6. Hero Visual Preview --- */
 .case-hero-visual {
   background: var(--surface);

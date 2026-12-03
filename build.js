@@ -616,7 +616,8 @@ function generateSitemap(publishedPosts) {
     { loc: `${SITE_ORIGIN}/contact`, lastmod: '2026-10-12', changefreq: 'monthly', priority: '0.7' },
     { loc: `${SITE_ORIGIN}/portfolio/roche/`, lastmod: '2026-10-17', changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_ORIGIN}/portfolio/artificial%20intelegent%20icon/`, lastmod: '2026-10-17', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_ORIGIN}/portfolio/eksperimen%201/`, lastmod: '2026-10-25', changefreq: 'monthly', priority: '0.7' }
+    { loc: `${SITE_ORIGIN}/portfolio/eksperimen%201/`, lastmod: '2026-10-25', changefreq: 'monthly', priority: '0.7' },
+    { loc: `${SITE_ORIGIN}/portfolio/daune/`, lastmod: '2026-12-03', changefreq: 'monthly', priority: '0.8' }
   ];
 
   const blogEntries = indexablePosts.map(post => ({
@@ -998,6 +999,7 @@ function syncRedirects(publishedPosts) {
     '/portfolio/roche/index.html /portfolio/roche/ 301',
     '/portfolio/eksperimen%201/index.html /portfolio/eksperimen%201/ 301',
     '/portfolio/artificial%20intelegent%20icon/index.html /portfolio/artificial%20intelegent%20icon/ 301',
+    '/portfolio/daune/index.html /portfolio/daune/ 301',
     '',
     '# Blog pagination canonical redirects',
     '/blog/page/1 /blog 301',

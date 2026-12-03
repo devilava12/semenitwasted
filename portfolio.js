@@ -54,6 +54,21 @@ const portfolioData = [
     ctaText: "Jelajahi icon set"
   },
   {
+    id: "daune-eco-print",
+    title: "Daune Eco Print — Brand Identity",
+    category: "Branding",
+    categories: ["Branding", "Web"],
+    categoryLabel: "Brand Identity · Logo Guideline",
+    description: "Perancangan logo botani dan panduan identitas visual untuk brand tekstil eco print Daune di Bali, lengkap dengan palet warna, safe zone, dan simulasi aplikasi.",
+    span: "col-span-6",
+    tags: ["Branding", "Logo Guideline", "Eco Print", "Typography"],
+    urlText: "semenitwasted.com/portfolio/daune",
+    previewType: "daune-brand-guide",
+    featured: false,
+    href: "/portfolio/daune/",
+    ctaText: "Buka panduan brand"
+  },
+  {
     id: "web-tactile-studio",
     title: "Tactile Neumorphic Web Studio",
     category: "Web",
@@ -173,6 +188,20 @@ function renderPreviewHTML(item) {
   let innerContent = '';
 
   switch (item.previewType) {
+    case 'daune-brand-guide':
+      innerContent = `
+        <div class="preview-content preview-content--daune">
+          <img src="portfolio/daune/assets/daune-logo-olive.webp" alt="Logo Daune Eco Print berwarna Olive Green" class="daune-preview-logo" loading="lazy" decoding="async" width="1024" height="429">
+          <div class="daune-preview-dots" aria-label="Palet warna resmi Daune">
+            <span class="daune-preview-dot daune-preview-dot--forest" title="#4A5A3F Olive Green"></span>
+            <span class="daune-preview-dot daune-preview-dot--sage" title="#8BA97B Sage"></span>
+            <span class="daune-preview-dot daune-preview-dot--earth" title="#8B6F56 Earth Brown"></span>
+            <span class="daune-preview-dot daune-preview-dot--sand" title="#D9C9B3 Beige"></span>
+          </div>
+        </div>
+      `;
+      break;
+
     case 'roche-case-study':
       innerContent = `
         <div class="preview-content preview-content--roche">
@@ -341,6 +370,104 @@ function renderPreviewHTML(item) {
   `;
 }
 
+// --- RESOLVE CLEAN URLS (Supports Cloudflare Pages, local server & file://) ---
+function resolvePortfolioHref(href) {
+  if (!href) return '';
+  if (window.location.protocol === 'file:' && href.startsWith('/')) {
+    const relative = href.replace(/^\//, '');
+    if (relative.endsWith('/')) return `${relative}index.html`;
+    return relative.includes('.') ? relative : `${relative}.html`;
+  }
+  return href;
+}
+
+// --- CONCEPT PREVIEW MODAL (Zero Dead Ends for In-Progress Concepts) ---
+let activeModalTrigger = null;
+
+function ensureConceptModal() {
+  let backdrop = document.getElementById('portfolioConceptModal');
+  if (backdrop) return backdrop;
+
+  backdrop = document.createElement('div');
+  backdrop.id = 'portfolioConceptModal';
+  backdrop.className = 'portfolio-modal-backdrop';
+  backdrop.hidden = true;
+  backdrop.innerHTML = `
+    <div class="portfolio-modal" role="dialog" aria-modal="true" aria-labelledby="portfolioModalTitle" tabindex="-1">
+      <div class="portfolio-modal-header">
+        <div class="portfolio-modal-badges">
+          <span class="card-category-label" id="portfolioModalCategory"></span>
+          <span class="portfolio-modal-status">Konsep · Segera Hadir</span>
+        </div>
+        <button type="button" class="portfolio-modal-close" aria-label="Tutup pratinjau konsep">✕</button>
+      </div>
+      <div class="portfolio-modal-preview" id="portfolioModalPreview"></div>
+      <div class="portfolio-modal-body">
+        <h2 class="portfolio-modal-title" id="portfolioModalTitle"></h2>
+        <p class="portfolio-modal-desc" id="portfolioModalDesc"></p>
+        <div class="card-tags" id="portfolioModalTags"></div>
+        <p class="portfolio-modal-note">
+          Halaman studi kasus lengkap untuk konsep ini sedang disiapkan. Kamu tetap bisa melihat pratinjau ringkasnya di sini atau menghubungi saya jika ingin berdiskusi tentang eksplorasi ini.
+        </p>
+      </div>
+      <div class="portfolio-modal-actions">
+        <button type="button" class="btn-secondary portfolio-modal-dismiss">Tutup</button>
+        <a href="/contact" class="btn-primary portfolio-modal-contact">Diskusikan Ide Ini →</a>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(backdrop);
+
+  const closeModal = () => {
+    backdrop.classList.remove('is-open');
+    document.body.classList.remove('portfolio-modal-open');
+    backdrop.hidden = true;
+    if (activeModalTrigger && typeof activeModalTrigger.focus === 'function') {
+      activeModalTrigger.focus();
+      activeModalTrigger = null;
+    }
+  };
+
+  backdrop.addEventListener('click', (event) => {
+    if (event.target === backdrop) closeModal();
+  });
+
+  backdrop.querySelector('.portfolio-modal-close').addEventListener('click', closeModal);
+  backdrop.querySelector('.portfolio-modal-dismiss').addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !backdrop.hidden) {
+      closeModal();
+    }
+  });
+
+  return backdrop;
+}
+
+function openConceptModal(item, triggerEl) {
+  const backdrop = ensureConceptModal();
+  activeModalTrigger = triggerEl || document.activeElement;
+
+  backdrop.querySelector('#portfolioModalCategory').textContent = item.categoryLabel || item.category;
+  backdrop.querySelector('#portfolioModalTitle').textContent = item.title;
+  backdrop.querySelector('#portfolioModalDesc').textContent = item.description;
+  backdrop.querySelector('#portfolioModalPreview').innerHTML = renderPreviewHTML(item);
+  backdrop.querySelector('#portfolioModalTags').innerHTML = item.tags
+    .map(t => `<span class="card-tag">${t}</span>`)
+    .join('');
+
+  const contactLink = backdrop.querySelector('.portfolio-modal-contact');
+  contactLink.setAttribute('href', resolvePortfolioHref('/contact'));
+
+  backdrop.hidden = false;
+  document.body.classList.add('portfolio-modal-open');
+  requestAnimationFrame(() => {
+    backdrop.classList.add('is-open');
+    backdrop.querySelector('.portfolio-modal-close').focus();
+  });
+}
+
 // --- RENDER BENTO GRID CARDS ---
 function renderBentoGrid(items) {
   const gridContainer = document.getElementById('portfolioGrid');
@@ -351,18 +478,20 @@ function renderBentoGrid(items) {
   items.forEach(item => {
     const cardEl = document.createElement('article');
     const isFeatured = item.featured ? 'card-featured' : '';
-    cardEl.className = `bento-card ${item.span} ${isFeatured}`;
+    const hasHref = Boolean(item.href);
+    const resolvedHref = resolvePortfolioHref(item.href);
+    const stateClass = hasHref ? 'bento-card--clickable' : 'bento-card--clickable bento-card--concept';
+    cardEl.className = `bento-card ${item.span} ${isFeatured} ${stateClass}`.trim();
     cardEl.setAttribute('data-category', item.category);
 
     const tagsHtml = item.tags.map(t => `<span class="card-tag">${t}</span>`).join('');
 
-    const actionHtml = item.href
-      ? `<a class="card-case-link" href="${item.href}">${item.ctaText || 'View Project'} <span aria-hidden="true">→</span></a>`
-      : '';
+    const cleanCtaText = (item.ctaText || (hasHref ? 'View Project' : 'Lihat Konsep')).replace(/\s*→\s*$/, '');
+    const actionHtml = hasHref
+      ? `<a class="card-case-link card-stretched-link" href="${resolvedHref}">${cleanCtaText} <span aria-hidden="true">→</span></a>`
+      : `<button type="button" class="card-case-link card-case-link--concept card-stretched-link" data-concept-id="${item.id}">${cleanCtaText} <span aria-hidden="true">→</span></button>`;
 
-    const ctaIconHtml = item.href
-      ? `<a class="card-cta-icon" href="${item.href}" aria-label="Buka ${item.title}">→</a>`
-      : `<div class="card-cta-icon" aria-hidden="true">→</div>`;
+    const ctaIconHtml = `<span class="card-cta-icon" aria-hidden="true">→</span>`;
 
     cardEl.innerHTML = `
       <div class="card-top-meta">
@@ -382,6 +511,13 @@ function renderBentoGrid(items) {
       </div>
     `;
 
+    if (!hasHref) {
+      const conceptBtn = cardEl.querySelector('[data-concept-id]');
+      if (conceptBtn) {
+        conceptBtn.addEventListener('click', () => openConceptModal(item, conceptBtn));
+      }
+    }
+
     gridContainer.appendChild(cardEl);
   });
 }
@@ -395,8 +531,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterPills = document.querySelectorAll('.filter-pill');
   filterPills.forEach(pill => {
     pill.addEventListener('click', () => {
-      filterPills.forEach(p => p.classList.remove('active'));
+      filterPills.forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-selected', 'false');
+      });
       pill.classList.add('active');
+      pill.setAttribute('aria-selected', 'true');
 
       const selectedCategory = pill.getAttribute('data-filter');
 
