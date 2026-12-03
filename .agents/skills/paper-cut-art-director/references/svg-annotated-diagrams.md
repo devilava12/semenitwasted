@@ -22,7 +22,7 @@ Dua kartu monokrom dengan kerangka identik akan terlihat sama saat dipindai cepa
 2. **Penanda Semantik Tegas (`✕` vs `✓`):**
    - Panel **Before:** Bingkai garis putus-putus (`stroke="#C23B3B" stroke-dasharray="6 4"`), *badge* pil merah editorial `#C23B3B` bertuliskan `✕ BEFORE: ...`, dan teks kesimpulan bawah berwarna `#C23B3B`.
    - Panel **After:** Bingkai garis utuh (`stroke="var(--color-shadow, #450D50)" stroke-width="2"`), *badge* pil `var(--color-shadow, #450D50)` bertuliskan `✓ AFTER: ...`, dan teks kesimpulan bawah berwarna `var(--color-shadow, #450D50)`.
-3. **Panah Transisi Tengah:** Letakkan lingkaran pemisah di tengah (`cx="440" cy="190" r="18"`, warna `var(--color-shadow, #450D50)`) berisi panah `→` agar arah perbaikan langsung terbaca dari kiri ke kanan.
+3. **Jarak Pemisah Bersih (*Clean Gutter*, Tanpa Panah Tengah):** Pisahkan panel **Before** (`x="10" width="414"`) dan **After** (`x="456" width="414"`) dengan ruang kosong bersih selebar `32px` tanpa lingkaran atau ikon panah di tengah. Gunakan panah hanya di dalam alur langkah vertikal/proses (`1 → 2 → 3`), bukan sebagai pemisah antar-panel perbandingan.
 4. **Ringkasan Akibat di Dasar Panel:** Tulis 1 baris judul tebal + 1 baris akibat nyata bagi pengguna di bagian bawah masing-masing panel (maksimal ~8 kata per baris, 0 em dash).
 
 ---
@@ -39,7 +39,7 @@ Selalu gunakan CSS custom properties dari `blog.css` dengan nilai *fallback* aga
 | Teks utama & tombol solid dominan | `var(--text-primary, #211B28)` |
 | Teks penjelas sekunder | `var(--text-secondary, #756A7D)` |
 | Teks samar / opsi tersembunyi | `var(--text-muted, #9E93A6)` |
-| Aksen fokus, `✓ AFTER`, panah `→`, simbol `=` | `var(--color-shadow, #450D50)` |
+| Aksen fokus, `✓ AFTER`, panah alur internal, simbol `=` | `var(--color-shadow, #450D50)` |
 | Penanda masalah `✕ BEFORE` & sorotan cacat | `#C23B3B` (teks di atasnya `#FFFFFF`) |
 | Font diagram | `var(--font-sans, Rubik, system-ui, sans-serif)` |
 
@@ -63,10 +63,6 @@ Selalu gunakan CSS custom properties dari `blog.css` dengan nilai *fallback* aga
       <text x="140" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#FFFFFF">&#x2715; BEFORE: [LABEL]</text>
       <!-- Area mockup sesak / timpang: x=28..406, y=64..316 -->
 
-      <!-- PANAH PEMISAH TENGAH -->
-      <circle cx="440" cy="190" r="18" fill="var(--color-shadow, #450D50)"/>
-      <text x="440" y="195" text-anchor="middle" font-size="16" font-weight="700" fill="var(--surface, #FCFAFD)">&rarr;</text>
-
       <!-- PANEL KANAN: AFTER (stroke="var(--color-shadow, #450D50)") -->
       <rect x="456" y="10" width="414" height="390" rx="12" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
       <rect x="474" y="26" width="224" height="26" rx="13" fill="var(--color-shadow, #450D50)"/>
@@ -85,4 +81,5 @@ Selalu gunakan CSS custom properties dari `blog.css` dengan nilai *fallback* aga
 - [ ] **Lolos *Squint Test*:** Sisi *Before* dan *After* tampak berbeda ekstrem secara kepadatan/proporsi dalam 0,5 detik.
 - [ ] **Otomatis Dark Mode:** Seluruh latar, garis, dan teks memakai CSS variable (`var(--...)`) kecuali aksen merah `#C23B3B` & teks putihnya `#FFFFFF`.
 - [ ] **Aksesibel & Responsif:** Memakai `viewBox` (tanpa ukuran piksel kaku), `role="img"`, `aria-labelledby`, `<title>`, `<desc>`, dan `<figcaption>`.
+- [ ] **Tanpa Panah Pemisah Tengah:** Panel *Before* dan *After* dipisahkan oleh ruang kosong simetris (`32px`) tanpa lingkaran/ikon panah di tengah.
 - [ ] **Teks Ringkas & Bebas Em Dash:** Seluruh label singkat dalam bahasa Indonesia alami, tidak saling tumpang tindih, dan 0 em dash (`—`).

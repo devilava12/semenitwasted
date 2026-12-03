@@ -30,7 +30,7 @@
       excerpt: 'Skrip analitik dan widget berjalan penuh di browser pengunjung. Pahami titik buta allowlist, beda CSP vs CORS vs SRI, serta cara menerapkan Strict CSP.',
       contentUrl: '/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga',
       coverImage: 'assets/blog/cover-content-security-policy-dan-bahaya-skrip-pihak-ketiga.webp',
-      coverAlt: 'Selenia memeriksa papan perisai bercahaya ungu sambil menandai deretan blok skrip analytics.js, tracker.js, ads.js, dan pixel.js yang keluar dari portal jaringan di dunia blok voxel, sementara kucingnya menekan tuas bergembok di samping rambu larangan keluar di depan papan formulir login.',
+      coverAlt: 'Selenia memegang papan daftar periksa bercahaya ungu sambil mengamati deretan kubus ikon skrip, analitik, dan kuki yang keluar dari portal jaringan di dunia blok voxel, sementara kucing putihnya menekan tuas blokir di atas rambu larangan keluar di depan panel formulir web.',
       author: 'I Putu Dicky Adi Pranatha'
     },
     {

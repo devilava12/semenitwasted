@@ -35,6 +35,8 @@ Namun, agar *vibe coding* tidak berakhir menjadi kode yang rapuh (*fragile*), la
   1. Periksa konsol browser (wajib **0 JavaScript Errors / Warnings**).
   2. Pastikan tata letak tidak mengalami *horizontal scroll leak* atau teks terpotong (*overflow clipping*).
   3. Uji responsivitas pada dua viewport utama: Desktop (lebar) dan Mobile (sempit).
+  4. **Anti-Geser Mobile (`360px`)**: Kunci `width: 100%; min-width: 0; max-width: 100%;` pada section/kartu flex & grid yang memuat widget atau kanvas interaktif agar lebar anak tidak pernah mendorong kontainer bergeser ke kanan.
+  5. **Geometri CSS 3D Kedap Celah (`preserve-3d`)**: Wajib pasang `flex-shrink: 0` pada scene 3D, gunakan ukuran eksplisit (`var(--w)`/`var(--h)`) pada rig, posisikan sisi samping dengan `calc((var(--w) - var(--d)) / 2)` (bukan `left: 50%`), jaga sudut luar casing tajam (`border-radius: 0`), dan beri overlap subpiksel `-0.4px` pada `translateZ` agar sisi tidak terlepas di GPU mobile.
 
 ### GUARDRAIL 3: ZERO DEPENDENCY CREEP (PERTAHANKAN KEMURNIAN VANILLA WEB)
 - **Aturan**: Repositori `semenitwasted` memiliki keunggulan performa mutlak berkat arsitektur **Vanilla HTML, CSS, dan JS murni**.
