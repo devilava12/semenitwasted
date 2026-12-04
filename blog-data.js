@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-40',
+      slug: 'narrative-mechanics-dan-pelajaran-desain-missile-command',
+      title: 'Kenapa Narrative Mechanics di Missile Command Bercerita Lebih Tajam daripada Cutscene Panjang',
+      date: '2026-12-04',
+      formattedDate: '4 Desember 2026',
+      readingTime: '17 min read',
+      category: 'design-systems',
+      categoryLabel: 'Design Systems',
+      tags: ['Narrative Mechanics', 'Game Design', 'Interaction Design', 'Missile Command', 'Pemula'],
+      featured: false,
+      excerpt: 'Narrative mechanics membuktikan aturan permainan bisa bercerita tanpa dialog. Bedah Missile Command 1980, dilema triage, dan batasnya di desain UX.',
+      contentUrl: '/blog/narrative-mechanics-dan-pelajaran-desain-missile-command',
+      coverImage: 'assets/blog/cover-narrative-mechanics-dan-pelajaran-desain-missile-command.webp',
+      coverAlt: 'Selenia mencondongkan badan ke meja radar bercahaya ungu di dunia blok voxel sambil memegang kontrol trackball dengan satu tangan dan menopang dagu dengan tangan lain, mengamati tiga menara pertahanan blok beramunisi menipis serta empat miniatur kota blok saat satu proyektil menyala meluncur dari langit kanan menuju kota terjauh dan kucingnya menatap cemas di tepi meja dekat kubus amunisi kuning di bawah layar radar perisai.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-39',
       slug: 'content-security-policy-dan-bahaya-skrip-pihak-ketiga',
       title: 'Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya',
