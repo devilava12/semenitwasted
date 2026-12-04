@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE_ORIGIN = 'https://semenitwasted.web.id';
+const GA_MEASUREMENT_ID = 'G-5SYFF2KFS7';
 const POSTS_PER_PAGE = 8;
 const distDir = path.join(__dirname, 'dist');
 
@@ -1251,5 +1252,52 @@ items.forEach(item => {
   }
 });
 
+function injectGoogleAnalytics(targetRoot) {
+  if (!GA_MEASUREMENT_ID) return 0;
+
+  const gaSnippet = [
+    '',
+    '  <!-- Google tag (gtag.js) -->',
+    `  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>`,
+    '  <script>',
+    '    window.dataLayer = window.dataLayer || [];',
+    '    function gtag(){dataLayer.push(arguments);}',
+    "    gtag('js', new Date());",
+    '',
+    `    gtag('config', '${GA_MEASUREMENT_ID}');`,
+    '  </script>'
+  ].join('\n');
+
+  let injected = 0;
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.isFile() && entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(fullPath, 'utf8');
+        if (html.includes(GA_MEASUREMENT_ID) || /googletagmanager\.com\/gtag\/js/i.test(html)) {
+          continue;
+        }
+        if (/<meta\s+charset=["'][^"']+["']\s*\/?>/i.test(html)) {
+          const updated = html.replace(/<meta\s+charset=["'][^"']+["']\s*\/?>/i, match => `${match}${gaSnippet}`);
+          fs.writeFileSync(fullPath, updated, 'utf8');
+          injected++;
+        } else if (/<head\b[^>]*>/i.test(html)) {
+          const updated = html.replace(/<head\b[^>]*>/i, match => `${match}${gaSnippet}`);
+          fs.writeFileSync(fullPath, updated, 'utf8');
+          injected++;
+        }
+      }
+    }
+  }
+
+  walk(targetRoot);
+  console.log(`[OK] Injected Google Analytics (${GA_MEASUREMENT_ID}) into ${injected} HTML page(s) in dist`);
+  return injected;
+}
+
+injectGoogleAnalytics(distDir);
 validateSEO(distDir);
 console.log('\n--- Build selesai! Folder "dist" siap di-deploy ke Cloudflare ---');
