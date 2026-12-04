@@ -141,7 +141,7 @@
             <!-- BLOG_CATEGORY_PILLS_START -->
             <button type="button" class="category-pill active" data-category="all" aria-pressed="true">
               <span>All Topics</span>
-              <span class="pill-count" id="count-all">40</span>
+              <span class="pill-count" id="count-all">41</span>
             </button>
             <button type="button" class="category-pill" data-category="design-systems" aria-pressed="false">
               <span>Design Systems</span>
@@ -149,7 +149,7 @@
             </button>
             <button type="button" class="category-pill" data-category="frontend-code" aria-pressed="false">
               <span>Frontend &amp; Code</span>
-              <span class="pill-count" id="count-frontend-code">12</span>
+              <span class="pill-count" id="count-frontend-code">13</span>
             </button>
             <button type="button" class="category-pill" data-category="product-support" aria-pressed="false">
               <span>Product &amp; Support</span>
@@ -224,12 +224,41 @@
       <section class="blog-catalog-section" aria-labelledby="catalog-heading">
         <div class="catalog-header">
           <h2 id="catalog-heading" class="catalog-heading">All Articles</h2>
-          <span class="catalog-status" id="catalogStatus" aria-live="polite"><!-- BLOG_CATALOG_STATUS_START -->Showing 1&ndash;8 of 40 essays &bull; Page 1 of 5<!-- BLOG_CATALOG_STATUS_END --></span>
+          <span class="catalog-status" id="catalogStatus" aria-live="polite"><!-- BLOG_CATALOG_STATUS_START -->Showing 1&ndash;8 of 41 essays &bull; Page 1 of 6<!-- BLOG_CATALOG_STATUS_END --></span>
         </div>
 
         <!-- Articles Grid Container (Strictly Newest to Oldest, Synced by build.js) -->
         <div class="blog-articles-grid" id="blogGridContainer">
           <!-- BLOG_GRID_START -->
+          <article class="article-bento-card has-cover" data-category="frontend-code" data-tags="internet packet switching tcp/ip arpanet pemula">
+            <a href="/blog/apa-itu-internet-dan-cara-kerja-packet-switching" class="article-cover-link" tabindex="-1" aria-hidden="true">
+              <div class="article-cover-frame">
+                <img src="assets/blog/cover-apa-itu-internet-dan-cara-kerja-packet-switching.webp" alt="Selenia berdiri di balik dinding batu bersalju di dunia blok voxel sambil meletakkan satu jari di dagu saat memikirkan cara menjaga jalur komunikasi tetap hidup di tengah ketegangan antara kubu villager pembawa peta pemancar di kiri dan barisan pillager di kanan, di bawah dua gelembung pikiran yang menghubungkan ancaman serangan menuju skema packet switching antarserver, sementara kucingnya menengadah di tepi dinding." class="article-cover-img" width="800" height="450" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <div class="article-card-body">
+              <div class="card-meta">
+                <span class="category-pill-sm">Frontend &amp; Code</span>
+                <span class="meta-separator" aria-hidden="true">&bull;</span>
+                <span class="reading-time">25 min read</span>
+              </div>
+              <h3 class="card-title">
+                <a href="/blog/apa-itu-internet-dan-cara-kerja-packet-switching">Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching</a>
+              </h3>
+              <p class="card-excerpt">
+                Apa itu internet dan cara kerja packet switching? Simak krisis Perang Dingin Paul Baran, bedanya dengan circuit switching, hingga cek rute paket sendiri.
+              </p>
+              <div class="card-footer">
+                <time datetime="2026-12-04" class="card-date">4 Desember 2026</time>
+                <div class="tags-cluster">
+                  <span class="tag-chip">#Internet</span>
+                  <span class="tag-chip">#Packet Switching</span>
+                  <span class="tag-chip">#TCP/IP</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="article-bento-card has-cover" data-category="design-systems" data-tags="narrative mechanics game design interaction design missile command pemula">
             <a href="/blog/narrative-mechanics-dan-pelajaran-desain-missile-command" class="article-cover-link" tabindex="-1" aria-hidden="true">
               <div class="article-cover-frame">
@@ -432,35 +461,6 @@
               </div>
             </div>
           </article>
-
-          <article class="article-bento-card has-cover" data-category="frontend-code" data-tags="mcp ai agents figma mcp web security pemula">
-            <a href="/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya" class="article-cover-link" tabindex="-1" aria-hidden="true">
-              <div class="article-cover-frame">
-                <img src="assets/blog/cover-mcp-voxel.webp" alt="Selenia menancapkan satu kabel konektor universal bercahaya ungu dari robot agen AI ke hub yang tersambung rapi ke layar tata letak Figma, terminal kode, dan perisai gembok di bengkel Minecraft, sementara kucingnya memeriksa kotak alat gelap bercahaya ungu di depan tumpukan kabel lama." class="article-cover-img" width="800" height="450" loading="lazy" decoding="async">
-              </div>
-            </a>
-            <div class="article-card-body">
-              <div class="card-meta">
-                <span class="category-pill-sm">Frontend &amp; Code</span>
-                <span class="meta-separator" aria-hidden="true">&bull;</span>
-                <span class="reading-time">23 min read</span>
-              </div>
-              <h3 class="card-title">
-                <a href="/blog/mcp-adalah-cara-kerja-figma-dan-risiko-keamanannya">MCP Adalah Colokan Universal AI yang Mengubah Alur Figma ke Kode tapi Membawa Risiko Keamanan Baru</a>
-              </h3>
-              <p class="card-excerpt">
-                Pahami apa itu MCP (Model Context Protocol), bedanya dengan REST API, cara Figma MCP membaca Auto Layout, hingga risiko Tool Poisoning dan langkah amannya.
-              </p>
-              <div class="card-footer">
-                <time datetime="2026-11-30" class="card-date">30 November 2026</time>
-                <div class="tags-cluster">
-                  <span class="tag-chip">#MCP</span>
-                  <span class="tag-chip">#AI Agents</span>
-                  <span class="tag-chip">#Figma MCP</span>
-                </div>
-              </div>
-            </div>
-          </article>
           <!-- BLOG_GRID_END -->
         </div>
 
@@ -482,7 +482,7 @@
 
         <!-- Tactile Pagination Bar (Synced by build.js) -->
         <!-- BLOG_PAGINATION_START -->
-        <nav class="blog-pagination" id="blogPagination" aria-label="Pagination" data-current-page="1" data-total-pages="5" data-per-page="8" data-base-path="">
+        <nav class="blog-pagination" id="blogPagination" aria-label="Pagination" data-current-page="1" data-total-pages="6" data-per-page="8" data-base-path="">
           <ul class="pagination-list">
             <li><span class="pagination-btn pagination-btn--prev is-disabled" aria-disabled="true">&larr; Previous</span></li>
             <li><span class="pagination-btn pagination-btn--num is-active" aria-current="page">1</span></li>
@@ -490,9 +490,10 @@
             <li><a href="/blog/page/3/#catalog-heading" class="pagination-btn pagination-btn--num" aria-label="Go to page 3">3</a></li>
             <li><a href="/blog/page/4/#catalog-heading" class="pagination-btn pagination-btn--num" aria-label="Go to page 4">4</a></li>
             <li><a href="/blog/page/5/#catalog-heading" class="pagination-btn pagination-btn--num" aria-label="Go to page 5">5</a></li>
+            <li><a href="/blog/page/6/#catalog-heading" class="pagination-btn pagination-btn--num" aria-label="Go to page 6">6</a></li>
             <li><a href="/blog/page/2/#catalog-heading" class="pagination-btn pagination-btn--next" rel="next" aria-label="Go to next page, page 2">Next &rarr;</a></li>
           </ul>
-          <p class="pagination-summary">Page 1 of 5 &bull; 40 total essays</p>
+          <p class="pagination-summary">Page 1 of 6 &bull; 41 total essays</p>
         </nav>
         <!-- BLOG_PAGINATION_END -->
       </section>

@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-41',
+      slug: 'apa-itu-internet-dan-cara-kerja-packet-switching',
+      title: 'Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching',
+      date: '2026-12-04',
+      formattedDate: '4 Desember 2026',
+      readingTime: '25 min read',
+      category: 'frontend-code',
+      categoryLabel: 'Frontend & Code',
+      tags: ['Internet', 'Packet Switching', 'TCP/IP', 'ARPANET', 'Pemula'],
+      featured: false,
+      excerpt: 'Apa itu internet dan cara kerja packet switching? Simak krisis Perang Dingin Paul Baran, bedanya dengan circuit switching, hingga cek rute paket sendiri.',
+      contentUrl: '/blog/apa-itu-internet-dan-cara-kerja-packet-switching',
+      coverImage: 'assets/blog/cover-apa-itu-internet-dan-cara-kerja-packet-switching.webp',
+      coverAlt: 'Selenia berdiri di balik dinding batu bersalju di dunia blok voxel sambil meletakkan satu jari di dagu saat memikirkan cara menjaga jalur komunikasi tetap hidup di tengah ketegangan antara kubu villager pembawa peta pemancar di kiri dan barisan pillager di kanan, di bawah dua gelembung pikiran yang menghubungkan ancaman serangan menuju skema packet switching antarserver, sementara kucingnya menengadah di tepi dinding.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-40',
       slug: 'narrative-mechanics-dan-pelajaran-desain-missile-command',
       title: 'Kenapa Narrative Mechanics di Missile Command Bercerita Lebih Tajam daripada Cutscene Panjang',

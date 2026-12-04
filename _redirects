@@ -54,8 +54,10 @@
 /blog/page/3/index.html /blog/page/3/ 301
 /blog/page/4/index.html /blog/page/4/ 301
 /blog/page/5/index.html /blog/page/5/ 301
+/blog/page/6/index.html /blog/page/6/ 301
 
 # Published blog posts (.html -> clean URL)
+/blog/apa-itu-internet-dan-cara-kerja-packet-switching.html /blog/apa-itu-internet-dan-cara-kerja-packet-switching 301
 /blog/narrative-mechanics-dan-pelajaran-desain-missile-command.html /blog/narrative-mechanics-dan-pelajaran-desain-missile-command 301
 /blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga.html /blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga 301
 /blog/mekanika-interaksi-sebagai-metafora-desain-website.html /blog/mekanika-interaksi-sebagai-metafora-desain-website 301

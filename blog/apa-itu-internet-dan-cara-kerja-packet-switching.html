@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apa Itu Internet dan Cara Kerja Packet Switching | semenitwasted</title>
+  <meta name="description"
+    content="Apa itu internet dan cara kerja packet switching? Simak krisis Perang Dingin Paul Baran, bedanya dengan circuit switching, hingga cek rute paket sendiri.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-nav.svg">
+  <link rel="canonical" href="https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching">
+  <link rel="alternate" type="application/rss+xml" title="semenitwasted Blog RSS Feed"
+    href="https://semenitwasted.web.id/rss.xml">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="semenitwasted">
+  <meta property="og:url"
+    content="https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching">
+  <meta property="og:title" content="Apa Itu Internet dan Cara Kerja Packet Switching | semenitwasted">
+  <meta property="og:description"
+    content="Apa itu internet dan cara kerja packet switching? Simak krisis Perang Dingin Paul Baran, bedanya dengan circuit switching, hingga cek rute paket sendiri.">
+  <meta property="og:image" content="https://semenitwasted.web.id/assets/blog/cover-apa-itu-internet-dan-cara-kerja-packet-switching.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apa Itu Internet dan Cara Kerja Packet Switching | semenitwasted">
+  <meta name="twitter:description"
+    content="Apa itu internet dan cara kerja packet switching? Simak krisis Perang Dingin Paul Baran, bedanya dengan circuit switching, hingga cek rute paket sendiri.">
+  <meta name="twitter:image" content="https://semenitwasted.web.id/assets/blog/cover-apa-itu-internet-dan-cara-kerja-packet-switching.webp">
+
+  <!-- Structured Data: Schema.org @graph (BlogPosting, BreadcrumbList, Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://semenitwasted.web.id/#website",
+        "name": "semenitwasted",
+        "url": "https://semenitwasted.web.id/",
+        "inLanguage": "id-ID",
+        "publisher": {
+          "@id": "https://semenitwasted.web.id/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://semenitwasted.web.id/#organization",
+        "name": "semenitwasted",
+        "url": "https://semenitwasted.web.id/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://semenitwasted.web.id/#logo",
+          "url": "https://semenitwasted.web.id/assets/logo-nav.svg"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://semenitwasted.web.id/#person",
+        "name": "I Putu Dicky Adi Pranatha",
+        "alternateName": "semenitwasted",
+        "jobTitle": "Designer & Product Support Professional",
+        "url": "https://semenitwasted.web.id/about",
+        "image": "https://semenitwasted.web.id/assets/avatar-illustration.png",
+        "sameAs": [
+          "https://www.linkedin.com/in/reionnyx/",
+          "https://www.instagram.com/reionportfolio/",
+          "https://stock.adobe.com/contributor/207802543/dicky",
+          "https://thenounproject.com/creator/ReionDesign/",
+          "https://www.flaticon.com/authors/reion"
+        ],
+        "email": "mailto:semenitwasted@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bali, Indonesia"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "ITB STIKOM Bali"
+        },
+        "knowsAbout": [
+          "UI/UX Design",
+          "Design Systems",
+          "Usability Testing",
+          "Product Support",
+          "Customer Support",
+          "Frontend Development",
+          "Web Accessibility",
+          "Vector Icon Design"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#webpage",
+        "url": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching",
+        "name": "Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching",
+        "description": "Apa itu internet dan cara kerja packet switching? Simak krisis Perang Dingin Paul Baran, bedanya dengan circuit switching, hingga cek rute paket sendiri.",
+        "inLanguage": "id-ID",
+        "isPartOf": {
+          "@id": "https://semenitwasted.web.id/#website"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#primaryimage"
+        },
+        "breadcrumb": {
+          "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#article"
+        }
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#article",
+        "mainEntityOfPage": {
+          "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#webpage"
+        },
+        "headline": "Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching",
+        "description": "Apa itu internet dan cara kerja packet switching? Simak krisis Perang Dingin Paul Baran, bedanya dengan circuit switching, hingga cek rute paket sendiri.",
+        "image": {
+          "@type": "ImageObject",
+          "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#primaryimage",
+          "url": "https://semenitwasted.web.id/assets/blog/cover-apa-itu-internet-dan-cara-kerja-packet-switching.webp",
+          "contentUrl": "https://semenitwasted.web.id/assets/blog/cover-apa-itu-internet-dan-cara-kerja-packet-switching.webp"
+        },
+        "datePublished": "2026-12-04T00:00:00+08:00",
+        "dateModified": "2026-12-04T00:00:00+08:00",
+        "inLanguage": "id-ID",
+        "articleSection": "Frontend & Code",
+        "keywords": "Internet, Packet Switching, TCP/IP, ARPANET, Pemula",
+        "wordCount": 4767,
+        "timeRequired": "PT25M",
+        "author": {
+          "@id": "https://semenitwasted.web.id/#person"
+        },
+        "publisher": {
+          "@id": "https://semenitwasted.web.id/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://semenitwasted.web.id/blog#blog"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Internet"
+          },
+          {
+            "@type": "Thing",
+            "name": "Packet Switching"
+          },
+          {
+            "@type": "Thing",
+            "name": "TCP/IP"
+          },
+          {
+            "@type": "Thing",
+            "name": "ARPANET"
+          },
+          {
+            "@type": "Thing",
+            "name": "Paul Baran"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Report",
+            "name": "Baran, P. (1964, Agustus). On Distributed Communications: I. Introduction to Distributed Communications Networks (RM-3420-PR). RAND Corporation.",
+            "url": "https://www.rand.org/pubs/research_memoranda/RM3420.html"
+          },
+          {
+            "@type": "Report",
+            "name": "Boehm, S. P., & Baran, P. (1964, Agustus). On Distributed Communications: II. Digital Simulation of Hot-Potato Routing in a Broadband Distributed Communications Network (RM-3103-PR). RAND Corporation.",
+            "url": "https://www.rand.org/pubs/research_memoranda/RM3103.html"
+          },
+          {
+            "@type": "Article",
+            "name": "Baran, P. (2002, Juli). The Beginnings of Packet Switching: Some Underlying Concepts. IEEE Communications Magazine, 40(7), 42-48.",
+            "url": "https://doi.org/10.1109/MCOM.2002.1018006"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "O'Neill, J. E. (1990, 5 Maret). Oral History Interview with Paul Baran (OH 182). Charles Babbage Institute, University of Minnesota.",
+            "url": "https://conservancy.umn.edu/handle/11299/107101"
+          },
+          {
+            "@type": "Report",
+            "name": "Davies, D. W. (1966, Juni). Proposal for a Digital Communication Network. National Physical Laboratory (NPL), Teddington, UK."
+          },
+          {
+            "@type": "WebPage",
+            "name": "UCLA Kleinrock Internet History Center. (1969, 29 Oktober). UCLA IMP Log: First ARPANET Host-to-Host Message ('LO').",
+            "url": "https://lk.cs.ucla.edu/internet_first_words.html"
+          },
+          {
+            "@type": "Article",
+            "name": "Cerf, V. G., & Kahn, R. E. (1974, Mei). A Protocol for Packet Network Intercommunication. IEEE Transactions on Communications, 22(5), 637-648.",
+            "url": "https://doi.org/10.1109/TCOM.1974.1092259"
+          },
+          {
+            "@type": "TechArticle",
+            "name": "Cerf, V., Dalal, Y., & Sunshine, C. (1974, Desember). Specification of Internet Transmission Control Program (RFC 675). IETF.",
+            "url": "https://www.rfc-editor.org/rfc/rfc675"
+          },
+          {
+            "@type": "TechArticle",
+            "name": "Postel, J. (1981, November). NCP/TCP Transition Plan (RFC 801). IETF.",
+            "url": "https://www.rfc-editor.org/rfc/rfc801"
+          },
+          {
+            "@type": "TechArticle",
+            "name": "Hornig, C. (1984, April). A Standard for the Transmission of IP Datagrams over Ethernet Networks (RFC 894). IETF.",
+            "url": "https://www.rfc-editor.org/rfc/rfc894"
+          },
+          {
+            "@type": "WebPage",
+            "name": "TeleGeography. Submarine Cable Frequently Asked Questions.",
+            "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+          },
+          {
+            "@type": "TechArticle",
+            "name": "ITU-T Recommendation G.114. (2003, Mei). One-Way Transmission Time. International Telecommunication Union.",
+            "url": "https://www.itu.int/rec/T-REC-G.114"
+          },
+          {
+            "@type": "TechArticle",
+            "name": "Cisco Systems. Enterprise QoS Solution Reference Network Design Guide (Quality of Service Guidelines for Voice over IP)."
+          },
+          {
+            "@type": "WebPage",
+            "name": "RIPE NCC. (2008, 17 Maret). YouTube Hijacking: A RIPE NCC RIS Case Study.",
+            "url": "https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Cloudflare Blog. (2021, 4 Oktober). Understanding How Facebook Disappeared from the Internet.",
+            "url": "https://blog.cloudflare.com/october-2021-facebook-outage/"
+          },
+          {
+            "@type": "TechArticle",
+            "name": "Nottingham, M. (2023, Desember). Centralization, Decentralization, and Internet Standards (RFC 9518). IETF.",
+            "url": "https://www.rfc-editor.org/rfc/rfc9518"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://semenitwasted.web.id/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://semenitwasted.web.id/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching",
+            "item": "https://semenitwasted.web.id/blog/apa-itu-internet-dan-cara-kerja-packet-switching"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../assets/fonts/rubik.css">
+  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../site-chrome.js"></script>
+</head>
+
+<body>
+  <!-- Scroll Reading Progress Indicator -->
+  <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
+
+  <div class="portfolio-page-wrapper blog-page-wrapper">
+
+    <!-- Global Navigation via site-chrome.js with relative base path -->
+    <div data-site-chrome data-active-page="blog" data-base-path="../"></div>
+
+    <main class="post-main" id="main-content">
+
+      <!-- Breadcrumbs -->
+      <nav class="post-breadcrumb" aria-label="Breadcrumbs">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Frontend &amp; Code</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="post-header">
+        <h1 class="post-title">Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching</h1>
+        <div class="post-meta-row">
+          <span>Oleh <a href="/about" rel="author" class="post-author-link"><strong>I Putu Dicky Adi Pranatha</strong></a></span>
+          <span aria-hidden="true">&bull;</span>
+          <time datetime="2026-12-04">4 Desember 2026</time>
+          <span aria-hidden="true">&bull;</span>
+          <span>25 min read</span>
+          <span aria-hidden="true">&bull;</span>
+          <span class="category-pill-sm">Frontend &amp; Code</span>
+        </div>
+      </header>
+
+      <!-- Post Cover Hero Figure -->
+      <figure class="post-hero-figure">
+        <div class="post-hero-frame">
+          <img src="../assets/blog/cover-apa-itu-internet-dan-cara-kerja-packet-switching.webp"
+            alt="Selenia berdiri di balik dinding batu bersalju di dunia blok voxel sambil meletakkan satu jari di dagu saat memikirkan cara menjaga jalur komunikasi tetap hidup di tengah ketegangan antara kubu villager pembawa peta pemancar di kiri dan barisan pillager di kanan, di bawah dua gelembung pikiran yang menghubungkan ancaman serangan menuju skema packet switching antarserver, sementara kucingnya menengadah di tepi dinding."
+            class="post-hero-img" width="1024" height="576" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="post-figure-caption">Selenia berdiri di balik dinding batu bersalju di dunia blok voxel sambil meletakkan satu jari di dagu saat memikirkan cara menjaga jalur komunikasi tetap hidup di tengah ketegangan antara kubu villager pembawa peta pemancar di kiri dan barisan pillager di kanan, di bawah dua gelembung pikiran yang menghubungkan ancaman serangan menuju skema packet switching antarserver, sementara kucingnya menengadah di tepi dinding.</figcaption>
+      </figure>
+
+      <!-- TL;DR Summary Bento Card -->
+      <div class="post-tldr-card" role="region" aria-label="Quick Summary">
+        <span class="tldr-badge">TL;DR / Ringkasan Cepat</span>
+        <ul class="tldr-list">
+          <li><strong>Apa Itu Internet:</strong> Internet adalah jaringan raksasa yang menyambungkan jutaan jaringan independen di seluruh dunia lewat kabel serat optik darat maupun bawah laut dengan aturan komunikasi bersama bernama <strong>TCP/IP</strong>, tanpa satu perusahaan atau negara pemilik tunggal.</li>
+          <li><strong>Cara Kerja <em>Packet Switching</em>:</strong> Alih-alih mengunci satu jalur penuh seperti telepon kabel lama, data dipecah menjadi potongan kecil (pada standar Ethernet batasnya <strong>1.500 byte</strong> per paket), dikirim estafet dari satu router ke router lain lewat rute yang sedang tersedia, lalu dirakit ulang sesuai urutan di tujuan.</li>
+          <li><strong>Batas Nyata Hari Ini:</strong> Jaringan terdistribusi tetap bergantung pada kabel bawah laut yang rentan putus akibat jangkar kapal, bisa terganggu <em>jitter</em> dan <em>packet loss</em> saat panggilan langsung, serta bisa membuat layanan global lumpuh berjam-jam karena kesalahan rute <strong>BGP</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- AUTO_TOC_START -->
+      <details class="post-toc-card">
+        <summary class="post-toc-summary">
+          <span>Daftar Isi Artikel</span>
+          <span class="post-toc-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <nav aria-label="Daftar isi artikel">
+          <ol class="post-toc-list">
+            <li><a href="#kenapa-satu-bom-bisa-mematikan-seluruh-jaringan-telepon-amerika">Kenapa Satu Bom Bisa Mematikan Seluruh Jaringan Telepon Amerika</a></li>
+            <li><a href="#gagasan-jaringan-tanpa-pusat-yang-dicemooh-raksasa-telekomunikasi">Gagasan Jaringan Tanpa Pusat yang Dicemooh Raksasa Telekomunikasi</a></li>
+            <li><a href="#apa-itu-internet-sebenarnya-dan-bagaimana-packet-switching-bekerja">Apa Itu Internet Sebenarnya dan Bagaimana Packet Switching Bekerja</a></li>
+            <li><a href="#mitos-internet-tanpa-pusat-dan-batasan-yang-masih-mengintai-hari-ini">Mitos Internet Tanpa Pusat dan Batasan yang Masih Mengintai Hari Ini</a></li>
+            <li><a href="#melihat-paket-data-melompat-langsung-dari-komputer-sendiri-hari-ini">Melihat Paket Data Melompat Langsung dari Komputer Sendiri Hari Ini</a></li>
+          </ol>
+        </nav>
+      </details>
+      <!-- AUTO_TOC_END -->
+
+      <!-- Article Body -->
+      <article class="post-prose">
+        <p>
+          Pada awal 1960-an, di puncak ketegangan Perang Dingin, Amerika Serikat dan Uni Soviet sama-sama menghadapi kelemahan tersembunyi yang tidak kalah berbahaya daripada ukuran hulu ledak nuklir mereka. Kedua negara itu mengandalkan jaringan telepon terpusat untuk sistem komando dan kendali strategis. Jika serangan pertama menghancurkan segelintir sentral utama saja, jalur konfirmasi antara pimpinan dan pangkalan peluncur bisa langsung terputus.
+        </p>
+
+        <p>
+          Kerapuhan saluran komunikasi itu memaksa militer mengambil sikap siaga pelatuk sensitif (<em>hair-trigger</em>): meluncurkan balasan secepat mungkin sebelum kabel komando ikut lenyap. Satu alarm radar keliru yang tidak sempat diverifikasi bisa memicu perang nuklir habis-habisan tanpa kesempatan membatalkan perintah.
+        </p>
+
+        <p>
+          Dari kecemasan nyata itulah lahir sebuah gagasan yang dulu ditertawakan para insinyur telekomunikasi senior, padahal kini menopang setiap pesan singkat, panggilan video, dan halaman web yang kamu buka setiap hari. Bagaimana cara kerja <em>packet switching</em> mengatasi kelemahan jaringan terpusat? Apa sebenarnya internet di balik layar, titik lemah apa yang masih tersisa hingga sekarang, dan bagaimana kamu bisa melihat sendiri paket datamu melompat dari satu router ke router lain dalam waktu kurang dari 15 menit?
+        </p>
+
+        <h2 id="kenapa-satu-bom-bisa-mematikan-seluruh-jaringan-telepon-amerika">Kenapa Satu Bom Bisa Mematikan Seluruh Jaringan Telepon Amerika</h2>
+
+        <p>
+          Sebelum ada internet, tulang punggung komunikasi jarak jauh dunia adalah jaringan telepon analog. Dalam kondisi damai, arsitektur ini bekerja sangat rapi untuk menyambungkan jutaan panggilan suara lintas kota hingga lintas benua. Namun, rancangan yang efisien untuk suara manusia menyimpan celah fatal begitu dihadapkan pada kerusakan fisik serentak.
+        </p>
+
+        <p>
+          Untuk mengerti kenapa satu serangan terarah bisa melumpuhkan komunikasi satu negara, kita perlu melihat cara kerja jaringan telepon lama dan kenapa polanya justru berlawanan dengan kebutuhan jaringan komputer.
+        </p>
+
+        <h3>Jebakan Circuit Switching yang Mengunci Satu Jalur Penuh</h3>
+
+        <p>
+          Telepon analog bekerja dengan mekanisme bernama <strong><em>circuit switching</em></strong>. Ketika seseorang di Los Angeles menelepon rekannya di New York, rangkaian sakelar di berbagai sentral telepon menyambungkan satu jalur fisik utuh dari ujung ke ujung khusus bagi dua orang tersebut. Jalur eksklusif itu tetap terkunci selama gagang telepon belum ditutup.
+        </p>
+
+        <p>
+          Masalahnya terlihat dari dua sisi sekaligus. Pertama, dari sisi efisiensi kapasitas: saat kedua penelepon diam berpikir selama sepuluh detik, kabel yang dikunci tadi tetap kosong dan tidak bisa dipakai penelepon lain. Penelepon ketiga yang membutuhkan jalur pada ruas yang sama hanya akan mendengar nada sibuk.
+        </p>
+
+        <p>
+          Kedua, dari sisi ketahanan fisik: jaringan telepon lama tersusun dalam hierarki berbentuk bintang atau pohon. Rumah dan pangkalan terhubung ke sentral lokal, sentral lokal berkumpul di sentral wilayah, lalu sentral wilayah bermuara ke pusat pengalihan nasional. Susunan bertingkat ini hemat kabel, tetapi menciptakan target tunggal yang rentan. Begitu satu sentral induk di tingkat atas lumpuh, seluruh cabang di bawahnya langsung terputus, meski kabel di pinggiran masih utuh.
+        </p>
+
+        <h3>Paul Baran dan Soal Komunikasi Darurat di RAND</h3>
+
+        <p>
+          Pada 1959, seorang insinyur elektro bernama <strong>Paul Baran</strong> bergabung dengan <strong>RAND Corporation</strong> di Santa Monica, California, lembaga riset yang banyak mengerjakan proyek untuk Angkatan Udara AS lewat Project RAND. Tugas yang ia ambil bukan merancang saluran telepon yang lebih cepat, melainkan menjawab satu pertanyaan mendasar: bagaimana mempertahankan <em>minimum essential communications</em> (komunikasi inti minimum) sesudah serangan nuklir pertama?
+        </p>
+
+        <p>
+          Seperti yang kemudian ia catat dalam seri laporan 11 jilid <em>On Distributed Communications</em> (RM-3420-PR, Agustus 1964) dan tulisan retrospektifnya di <em>IEEE Communications Magazine</em> (Juli 2002), tujuan utamanya bukan memenangkan perang nuklir. Tujuannya justru mencegah perang yang dipicu kepanikan. Selama pimpinan negara masih yakin saluran komandonya tetap berfungsi setelah serangan pertama, militer tidak perlu bergantung pada sikap siaga <em>hair-trigger</em> yang menuntut tombol peluncur ditekan sebelum verifikasi tuntas.
+        </p>
+
+        <p>
+          Baran memetakan tiga bentuk jaringan: <strong>terpusat</strong> (<em>centralized</em>) berbentuk bintang dengan satu pusat utama, <strong>terdesentralisasi</strong> (<em>decentralized</em>) berbentuk gugus bintang yang masih bergantung pada beberapa simpul besar, dan <strong>terdistribusi</strong> (<em>distributed</em>) berbentuk jaring ikan tanpa satu pun pusat komando. Hasil simulasinya mencolok. Pada jaringan terpusat, hancurnya satu simpul inti langsung mematikan seluruh sistem. Pada pola jaring terdistribusi, bahkan ketika separuh simpul hancur, sisa simpul yang masih aktif tetap sanggup meneruskan pesan memutar lewat jalur cadangan.
+        </p>
+
+        <figure class="post-inline-figure" style="margin: 32px 0;">
+          <div style="background: var(--surface, #FCFAFD); border: 1px solid var(--border, #E4DCE9); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-depth, 4px 4px 4px rgb(69 13 80 / 12%));">
+            <svg viewBox="0 0 880 410" width="880" height="410" role="img" aria-labelledby="svg-baran-topology-title svg-baran-topology-desc"
+              style="width: 100%; height: auto; display: block; font-family: var(--font-sans, Rubik, system-ui, sans-serif);">
+              <title id="svg-baran-topology-title">Perbandingan Jaringan Terpusat vs Jaringan Terdistribusi Paul Baran</title>
+              <desc id="svg-baran-topology-desc">Diagram Before vs After: sisi kiri menampilkan topologi bintang terpusat yang langsung memutus koneksi seluruh 6 simpul pinggir saat satu sentral rusak; sisi kanan menampilkan jaring terdistribusi ala Paul Baran yang tetap mengalihkan paket 1, 2, dan 3 memutar lewat simpul lain menuju tujuan meski satu simpul tengah rusak.</desc>
+
+              <!-- PANEL KIRI: BEFORE -->
+              <rect x="10" y="10" width="414" height="390" rx="12" fill="var(--surface-soft, #F5F0F8)" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <rect x="28" y="26" width="244" height="26" rx="13" fill="#C23B3B"/>
+              <text x="150" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#FFFFFF">&#x2715; BEFORE: JARINGAN TERPUSAT</text>
+
+              <!-- Kanvas sesak/tergelapkan kiri -->
+              <rect x="28" y="64" width="378" height="252" rx="10" fill="var(--text-primary, #211B28)" opacity="0.11"/>
+              <rect x="28" y="64" width="378" height="252" rx="10" fill="none" stroke="#C23B3B" stroke-opacity="0.45" stroke-width="1.2"/>
+
+              <!-- Garis bintang terputus dari pusat (217, 174) ke 6 simpul luar -->
+              <line x1="217" y1="174" x2="102" y2="108" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <line x1="217" y1="174" x2="217" y2="92" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <line x1="217" y1="174" x2="332" y2="108" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <line x1="217" y1="174" x2="102" y2="236" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <line x1="217" y1="174" x2="217" y2="250" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <line x1="217" y1="174" x2="332" y2="236" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+              <!-- 6 Simpul luar terisolasi -->
+              <circle cx="102" cy="108" r="18" fill="var(--surface, #FCFAFD)" stroke="var(--text-muted, #9E93A6)" stroke-width="1.4"/>
+              <text x="102" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted, #9E93A6)">A</text>
+
+              <circle cx="217" cy="92" r="18" fill="var(--surface, #FCFAFD)" stroke="var(--text-muted, #9E93A6)" stroke-width="1.4"/>
+              <text x="217" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted, #9E93A6)">B</text>
+
+              <circle cx="332" cy="108" r="18" fill="var(--surface, #FCFAFD)" stroke="var(--text-muted, #9E93A6)" stroke-width="1.4"/>
+              <text x="332" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted, #9E93A6)">C</text>
+
+              <circle cx="102" cy="236" r="18" fill="var(--surface, #FCFAFD)" stroke="var(--text-muted, #9E93A6)" stroke-width="1.4"/>
+              <text x="102" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted, #9E93A6)">D</text>
+
+              <circle cx="217" cy="250" r="18" fill="var(--surface, #FCFAFD)" stroke="var(--text-muted, #9E93A6)" stroke-width="1.4"/>
+              <text x="217" y="254" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted, #9E93A6)">E</text>
+
+              <circle cx="332" cy="236" r="18" fill="var(--surface, #FCFAFD)" stroke="var(--text-muted, #9E93A6)" stroke-width="1.4"/>
+              <text x="332" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted, #9E93A6)">F</text>
+
+              <!-- Hub pusat hancur -->
+              <circle cx="217" cy="174" r="30" fill="#C23B3B"/>
+              <text x="217" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">SENTRAL</text>
+              <text x="217" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">&#x2715; MATI</text>
+
+              <!-- Pita dampak bawah di dalam kanvas kiri -->
+              <rect x="44" y="278" width="346" height="28" rx="6" fill="#C23B3B"/>
+              <text x="217" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Seluruh 6 simpul terputus tanpa rute cadangan</text>
+
+              <!-- Ringkasan bawah kiri -->
+              <text x="28" y="346" font-size="13" font-weight="700" fill="#C23B3B">Satu sentral hancur, seluruh jaringan mati</text>
+              <text x="28" y="366" font-size="12" fill="var(--text-secondary, #756A7D)">Topologi bintang bertumpu pada satu titik tunggal.</text>
+
+              <!-- PANEL KANAN: AFTER (Clean Gutter 32px: x=424..456 kosong bersih) -->
+              <rect x="456" y="10" width="414" height="390" rx="12" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <rect x="474" y="26" width="342" height="26" rx="13" fill="var(--color-shadow, #450D50)"/>
+              <text x="645" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="var(--surface, #FCFAFD)">&#x2713; AFTER: PACKET SWITCHING TERDISTRIBUSI</text>
+
+              <!-- Kanvas lapang kanan -->
+              <rect x="474" y="64" width="378" height="252" rx="10" fill="var(--surface-soft, #F5F0F8)" stroke="var(--border, #E4DCE9)" stroke-width="1.2"/>
+
+              <!-- Garis jaring pasif (termasuk yang terhubung ke simpul tengah rusak) -->
+              <line x1="518" y1="186" x2="663" y2="186" stroke="var(--border, #E4DCE9)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="663" y1="186" x2="808" y2="186" stroke="var(--border, #E4DCE9)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="600" y1="112" x2="663" y2="186" stroke="var(--border, #E4DCE9)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <line x1="726" y1="112" x2="663" y2="186" stroke="var(--border, #E4DCE9)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <line x1="600" y1="260" x2="663" y2="186" stroke="var(--border, #E4DCE9)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <line x1="726" y1="260" x2="663" y2="186" stroke="var(--border, #E4DCE9)" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+              <!-- Jalur aktif atas (memutar lewat 600,112 -> 726,112) -->
+              <polyline points="518,186 600,112 726,112 808,186" fill="none" stroke="var(--color-shadow, #450D50)" stroke-width="2.4"/>
+
+              <!-- Jalur aktif bawah (memutar lewat 600,260 -> 726,260) -->
+              <polyline points="518,186 600,260 726,260 808,186" fill="none" stroke="var(--color-shadow, #450D50)" stroke-width="2.4"/>
+
+              <!-- Simpul Asal (kiri) -->
+              <circle cx="518" cy="186" r="22" fill="var(--text-primary, #211B28)"/>
+              <text x="518" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface, #FCFAFD)">ASAL</text>
+
+              <!-- Simpul Tujuan (kanan) -->
+              <circle cx="808" cy="186" r="22" fill="var(--color-shadow, #450D50)"/>
+              <text x="808" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--surface, #FCFAFD)">TUJUAN</text>
+
+              <!-- 4 Simpul perantara sehat -->
+              <circle cx="600" cy="112" r="14" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <text x="600" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary, #211B28)">R1</text>
+
+              <circle cx="726" cy="112" r="14" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <text x="726" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary, #211B28)">R2</text>
+
+              <circle cx="600" cy="260" r="14" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <text x="600" y="264" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary, #211B28)">R3</text>
+
+              <circle cx="726" cy="260" r="14" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <text x="726" y="264" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary, #211B28)">R4</text>
+
+              <!-- Simpul tengah rusak yang berhasil dilewati -->
+              <circle cx="663" cy="186" r="18" fill="#C23B3B"/>
+              <text x="663" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">&#x2715;</text>
+              <text x="663" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C23B3B">Simpul rusak</text>
+
+              <!-- Pil paket bergerak di rute atas & bawah -->
+              <rect x="635" y="101" width="56" height="22" rx="11" fill="var(--color-shadow, #450D50)"/>
+              <text x="663" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface, #FCFAFD)">#1 &amp; #3</text>
+
+              <rect x="641" y="249" width="44" height="22" rx="11" fill="var(--color-shadow, #450D50)"/>
+              <text x="663" y="264" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface, #FCFAFD)">#2</text>
+
+              <!-- Catatan bawah di dalam kanvas kanan -->
+              <text x="663" y="302" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary, #756A7D)">Paket mencari jalur hidup tanpa sentral tunggal</text>
+
+              <!-- Ringkasan bawah kanan -->
+              <text x="474" y="346" font-size="13" font-weight="700" fill="var(--color-shadow, #450D50)">Satu simpul mati, paket otomatis memutar</text>
+              <text x="474" y="366" font-size="12" fill="var(--text-secondary, #756A7D)">Rute cadangan menjaga pesan tetap tiba di tujuan.</text>
+            </svg>
+          </div>
+          <figcaption class="post-figure-caption">Perbedaan ketahanan topologi jaringan terpusat dibandingkan rancangan jaring terdistribusi Paul Baran (RM-3420-PR, 1964): saat satu sentral utama mati pada pola bintang, seluruh simpul ikut terisolasi, sedangkan pada jaring terdistribusi paket data langsung memutar lewat simpul lain yang masih aktif.</figcaption>
+        </figure>
+
+        <h2 id="gagasan-jaringan-tanpa-pusat-yang-dicemooh-raksasa-telekomunikasi">Gagasan Jaringan Tanpa Pusat yang Dicemooh Raksasa Telekomunikasi</h2>
+
+        <p>
+          Menyusun model matematika di atas kertas baru langkah awal. Mengajak penguasa jaringan telepon Amerika Serikat merombak infrastruktur yang sudah berjalan puluhan tahun ternyata menemui tembok penolakan.
+        </p>
+
+        <p>
+          Baran mengusulkan gagasan yang pada awal 1960-an terdengar tidak masuk akal bagi para insinyur analog: alih-alih mengirim gelombang suara secara kontinu lewat satu saluran terkunci, ubah semua pesan menjadi deretan bit digital, pecah menjadi potongan kecil yang ia sebut <em>message blocks</em>, beri alamat asal dan tujuan, lalu biarkan setiap simpul melempar blok itu ke simpul terdekat yang masih aktif.
+        </p>
+
+        <h3>Kenapa Insinyur AT&amp;T Yakin Data Mustahil Dipecah Lalu Disambung Lagi</h3>
+
+        <p>
+          Pada masa itu, <strong>AT&amp;T</strong> memegang monopoli sistem telepon Amerika Serikat. Seluruh budaya teknik mereka dibangun di atas transmisi analog, tabung penguat sinyal, dan sakelar mekanis yang telah disempurnakan selama hampir satu abad. Di dunia analog, memotong sinyal lalu mengirimkannya lewat rute berbeda berarti menambah distorsi dan derau pada setiap sambungan.
+        </p>
+
+        <p>
+          Dalam wawancara sejarah lisan bersama Judy O'Neill pada 5 Maret 1990 untuk arsip Charles Babbage Institute (OH 182), Paul Baran mengenang bagaimana gagasannya diremehkan di ruang rapat AT&amp;T. Ketika ia memaparkan konsep pemecahan pesan digital tersebut, seorang insinyur transmisi senior memotong penjelasannya: <em>"Wait a minute son, let's try that again..."</em> Sang insinyur kemudian mengangkat alis, menoleh ke rekan-rekannya yang menggelengkan kepala, lalu berkata di depan ruangan: <em>"Son, this is how a telephone works."</em>
+        </p>
+
+        <p>
+          Penolakan itu bukan hanya lahir dari perbedaan generasi teknologi, melainkan juga dari benturan kepentingan bisnis. Dalam salah satu pertemuan tersebut, eksekutif AT&amp;T <strong>Jack Osterman</strong> menyimpulkan sikap perusahaannya dalam satu kalimat yang kelak terkenal dalam sejarah komputasi: <em>"First, it can't possibly work, and if it did, damned if we are going to allow creation of a competitor to ourselves."</em> Artinya kira-kira: pertama, ide itu mustahil bekerja; dan seandainya pun berhasil, mereka tidak akan membiarkan lahirnya pesaing bagi bisnis mereka sendiri.
+        </p>
+
+        <p>
+          Hambatan belum berhenti di AT&amp;T. Pada 1966, Departemen Pertahanan AS sempat berencana menyerahkan pembangunan purwarupa jaringan Baran kepada <strong>Defense Communications Agency (DCA)</strong>. Masalahnya, personel DCA kala itu mayoritas berasal dari latar belakang telekomunikasi analog dan nyaris belum punya pengalaman membangun sistem komputer digital.
+        </p>
+
+        <p>
+          Baran mengambil keputusan yang jarang diambil seorang penemu. Ia justru merekomendasikan agar proyek itu ditahan dulu (<em>put on ice</em>) daripada dikerjakan oleh lembaga yang belum siap. Menurut hitungannya, kegagalan di tangan DCA akan membuat gagasan jaringan terdistribusi dicap tidak layak dan terkubur selama puluhan tahun. Untungnya, seluruh laporan 11 jilid karyanya tidak dirahasiakan; RAND menerbitkannya secara terbuka untuk publik sehingga siapa pun di luar militer boleh membacanya.
+        </p>
+
+        <h3>Penemuan Paralel Donald Davies dan Uji Coba Pertama ARPANET</h3>
+
+        <p>
+          Di seberang Samudra Atlantik, seorang fisikawan dan ilmuwan komputer Inggris bernama <strong>Donald Watts Davies</strong> dari <strong>National Physical Laboratory (NPL)</strong> sampai pada gagasan serupa lewat persoalan sipil murni. Davies, yang pada 1947 pernah membantu Alan Turing dalam proyek komputer ACE, menghadiri seminar bersama peneliti sistem <em>time-sharing</em> MIT (Project MAC) pada awal November 1965.
+        </p>
+
+        <p>
+          Dari diskusi itu, Davies melihat pola lalu lintas data yang tidak biasa saat orang bekerja di depan terminal komputer. Berbeda dari percakapan telepon yang mengalir stabil, interaksi manusia dengan komputer bersifat <strong><em>bursty</em></strong>: penuh jeda diam panjang ketika pengguna membaca layar atau berpikir, lalu disusul semburan data singkat saat menekan tombol Enter. Menyewa jalur <em>circuit switching</em> penuh hanya untuk menunggu jeda diam seperti itu adalah pemborosan kapasitas yang mahal.
+        </p>
+
+        <p>
+          Davies menuangkan idenya dalam catatan internal tertanggal 10 November 1965, lalu menerbitkan makalah <em>Proposal for a Digital Communication Network</em> pada Juni 1966. Dialah yang pertama kali mencetuskan istilah <strong>"packet"</strong> dan <strong>"packet switching"</strong>, nama yang lebih ringkas daripada <em>message blocks</em> milik Baran.
+        </p>
+
+        <p>
+          Kedua jalur riset terpisah itu akhirnya bertemu pada Oktober 1967 di acara ACM Symposium di Gatlinburg, Tennessee. <strong>Roger Scantlebury</strong> dari tim NPL mempresentasikan rancangan <em>packet switching</em> milik Davies sekaligus menunjukkan laporan terbuka Paul Baran dari RAND kepada <strong>Lawrence Roberts</strong>, arsitek utama proyek <strong>ARPANET</strong> yang didanai Departemen Pertahanan AS. Roberts langsung mengadopsi arsitektur tersebut untuk menyambungkan komputer-komputer riset universitas di Amerika Serikat.
+        </p>
+
+        <p>
+          Dua tahun berselang, tibalah malam pengujian perdana pada <strong>29 Oktober 1969 pukul 22.30</strong>. Komputer riset pertama di <strong>UCLA</strong> (host SDS Sigma 7 di laboratorium Profesor <strong>Leonard Kleinrock</strong>) dihubungkan ke host SDS 940 di <strong>Stanford Research Institute (SRI)</strong> melalui router awal bernama IMP (<em>Interface Message Processor</em>) berbasis minikomputer Honeywell DDP-516 dan jalur sewa berkecepatan 50 kbps.
+        </p>
+
+        <p>
+          <strong>Charley Kline</strong>, mahasiswa pascasarjana berusia 21 tahun di UCLA, mulai mengetik kata <code>LOGIN</code> sambil berbicara lewat telepon suara dengan <strong>Bill Duvall</strong> di SRI untuk memastikan setiap huruf muncul di layar seberang. Kline mengetik <code>L</code>. Duvall mengonfirmasi huruf <code>L</code> muncul. Kline mengetik <code>O</code>. Huruf <code>O</code> juga muncul. Begitu Kline mengetik huruf <code>G</code>, sistem di SRI langsung tumbang.
+        </p>
+
+        <p>
+          Pesan pertama yang pernah melintasi cikal bakal internet, sebagaimana tercatat dalam buku <strong>UCLA IMP Log</strong> malam itu, hanyalah dua huruf: <strong><code>"LO"</code></strong>. Sekitar satu jam kemudian, setelah bug memori sementara (<em>buffer</em>) di sisi SRI diperbaiki, perintah login penuh akhirnya berhasil terkirim. Komunikasi jarak jauh pertama di jaringan paket pun lahir dari pesan dua huruf yang terpotong.
+        </p>
+
+        <h2 id="apa-itu-internet-sebenarnya-dan-bagaimana-packet-switching-bekerja">Apa Itu Internet Sebenarnya dan Bagaimana Packet Switching Bekerja</h2>
+
+        <p>
+          Banyak orang menyamakan internet dengan sinyal Wi-Fi di rumah, kuota seluler di ponsel, atau aplikasi harian seperti WhatsApp dan YouTube. Padahal ketiganya bukan internet itu sendiri. Jadi, <strong>apa itu internet sebenarnya?</strong>
+        </p>
+
+        <p>
+          Wi-Fi, jaringan 4G/5G, dan kabel serat optik yang masuk ke modem rumah hanyalah <strong><em>last mile</em></strong>, yaitu jembatan jarak pendek dari perangkatmu menuju penyedia layanan internet (ISP). Sementara itu, <strong>internet adalah jaringan dari jutaan jaringan independen</strong> (<em>network of networks</em>) milik ISP, kampus, pusat data, dan operator tulang punggung lintas negara yang saling terhubung melalui kabel fisik dan sepakat mengikuti aturan komunikasi yang sama bernama <strong>TCP/IP</strong>.
+        </p>
+
+        <p>
+          Konsekuensinya, tidak ada satu orang, satu perusahaan, atau satu negara pun yang memiliki seluruh internet. Setiap operator memiliki dan merawat kabel serta router di wilayahnya sendiri. Koordinasi alamat angka (IP) dan buku alamat nama domain global dikelola lembaga nirlaba seperti <strong>ICANN</strong> dan <strong>IANA</strong> agar dua komputer di belahan bumi berbeda tidak memakai alamat identik.
+        </p>
+
+        <h3>Analogi Kartu Pos Bernomor dan Batas yang Sering Luput Dijelaskan</h3>
+
+        <p>
+          Untuk memahami cara kerja <strong><em>packet switching</em></strong> tanpa pusing membaca diagram sirkuit, bayangkan kamu ingin mengirim sebuah buku setebal 200 halaman dari Denpasar ke Jakarta lewat layanan pos saat jalan raya sering macet atau ditutup mendadak.
+        </p>
+
+        <p>
+          Jika memakai cara lama (<em>circuit switching</em>), kamu harus menyewa satu truk penuh beserta pengawalan khusus yang mengosongkan satu lajur tol dari Bali sampai Jakarta demi membawa satu buku utuh itu. Kalau satu jembatan di tengah jalan ambruk, truk berhenti total dan buku tidak pernah sampai.
+        </p>
+
+        <p>
+          Dengan cara <em>packet switching</em>, kamu merobek buku itu menjadi 200 kartu pos terpisah. Di setiap kartu pos kamu tulis alamat pengirim, alamat tujuan, dan nomor urut seperti <code>1/200</code>, <code>2/200</code>, hingga <code>200/200</code>. Setelah itu kamu masukkan seluruh kartu ke beberapa kotak pos berbeda. Sebagian kartu mungkin lewat jalur utara Jawa, sebagian lain lewat jalur selatan, bahkan ada yang tiba lebih dulu meski nomor halamannya lebih belakang. Begitu tiba di Jakarta, penerima membaca nomor urut di sudut setiap kartu lalu menyusunnya kembali menjadi buku yang utuh.
+        </p>
+
+        <p>
+          Meski membantu memahami konsep dasarnya, analogi kartu pos punya <strong>tiga batas nyata</strong>:
+        </p>
+
+        <ul>
+          <li><strong>Deteksi kartu hilang secara otomatis:</strong> Di dunia nyata, kalau kartu pos nomor <code>47/200</code> jatuh dari truk surat, penerima harus menulis surat balasan manual dan menunggu berhari-hari. Di jaringan komputer, protokol TCP langsung mendeteksi celah nomor urut dalam hitungan milidetik dan meminta salinan paket nomor 47 dikirim ulang.</li>
+          <li><strong>Pemeriksaan isi yang rusak di perjalanan:</strong> Kartu pos kertas yang basah kuyup terkena hujan tetap diserahkan apa adanya. Sebaliknya, setiap paket digital membawa angka sidik jari matematis bernama <strong><em>checksum</em></strong>; jika satu bit saja berubah karena gangguan sinyal, perangkat tujuan langsung membuang paket rusak itu dan meminta kiriman baru.</li>
+          <li><strong>Kecepatan dan pembagian ruas jalan:</strong> Kartu pos berpindah secara fisik dalam hitungan hari, sedangkan paket internet meluncur berupa pulsa cahaya di dalam serat optik mendekati kecepatan cahaya sehingga ribuan pengguna bisa bergantian memakai satu kabel yang sama dalam satu detik tanpa saling mengganggu.</li>
+        </ul>
+
+        <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
+          aria-label="Perbandingan Circuit Switching dan Packet Switching">
+          <table class="post-prose-table post-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 22%;">Parameter</th>
+                <th scope="col" style="width: 39%;">Circuit Switching (Telepon Analog Lama)</th>
+                <th scope="col" style="width: 39%;">Packet Switching (Internet Modern)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Penggunaan Jalur</strong></td>
+                <td>Mengunci satu jalur fisik penuh dari awal hingga koneksi ditutup, meski sedang tidak ada data lewat.</td>
+                <td>Satu kabel dipakai bersama secara bergantian oleh jutaan paket dari banyak pengguna sekaligus.</td>
+              </tr>
+              <tr>
+                <td><strong>Ketahanan Saat 1 Titik Putus</strong></td>
+                <td>Panggilan atau pengiriman langsung putus total dan harus disambung ulang dari nol.</td>
+                <td>Router mengalihkan paket berikutnya melewati jalur cadangan tanpa memutus seluruh sesi.</td>
+              </tr>
+              <tr>
+                <td><strong>Efisiensi Data <em>Bursty</em></strong></td>
+                <td>Boros kapasitas karena jeda diam pengguna tetap menghabiskan seluruh kapasitas jalur.</td>
+                <td>Sangat hemat karena kapasitas langsung dipakai pengguna lain saat satu sesi sedang diam.</td>
+              </tr>
+              <tr>
+                <td><strong>Risiko <em>Jitter</em> Panggilan Langsung</strong></td>
+                <td>Hampir nol begitu jalur tersambung karena jeda kedatangan sinyal selalu seragam.</td>
+                <td>Ada risiko paket tiba tidak beraturan atau tertunda saat jalur padat sehingga suara bisa patah-patah.</td>
+              </tr>
+              <tr>
+                <td><strong>Contoh Nyata</strong></td>
+                <td>Jaringan telepon kabel PSTN generasi awal.</td>
+                <td>Web, email, <em>streaming</em> video, panggilan VoIP, hingga transaksi aplikasi perbankan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Dari tabel tersebut, pilihannya bukan soal mana yang sempurna untuk segala situasi. Untuk data komputer yang penuh jeda seperti membuka web, mengirim pesan, atau mengunduh file, <em>packet switching</em> menang telak soal efisiensi biaya dan ketahanan terhadap gangguan rute. Namun, saat kamu beralih ke suara atau video langsung, sifat berbagi jalur itu membawa konsekuensi baru yang akan kita bedah di bagian berikutnya.
+        </p>
+
+        <h3>Perjalanan Satu Paket Data dari Pemecahan hingga Perakitan Ulang TCP/IP</h3>
+
+        <p>
+          Di atas kertas RAND tahun 1964, Paul Baran menyarankan ukuran blok pesan sekitar <strong>1.024 bit</strong> dan bersama <strong>Sharla P. Boehm</strong> menyimulasikan metode pengalihan bernama <strong><em>hot-potato routing</em></strong> (RM-3103-PR Jilid II): begitu sebuah simpul menerima blok pesan, simpul itu segera melemparkannya keluar lewat jalur tercepat yang tersedia layaknya melempar kentang panas agar antrean tidak menumpuk.
+        </p>
+
+        <p>
+          Pada jaringan Ethernet modern yang dipakai di rumah hingga pusat data hari ini, standar <strong>RFC 894 (1984)</strong> menetapkan batas ukuran muatan baku atau <strong>MTU (<em>Maximum Transmission Unit</em>) sebesar 1.500 byte</strong> per paket. Artinya, saat kamu mengunggah satu foto berukuran 3 MB dari ponsel, perangkatmu tidak mengirim file 3 MB itu utuh sekaligus lewat kabel. Sistem operasi memecahnya menjadi lebih dari <strong>2.000 paket kecil</strong>.
+        </p>
+
+        <p>
+          Setiap paket yang keluar dari perangkatmu tersusun dari tiga bagian utama:
+        </p>
+
+        <ol>
+          <li><strong><em>Header</em> (Label Amplop):</strong> Berisi alamat IP pengirim, alamat IP tujuan, jenis protokol (seperti TCP atau UDP), serta <em>sequence number</em> (nomor urut potongan data).</li>
+          <li><strong><em>Payload</em> (Isi Muatan):</strong> Potongan data aktual, misalnya sebagian kecil piksel fotomu, potongan teks permintaan <a href="/blog/api-adalah-sejarah-dan-cara-kerjanya">antarmuka API penghubung aplikasi dan server</a>, atau penggalan catatan yang baru diambil dari <a href="/blog/apa-itu-database-sejarah-dan-kebocoran-data">sistem database di server tujuan</a>.</li>
+          <li><strong><em>Checksum</em> / Deteksi Error:</strong> Nilai verifikasi matematis untuk memastikan isi bit paket tidak berubah selama melintasi kabel tembaga, gelombang Wi-Fi, dan serat optik.</li>
+        </ol>
+
+        <p>
+          Begitu dilepas ke jaringan, paket-paket itu melompat dari satu router ke router berikutnya. Setiap router hanya membaca alamat tujuan di <em>header</em>, mencocokkannya dengan tabel rute yang sedang aktif, lalu meneruskannya satu lompatan lebih dekat ke server target. Jika satu ruas kabel sedang padat, paket nomor 120 bisa diarahkan lewat jalur alternatif sementara paket nomor 121 tetap melaju lewat jalur utama.
+        </p>
+
+        <figure class="post-inline-figure" style="margin: 32px 0;">
+          <div style="background: var(--surface, #FCFAFD); border: 1px solid var(--border, #E4DCE9); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-depth, 4px 4px 4px rgb(69 13 80 / 12%));">
+            <svg viewBox="0 0 880 410" width="880" height="410" role="img" aria-labelledby="svg-packet-tcpip-title svg-packet-tcpip-desc"
+              style="width: 100%; height: auto; display: block; font-family: var(--font-sans, Rubik, system-ui, sans-serif);">
+              <title id="svg-packet-tcpip-title">Perbandingan Satu Jalur Terkunci vs Pemecahan dan Perakitan Paket TCP/IP</title>
+              <desc id="svg-packet-tcpip-desc">Diagram Before vs After: sisi kiri menampilkan satu jalur terkunci penuh dengan jeda diam yang terbuang, pengguna lain terblokir nada sibuk, dan transfer gagal total saat jalur putus; sisi kanan menampilkan file 3 MB dipecah menjadi paket 1, 2, dan 3 maksimal 1.500 byte yang melaju di rute terpisah, mengirim ulang paket 2 yang hilang, lalu dirakit berurutan oleh TCP di tujuan.</desc>
+
+              <!-- PANEL KIRI: BEFORE -->
+              <rect x="10" y="10" width="414" height="390" rx="12" fill="var(--surface-soft, #F5F0F8)" stroke="#C23B3B" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <rect x="28" y="26" width="308" height="26" rx="13" fill="#C23B3B"/>
+              <text x="182" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#FFFFFF">&#x2715; BEFORE: SATU JALUR TERKUNCI PENUH</text>
+
+              <!-- Kanvas kiri -->
+              <rect x="28" y="64" width="378" height="252" rx="10" fill="var(--text-primary, #211B28)" opacity="0.11"/>
+              <rect x="28" y="64" width="378" height="252" rx="10" fill="none" stroke="#C23B3B" stroke-opacity="0.45" stroke-width="1.2"/>
+
+              <!-- Baris atas: Pengirim -> Pipa terkunci -> Penerima -->
+              <rect x="42" y="84" width="78" height="34" rx="6" fill="var(--text-primary, #211B28)"/>
+              <text x="81" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--surface, #FCFAFD)">PENGIRIM</text>
+
+              <rect x="314" y="84" width="78" height="34" rx="6" fill="var(--text-primary, #211B28)"/>
+              <text x="353" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--surface, #FCFAFD)">TUJUAN</text>
+
+              <!-- Pipa tunggal terputus di kanan -->
+              <rect x="120" y="95" width="146" height="12" fill="var(--surface, #FCFAFD)" stroke="#C23B3B" stroke-width="1.4"/>
+              <rect x="122" y="97" width="34" height="8" fill="var(--text-primary, #211B28)"/>
+              <line x1="274" y1="88" x2="294" y2="114" stroke="#C23B3B" stroke-width="2.4"/>
+              <line x1="294" y1="88" x2="274" y2="114" stroke="#C23B3B" stroke-width="2.4"/>
+
+              <!-- Anotasi jeda diam terbuang -->
+              <rect x="42" y="132" width="350" height="58" rx="8" fill="var(--surface, #FCFAFD)" stroke="var(--border, #E4DCE9)" stroke-width="1.2"/>
+              <text x="54" y="151" font-size="10.5" font-weight="700" fill="var(--text-primary, #211B28)">ALOKASI JALUR EKSKLUSIF</text>
+              <rect x="54" y="160" width="54" height="20" rx="4" fill="var(--text-primary, #211B28)"/>
+              <text x="81" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--surface, #FCFAFD)">DATA</text>
+              <rect x="112" y="160" width="174" height="20" rx="4" fill="var(--surface-soft, #F5F0F8)" stroke="var(--text-muted, #9E93A6)" stroke-dasharray="3 3"/>
+              <text x="199" y="174" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text-secondary, #756A7D)">JEDA DIAM (TERBUANG)</text>
+              <rect x="290" y="160" width="90" height="20" rx="4" fill="#C23B3B"/>
+              <text x="335" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">&#x2715; PUTUS TOTAL</text>
+
+              <!-- Pengguna lain terblokir -->
+              <rect x="42" y="204" width="350" height="44" rx="8" fill="var(--surface, #FCFAFD)" stroke="#C23B3B" stroke-width="1.3"/>
+              <text x="54" y="224" font-size="10.5" font-weight="700" fill="var(--text-primary, #211B28)">PENGGUNA LAIN DI RUAS SAMA</text>
+              <text x="54" y="239" font-size="10" fill="var(--text-secondary, #756A7D)">Terblokir nada sibuk saat jalur terkunci</text>
+              <rect x="314" y="213" width="66" height="24" rx="12" fill="#C23B3B"/>
+              <text x="347" y="229" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">ANTRE</text>
+
+              <!-- Pita gagal bawah kiri -->
+              <rect x="42" y="262" width="350" height="40" rx="8" fill="#C23B3B"/>
+              <text x="217" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Sekali koneksi putus, seluruh kiriman gagal</text>
+              <text x="217" y="294" text-anchor="middle" font-size="10" fill="#FFFFFF" opacity="0.92">Kapasitas diam tidak bisa dibagi ke pengguna lain</text>
+
+              <!-- Ringkasan bawah kiri -->
+              <text x="28" y="346" font-size="13" font-weight="700" fill="#C23B3B">Jalur dikunci penuh meski sedang diam</text>
+              <text x="28" y="366" font-size="12" fill="var(--text-secondary, #756A7D)">Pengguna lain antre; sekali putus, ulang dari nol.</text>
+
+              <!-- PANEL KANAN: AFTER (Clean Gutter 32px: x=424..456 kosong bersih) -->
+              <rect x="456" y="10" width="414" height="390" rx="12" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <rect x="474" y="26" width="326" height="26" rx="13" fill="var(--color-shadow, #450D50)"/>
+              <text x="637" y="43" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="var(--surface, #FCFAFD)">&#x2713; AFTER: PEMECAHAN &amp; PERAKITAN TCP/IP</text>
+
+              <!-- Kanvas lapang kanan -->
+              <rect x="474" y="64" width="378" height="252" rx="10" fill="var(--surface-soft, #F5F0F8)" stroke="var(--border, #E4DCE9)" stroke-width="1.2"/>
+
+              <!-- Kolom 1: Sumber berkas dipecah -->
+              <rect x="486" y="88" width="90" height="170" rx="8" fill="var(--surface, #FCFAFD)" stroke="var(--text-primary, #211B28)" stroke-width="1.5"/>
+              <text x="531" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-primary, #211B28)">FILE 3 MB</text>
+              <text x="531" y="128" text-anchor="middle" font-size="9.5" fill="var(--text-secondary, #756A7D)">Dipecah kecil</text>
+              <rect x="495" y="142" width="72" height="24" rx="5" fill="var(--surface-soft, #F5F0F8)" stroke="var(--border, #E4DCE9)"/>
+              <text x="531" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--color-shadow, #450D50)">&le; 1.500 B</text>
+              <text x="531" y="188" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-secondary, #756A7D)">Tiap paket:</text>
+              <text x="531" y="204" text-anchor="middle" font-size="9" fill="var(--text-primary, #211B28)">Header IP/No</text>
+              <text x="531" y="219" text-anchor="middle" font-size="9" fill="var(--text-primary, #211B28)">Payload Data</text>
+              <text x="531" y="234" text-anchor="middle" font-size="9" fill="var(--text-primary, #211B28)">Checksum</text>
+
+              <!-- Kolom 2: 3 jalur paket -->
+              <!-- Jalur 1: Paket #1 mulus -->
+              <line x1="576" y1="106" x2="740" y2="106" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <polygon points="746,106 737,101 737,111" fill="var(--color-shadow, #450D50)"/>
+              <rect x="616" y="93" width="88" height="24" rx="12" fill="var(--color-shadow, #450D50)"/>
+              <text x="660" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface, #FCFAFD)">#1 · Rute A</text>
+
+              <!-- Jalur 2: Paket #2 hilang lalu TCP kirim ulang -->
+              <line x1="576" y1="156" x2="652" y2="156" stroke="#C23B3B" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <rect x="616" y="143" width="88" height="24" rx="12" fill="#C23B3B"/>
+              <text x="660" y="159" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">#2 &#x2715; Hilang</text>
+              <line x1="576" y1="188" x2="740" y2="188" stroke="var(--color-shadow, #450D50)" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <polygon points="746,188 737,183 737,193" fill="var(--color-shadow, #450D50)"/>
+              <text x="660" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--color-shadow, #450D50)">TCP kirim ulang #2</text>
+
+              <!-- Jalur 3: Paket #3 mulus lewat rute lain -->
+              <line x1="576" y1="244" x2="740" y2="244" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <polygon points="746,244 737,239 737,249" fill="var(--color-shadow, #450D50)"/>
+              <rect x="616" y="231" width="88" height="24" rx="12" fill="var(--color-shadow, #450D50)"/>
+              <text x="660" y="247" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface, #FCFAFD)">#3 · Rute B</text>
+
+              <!-- Kolom 3: Perakitan ulang TCP -->
+              <rect x="750" y="88" width="90" height="170" rx="8" fill="var(--surface, #FCFAFD)" stroke="var(--color-shadow, #450D50)" stroke-width="2"/>
+              <text x="795" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="var(--color-shadow, #450D50)">RAKIT TCP</text>
+              <rect x="762" y="122" width="66" height="24" rx="5" fill="var(--surface-soft, #F5F0F8)" stroke="var(--color-shadow, #450D50)" stroke-width="1.2"/>
+              <text x="795" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary, #211B28)">Paket #1</text>
+              <rect x="762" y="152" width="66" height="24" rx="5" fill="var(--surface-soft, #F5F0F8)" stroke="var(--color-shadow, #450D50)" stroke-width="1.2"/>
+              <text x="795" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary, #211B28)">Paket #2</text>
+              <rect x="762" y="182" width="66" height="24" rx="5" fill="var(--surface-soft, #F5F0F8)" stroke="var(--color-shadow, #450D50)" stroke-width="1.2"/>
+              <text x="795" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary, #211B28)">Paket #3</text>
+              <rect x="762" y="218" width="66" height="26" rx="13" fill="var(--color-shadow, #450D50)"/>
+              <text x="795" y="235" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface, #FCFAFD)">&#x2713; Urut</text>
+
+              <!-- Catatan bawah di dalam kanvas kanan -->
+              <text x="663" y="296" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary, #756A7D)">Kabel dipakai bersama; hanya paket hilang yang diulang</text>
+
+              <!-- Ringkasan bawah kanan -->
+              <text x="474" y="346" font-size="13" font-weight="700" fill="var(--color-shadow, #450D50)">Data dipecah kecil, dirakit urut di tujuan</text>
+              <text x="474" y="366" font-size="12" fill="var(--text-secondary, #756A7D)">Jika paket #2 hilang, TCP mengulang #2 saja.</text>
+            </svg>
+          </div>
+          <figcaption class="post-figure-caption">Perbandingan pengiriman file lewat satu jalur terkunci (<em>circuit switching</em>) dibandingkan mekanisme pemecahan paket TCP/IP (Ethernet MTU 1.500 byte): pada sisi kanan, paket berjalan di rute berbeda dan TCP hanya mengulang paket #2 yang hilang tanpa mengulang seluruh file.</figcaption>
+        </figure>
+
+        <h3>Kenapa Paket Tidak Tertukar Meski Lewat Jalur Berbeda</h3>
+
+        <p>
+          Sampai pertengahan 1970-an, ARPANET sudah berjalan lancar. Namun, ARPANET sendiri belum bisa disebut internet. Saat itu mulai muncul jaringan paket lain dengan medium fisik yang jauh berbeda: <strong>PRNET</strong> yang mengirim paket lewat gelombang radio dari mobil van yang bergerak, dan <strong>SATNET</strong> yang memantulkan paket melintasi satelit di atas Samudra Atlantik.
+        </p>
+
+        <p>
+          Masalahnya, ketiga jaringan itu memakai ukuran paket, kecepatan, dan protokol internal berbeda. ARPANET masih berjalan di atas protokol <strong>NCP</strong> (<em>Network Control Program</em>) yang hanya mengerti jaringan miliknya sendiri. Komputer di dalam PRNET tidak bisa begitu saja mengirim paket ke komputer di ARPANET.
+        </p>
+
+        <p>
+          <strong>Vint Cerf</strong> dan <strong>Bob Kahn</strong> memecahkan kebuntuan antarjaringan itu lewat makalah mereka di <em>IEEE Transactions on Communications</em> (Mei 1974), lalu merincinya bersama Yogen Dalal dan Carl Sunshine dalam <strong>RFC 675</strong> (Desember 1974), salah satu dokumen spesifikasi resmi pertama yang menuliskan kata <em>"internet"</em> sebagai singkatan dari <em>internetworking</em>.
+        </p>
+
+        <p>
+          Rancangan mereka membagi tugas ke dua lapisan yang kini kita kenal sebagai <strong>TCP/IP</strong>. <strong>IP (<em>Internet Protocol</em>)</strong> mengurus alamat dan pengalihan paket dari satu jaringan ke jaringan lain tanpa peduli apakah paket berjalan lewat kabel, radio, atau satelit. Sementara itu, <strong>TCP (<em>Transmission Control Protocol</em>)</strong> bekerja di perangkat ujung (pengirim dan penerima) untuk menjaga keutuhan: menomori urutan paket, meminta tanda terima (<em>acknowledgment</em>), memeriksa <em>checksum</em>, serta menyusun ulang paket yang tiba acak agar tidak pernah tertukar dengan milik pengguna lain.
+        </p>
+
+        <p>
+          Pembuktiannya berlangsung pada <strong>22 November 1977</strong> lewat demonstrasi tiga jaringan serentak. Paket data dikirim dari sebuah van PRNET yang melaju di California, masuk ke gerbang ARPANET, menyeberangi Samudra Atlantik lewat SATNET ke University College London di Inggris, lalu memutar balik ke Amerika Serikat menempuh puluhan ribu mil melintasi tiga teknologi berbeda tanpa satu karakter pun yang rusak.
+        </p>
+
+        <p>
+          Tonggak peralihan resminya terjadi pada <strong>1 Januari 1983</strong>, tanggal yang dikenal sebagai <strong>Flag Day</strong>. Mengikuti rencana transisi yang disusun <strong>Jon Postel</strong> dalam <strong>RFC 801</strong> (November 1981) serta uji pemadaman paksa protokol lama NCP pada November dan Desember 1982, ratusan host riset ARPANET (sekitar 250 komputer) resmi berpindah serentak ke TCP/IP. Insinyur <strong>Dan Lynch</strong> di USC/ISI bahkan membagikan pin bertuliskan <strong><code>"I Survived the TCP/IP Transition"</code></strong> kepada para pengelola jaringan yang berhasil melewati peralihan itu.
+        </p>
+
+        <p>
+          Ada satu detail keamanan yang sering luput dari pemahaman pemula. TCP/IP memang memastikan paket tidak tertukar dan sampai utuh, tetapi lapisan dasar ini tidak menyembunyikan isi paket dari router yang dilewatinya. Karena itulah layanan modern menaruh lapisan enkripsi di atas TCP/IP, seperti HTTPS saat membuka halaman web atau <a href="/blog/ssh-adalah-cara-kerja-dan-kisah-celah-xz-utils">protokol SSH yang mengunci akses server jarak jauh</a> agar paket yang melintas di jaringan publik tidak terbaca pihak ketiga.
+        </p>
+
+        <h2 id="mitos-internet-tanpa-pusat-dan-batasan-yang-masih-mengintai-hari-ini">Mitos Internet Tanpa Pusat dan Batasan yang Masih Mengintai Hari Ini</h2>
+
+        <p>
+          Kisah Paul Baran dan ARPANET melahirkan satu mitos populer yang bertahan puluhan tahun: internet dianggap sepenuhnya tanpa pusat, melayang di awan lewat satelit, dan mustahil lumpuh. Kenyataannya, internet abad ke-21 jauh lebih rapuh daripada anggapan tersebut.
+        </p>
+
+        <p>
+          Memahami titik kegagalan <em>packet switching</em> dan arsitektur internet modern justru menjelaskan kenapa gangguan besar masih sering menumbangkan jutaan aplikasi sekaligus.
+        </p>
+
+        <h3>Bukan Awan di Langit, Melainkan Kabel Bawah Laut dan Titik Rawan Fisik</h3>
+
+        <p>
+          Istilah <em>cloud</em> (awan) dan kehadiran layanan satelit orbit rendah sering membuat pengguna mengira data antarbenua terbang bebas di angkasa. Data industri membantah anggapan itu. Merujuk pada <strong>TeleGeography Submarine Cable FAQs</strong> yang mengutip data historis kapasitas internasional AS dari <strong>FCC</strong>, satelit hanya menampung sekitar <strong>0,37%</strong> kapasitas transmisi internasional Amerika Serikat. Temuan itu selaras dengan perkiraan industri bahwa <strong>lebih dari 99% lalu lintas data antarbenua</strong> bergerak melalui kabel serat optik bawah laut yang diameternya rata-rata hanya seukuran selang taman di halaman rumah.
+        </p>
+
+        <p>
+          Di dasar samudra, kabel-kabel tipis itu tidak kebal terhadap kerusakan. TeleGeography mencatat terjadi <strong>lebih dari 100 gangguan kabel bawah laut setiap tahun</strong> di seluruh dunia. Penyebab terbesarnya bukan gigitan hiu seperti kisah viral lama, melainkan jangkar kapal niaga dan jaring pukat ikan yang terseret di perairan dangkal.
+        </p>
+
+        <p>
+          Secara geografis, kabel bawah laut pun menumpuk di segelintir selat sempit dan titik pendaratan (<em>landing station</em>). Bagi Indonesia, pola penumpukan rute lintas batas dan ketergantungan transit regional menjadi persoalan strategis tersendiri, seperti yang pernah kita telusuri dalam <a href="/blog/kedaulatan-internet-indonesia-dan-sejarah-jaringan">pembahasan kedaulatan internet Indonesia dan kabel bawah laut</a>.
+        </p>
+
+        <p>
+          Di lapisan bisnis dan perangkat lunak, sentralisasi baru juga muncul kembali. Dalam dokumen <strong>IETF RFC 9518</strong> (Desember 2023), <strong>Mark Nottingham</strong> menguraikan bahwa protokol terbuka yang terdistribusi tidak otomatis mencegah pemusatan ekonomi. Hari ini, sebagian besar situs web, layanan DNS, dan aplikasi global bertumpu pada segelintir penyedia <em>hyperscale cloud</em> dan jaringan distribusi konten (CDN). Saat satu pusat data utama milik penyedia besar mengalami gangguan, ribuan situs yang secara protokol sebenarnya independen bisa ikut tumbang serentak.
+        </p>
+
+        <h3>Saat Packet Switching Terganggu Jitter, Packet Loss, dan Kesalahan BGP</h3>
+
+        <p>
+          Selain kerentanan fisik kabel, <em>packet switching</em> sendiri punya dua keterbatasan bawaan.
+        </p>
+
+        <p>
+          <strong>Pertama, batas terhadap panggilan suara dan video langsung.</strong> Saat kamu memuat artikel atau mengunduh file, jeda 200 milidetik untuk menunggu TCP mengirim ulang satu paket hilang nyaris tidak terasa. Situasinya berbalik total pada panggilan VoIP, rapat video, atau game kompetitif. Kalau paket suara tiba dengan selang waktu acak (<strong><em>jitter</em></strong>) atau rontok di tengah jalan (<strong><em>packet loss</em></strong>), suara lawan bicara langsung terdengar seperti robot atau terpotong.
+        </p>
+
+        <p>
+          Mengacu pada pedoman kualitas suara <strong>Cisco</strong> dan rekomendasi <strong>ITU-T G.114</strong>, panggilan suara langsung hanya terasa nyaman bila <strong><em>packet loss</em> berada di bawah 1%</strong>, <strong><em>jitter</em> di bawah 30 ms</strong>, dan <strong>latensi satu arah di bawah 150 ms</strong>. Menunggu TCP mengulang paket yang hilang justru membuat percakapan terlambat berdetik-detik. Karena itulah aplikasi panggilan langsung umumnya memilih protokol <strong>UDP</strong> yang membiarkan sedikit paket hilang daripada menahan laju percakapan. Pada aplikasi yang menuntut respons seketika, sifat berbagi jalur milik <em>packet switching</em> tetap memerlukan pengaturan prioritas antrean agar kualitas suara tidak jatuh.
+        </p>
+
+        <p>
+          <strong>Kedua, kerapuhan sistem kepercayaan rute BGP.</strong> Router antar-ISP di seluruh dunia saling bertukar peta jalan menggunakan protokol <strong>BGP (<em>Border Gateway Protocol</em>)</strong>. Secara historis, BGP dibangun di atas asas saling percaya antaroperator. Begitu satu operator menyiarkan rute keliru tanpa validasi ketat, seluruh dunia bisa ikut tersesat.
+        </p>
+
+        <ul>
+          <li><strong>Insiden pembajakan rute YouTube (24 Februari 2008):</strong> Berdasarkan studi kasus <strong>RIPE NCC RIS</strong>, Pakistan Telecom (<code>AS17557</code>) menyiarkan blok alamat <code>/24</code> (<code>208.65.153.0/24</code>) yang lebih spesifik daripada blok <code>/22</code> milik YouTube untuk memblokir akses lokal. Pengumuman itu bocor ke jaringan internasional lewat penyedia jaringan hulu (<em>upstream</em>) PCCW Global (<code>AS3491</code>). Karena router BGP selalu memprioritaskan rute yang lebih spesifik, lalu lintas YouTube global dialihkan ke rute buntu (<em>blackhole</em>) di Pakistan selama <strong>lebih dari 2 jam</strong> (sejak 18.47 UTC hingga PCCW Global mencabut rute keliru itu pada 21.01 UTC).</li>
+          <li><strong>Padamnya Meta / Facebook global (4 Oktober 2021):</strong> Sebagaimana dianalisis tim teknis <strong>Cloudflare</strong>, satu kesalahan perintah saat pemeliharaan rutin memicu sistem otomatis menarik seluruh rute BGP milik Meta dari peta internet global. Facebook, Instagram, dan WhatsApp menghilang dari jangkauan pengguna selama hampir <strong>6 jam</strong>, bahkan menyulitkan insinyur mereka sendiri mengakses sistem internal untuk memperbaikinya.</li>
+        </ul>
+
+        <p>
+          Label "terdistribusi" tidak otomatis membuat sebuah layanan kebal gangguan. Untuk sistem yang harus selalu aktif, operator tetap perlu menyiapkan jalur kabel cadangan di luar satu titik pendaratan, mengaktifkan validasi rute kriptografis seperti RPKI pada BGP, serta memantau latensi dan <em>packet loss</em> secara berkala.
+        </p>
+
+        <h2 id="melihat-paket-data-melompat-langsung-dari-komputer-sendiri-hari-ini">Melihat Paket Data Melompat Langsung dari Komputer Sendiri Hari Ini</h2>
+
+        <p>
+          Seluruh cerita tentang Paul Baran, router yang saling melempar paket, dan lompatan antarjaringan tadi bukan teori abstrak yang hanya bisa dipercaya dari buku. Kamu bisa membuktikannya langsung di layar komputermu dalam waktu kurang dari lima menit menggunakan dua alat bawaan sistem operasi yang sudah terpasang sejak lama: <strong><code>traceroute</code></strong> (atau <strong><code>tracert</code></strong> di Windows) dan <strong><code>ping</code></strong>.
+        </p>
+
+        <p>
+          Menjalankan dua perintah ini memberi dua manfaat langsung: kamu melihat sendiri rute paket datamu keluar dari rumah, sekaligus punya cara objektif untuk mengecek apakah koneksi lambat disebabkan Wi-Fi rumah, jaringan ISP, atau server situs yang sedang kamu buka.
+        </p>
+
+        <h3>Cara Membaca Jalur Router Lewat Perintah Traceroute dan Ping</h3>
+
+        <p>
+          Buka aplikasi terminal di komputermu. Di <strong>Windows</strong>, buka Command Prompt atau PowerShell lalu jalankan dua perintah berikut secara bergantian:
+        </p>
+
+        <pre><code>tracert semenitwasted.web.id
+ping -n 10 semenitwasted.web.id</code></pre>
+
+        <p>
+          Di <strong>macOS atau Linux</strong>, buka Terminal lalu jalankan versi padanannya:
+        </p>
+
+        <pre><code>traceroute semenitwasted.web.id
+ping -c 10 semenitwasted.web.id</code></pre>
+
+        <p>
+          Perintah <code>tracert</code> atau <code>traceroute</code> bekerja dengan memanfaatkan angka batas lompatan (TTL atau <em>Time to Live</em>) di dalam <em>header</em> paket IP. Alat ini mengirim paket pertama dengan batas 1 lompatan agar router terdekat di rumahmu melapor balik, lalu mengirim paket dengan batas 2 lompatan agar gerbang pertama ISP ikut melapor, dan terus bertambah hingga menyentuh server tujuan.
+        </p>
+
+        <p>
+          Setiap baris hasil yang muncul di layar mewakili satu <strong>hop</strong> (satu router yang dilewati paketmu), disertai tiga angka waktu bolak-balik (<em>round-trip time</em>) dalam satuan milidetik (<code>ms</code>) serta alamat IP atau nama host router tersebut.
+        </p>
+
+        <p>
+          Satu hal yang sering membuat pemula panik adalah munculnya deretan tanda bintang <strong><code>* * *</code></strong> atau pesan <em>Request timed out</em> pada hop tertentu di tengah daftar, padahal baris di bawahnya kembali menampilkan angka milidetik normal. Kemunculan <code>* * *</code> di tengah jalan <strong>bukan berarti jaringanmu mati</strong>. Banyak router tulang punggung milik ISP dan penyedia cloud sengaja mematikan atau menurunkan prioritas balasan diagnostik <strong>ICMP</strong> demi keamanan serta mengurangi beban prosesor, sambil tetap meneruskan paket web biasa dengan kecepatan penuh.
+        </p>
+
+        <p>
+          Setelah melihat jalur lompatannya, jalankan perintah <code>ping</code> sebanyak 10 kali. Perhatikan tiga angka ringkasan di bagian bawah hasil <code>ping</code>: persentase paket hilang (<code>Lost</code> / <em>packet loss</em>), rata-rata latensi (<code>Average</code> / <code>avg</code>), serta selisih antara waktu tercepat (<code>Minimum</code>) dan terlambat (<code>Maximum</code>). Jika angka minimum 18 ms tetapi maksimum melonjak ke 240 ms, fluktuasi tajam itulah sinyal awal adanya <em>jitter</em> yang biasanya membuat rapat video tersendat.
+        </p>
+
+        <h3>Kerangka Cepat Membedakan Gangguan Lokal, ISP, dan Server Tujuan</h3>
+
+        <p>
+          Begitu koneksi melambat atau panggilan video mulai putus-putus, kamu tidak perlu menebak-nebak atau langsung menyalahkan satu pihak. Gunakan tabel pengecekan berikut untuk membaca hasil <code>tracert</code> dan <code>ping</code> dalam hitungan menit:
+        </p>
+
+        <div class="post-table-wrap post-prose-table-wrap post-table-wrapper" role="region"
+          aria-label="Panduan Diagnostik Traceroute dan Ping">
+          <table class="post-prose-table post-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 30%;">Gejala di Terminal</th>
+                <th scope="col" style="width: 32%;">Penyebab Paling Mungkin</th>
+                <th scope="col" style="width: 38%;">Langkah Tindakan Cepat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lonjakan ms tinggi atau <em>loss</em> sudah muncul sejak Hop 1-2</strong></td>
+                <td>Gangguan lokal di rumah: sinyal Wi-Fi penuh interferensi, kabel LAN longgar, atau router kepanasan.</td>
+                <td>Dekatkan perangkat ke router atau uji langsung dengan kabel Ethernet, lalu <em>restart</em> modem dan router rumah.</td>
+              </tr>
+              <tr>
+                <td><strong>Hop 1-2 stabil (&lt; 10 ms), tetapi lonjakan ms atau <em>loss</em> konsisten mulai Hop 3-6</strong></td>
+                <td>Kemacetan trafik atau gangguan rute di jaringan ISP lokalmu sebelum keluar ke jaringan internasional.</td>
+                <td>Uji situs yang sama lewat <em>tethering</em> seluler sebagai pembanding, lalu lampirkan tangkapan layar hasil <code>tracert</code> dan <code>ping</code> saat melapor ke tim dukungan ISP.</td>
+              </tr>
+              <tr>
+                <td><strong>Hop awal hingga tengah lancar, tetapi hop terakhir melambat ekstrem atau <em>timeout</em> total (sementara situs lain normal)</strong></td>
+                <td>Gangguan pada server tujuan, node CDN terkait, atau aturan <em>firewall</em> di sisi layanan target.</td>
+                <td>Periksa halaman status layanan tujuan dan tunggu pemulihan di sisi mereka; me-<em>restart</em> Wi-Fi rumah tidak akan menyelesaikan masalah ini.</td>
+              </tr>
+              <tr>
+                <td><strong>Muncul tanda <code>* * *</code> hanya di beberapa hop tengah, sedangkan hop akhir merespons stabil tanpa <em>loss</em></strong></td>
+                <td>Router perantara mematikan balasan ICMP diagnostik demi prioritas lalu lintas atau kebijakan keamanan.</td>
+                <td>Abaikan tanda bintang tersebut; jalur pengiriman paket tetap sehat selama hop terakhir merespons stabil dan <code>ping</code> menunjukkan 0% <em>loss</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Setiap kali kamu membuka halaman web hari ini, keputusan rekayasa dari Perang Dingin lebih dari enam dekade lalu masih bekerja di balik layar. Gagasan Paul Baran tentang jaringan tanpa sentral tunggal, istilah <em>packet switching</em> dari Donald Davies, pesan dua huruf <code>"LO"</code> di ARPANET, hingga peralihan TCP/IP pada Flag Day 1983 masih menjadi fondasi yang membuat datamu sanggup mencari jalan memutar melintasi kabel bawah laut.
+        </p>
+
+        <p>
+          Sebelum menutup tab ini, buka terminal komputermu dan jalankan satu perintah <code>tracert</code> atau <code>traceroute</code> ke situs yang paling sering kamu kunjungi. Melihat sendiri deretan router yang meneruskan paketmu dari meja kerja hingga pusat data lintas negara membuat internet terasa jauh lebih nyata: bukan awan tak terlihat di langit, melainkan jaring mesin fisik yang terus mencari rute terbaik setiap milidetik agar pesanmu tetap sampai utuh.
+        </p>
+
+        <h2 id="referensi">Referensi</h2>
+        <ul>
+          <li>Baran, P. (1964, Agustus). <em>On Distributed Communications: I. Introduction to Distributed Communications Networks (RM-3420-PR)</em>. Santa Monica, CA: RAND Corporation. <a href="https://www.rand.org/pubs/research_memoranda/RM3420.html" target="_blank" rel="noopener noreferrer">https://www.rand.org/pubs/research_memoranda/RM3420.html</a></li>
+          <li>Boehm, S. P., &amp; Baran, P. (1964, Agustus). <em>On Distributed Communications: II. Digital Simulation of Hot-Potato Routing in a Broadband Distributed Communications Network (RM-3103-PR)</em>. Santa Monica, CA: RAND Corporation. <a href="https://www.rand.org/pubs/research_memoranda/RM3103.html" target="_blank" rel="noopener noreferrer">https://www.rand.org/pubs/research_memoranda/RM3103.html</a></li>
+          <li>Baran, P. (2002, Juli). The Beginnings of Packet Switching: Some Underlying Concepts. <em>IEEE Communications Magazine</em>, 40(7), 42-48. <a href="https://doi.org/10.1109/MCOM.2002.1018006" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/MCOM.2002.1018006</a></li>
+          <li>O'Neill, J. E. (1990, 5 Maret). <em>Oral History Interview with Paul Baran (OH 182)</em>. Charles Babbage Institute, University of Minnesota. <a href="https://conservancy.umn.edu/handle/11299/107101" target="_blank" rel="noopener noreferrer">https://conservancy.umn.edu/handle/11299/107101</a></li>
+          <li>Davies, D. W. (1966, Juni). <em>Proposal for a Digital Communication Network</em>. Teddington, UK: National Physical Laboratory (NPL).</li>
+          <li>UCLA Kleinrock Internet History Center. (1969, 29 Oktober). <em>UCLA IMP Log: First ARPANET Host-to-Host Message ("LO")</em>. <a href="https://lk.cs.ucla.edu/internet_first_words.html" target="_blank" rel="noopener noreferrer">https://lk.cs.ucla.edu/internet_first_words.html</a></li>
+          <li>Cerf, V. G., &amp; Kahn, R. E. (1974, Mei). A Protocol for Packet Network Intercommunication. <em>IEEE Transactions on Communications</em>, 22(5), 637-648. <a href="https://doi.org/10.1109/TCOM.1974.1092259" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TCOM.1974.1092259</a></li>
+          <li>Cerf, V., Dalal, Y., &amp; Sunshine, C. (1974, Desember). <em>Specification of Internet Transmission Control Program (RFC 675)</em>. IETF. <a href="https://www.rfc-editor.org/rfc/rfc675" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc675</a></li>
+          <li>Postel, J. (1981, November). <em>NCP/TCP Transition Plan (RFC 801)</em>. IETF. <a href="https://www.rfc-editor.org/rfc/rfc801" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc801</a></li>
+          <li>Hornig, C. (1984, April). <em>A Standard for the Transmission of IP Datagrams over Ethernet Networks (RFC 894)</em>. IETF. <a href="https://www.rfc-editor.org/rfc/rfc894" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc894</a></li>
+          <li>TeleGeography. <em>Submarine Cable Frequently Asked Questions</em>. <a href="https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions" target="_blank" rel="noopener noreferrer">https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions</a></li>
+          <li>ITU-T Recommendation G.114. (2003, Mei). <em>One-Way Transmission Time</em>. International Telecommunication Union. <a href="https://www.itu.int/rec/T-REC-G.114" target="_blank" rel="noopener noreferrer">https://www.itu.int/rec/T-REC-G.114</a></li>
+          <li>Cisco Systems. <em>Enterprise QoS Solution Reference Network Design Guide (Quality of Service Guidelines for Voice over IP)</em>.</li>
+          <li>RIPE NCC. (2008, 17 Maret). <em>YouTube Hijacking: A RIPE NCC RIS Case Study</em>. <a href="https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/" target="_blank" rel="noopener noreferrer">https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/</a></li>
+          <li>Cloudflare Blog. (2021, 4 Oktober). <em>Understanding How Facebook Disappeared from the Internet</em>. <a href="https://blog.cloudflare.com/october-2021-facebook-outage/" target="_blank" rel="noopener noreferrer">https://blog.cloudflare.com/october-2021-facebook-outage/</a></li>
+          <li>Nottingham, M. (2023, Desember). <em>Centralization, Decentralization, and Internet Standards (RFC 9518)</em>. IETF. <a href="https://www.rfc-editor.org/rfc/rfc9518" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9518</a></li>
+        </ul>
+      </article>
+
+      <!-- AUTO_AUTHOR_START -->
+      <aside class="post-author-card" aria-label="Tentang Penulis">
+        <img src="../assets/author-avatar.webp" alt="Foto profil I Putu Dicky Adi Pranatha" class="post-author-avatar" width="72" height="72" loading="lazy" decoding="async">
+        <div class="post-author-body">
+          <span class="post-author-eyebrow">Tentang Penulis</span>
+          <h2 class="post-author-name"><a href="/about" rel="author">I Putu Dicky Adi Pranatha</a></h2>
+          <p class="post-author-bio">Praktisi Product &amp; Customer Support serta UI/UX Designer berbasis di Bali (S1 Teknologi Informasi, ITB STIKOM Bali). Berpengalaman sejak 2015 menangani dukungan teknis, implementasi produk, serta merancang sistem desain dan antarmuka web di semenitwasted.</p>
+          <div class="post-author-actions">
+            <a href="/about" class="post-author-btn">Profil &amp; Pengalaman</a>
+            <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer" class="post-author-btn">LinkedIn</a>
+            <a href="/contact" class="post-author-btn">Diskusi</a>
+          </div>
+        </div>
+      </aside>
+      <!-- AUTO_AUTHOR_END -->
+
+      <!-- AUTO_RELATED_START -->
+      <section class="post-related-section" aria-label="Artikel terkait di kategori Frontend &amp; Code">
+        <h2 class="post-related-heading">Baca Juga di Topik Frontend &amp; Code</h2>
+        <div class="post-related-grid">
+          <a href="/blog/content-security-policy-dan-bahaya-skrip-pihak-ketiga" class="post-related-card">
+            <span class="post-related-meta">3 Desember 2026 &bull; 13 min read</span>
+            <span class="post-related-title">Satu Skrip Pihak Ketiga Bisa Membajak Halaman Webmu, dan Cara Content Security Policy Membatasinya</span>
+          </a>
+          <a href="/blog/css-scroll-driven-animations-baseline-dan-cara-kerjanya" class="post-related-card">
+            <span class="post-related-meta">2 Desember 2026 &bull; 13 min read</span>
+            <span class="post-related-title">CSS Scroll-Driven Animations Kini Resmi Baseline, Tetapi Tidak Semua Efek Scroll Cocok Memakainya</span>
+          </a>
+          <a href="/blog/celah-chrome-cve-2026-134401-dan-penghapusan-xslt" class="post-related-card">
+            <span class="post-related-meta">1 Desember 2026 &bull; 13 min read</span>
+            <span class="post-related-title">Satu Tab Chrome Bisa Menembus Sistem Operasi Lewat CVE-2026-134401, dan Alasan XSLT Dihapus</span>
+          </a>
+        </div>
+      </section>
+      <!-- AUTO_RELATED_END -->
+
+      <!-- Next & Prev Navigation -->
+      <nav class="post-navigator" aria-label="Article navigation">
+        <a href="/blog/narrative-mechanics-dan-pelajaran-desain-missile-command" class="post-nav-card">
+          <span class="nav-direction">&larr; Artikel Sebelumnya</span>
+          <span class="nav-article-title">Kenapa Narrative Mechanics di Missile Command Bercerita Lebih Tajam daripada Cutscene Panjang</span>
+        </a>
+        <a href="/blog/kedaulatan-internet-indonesia-dan-sejarah-jaringan" class="post-nav-card">
+          <span class="nav-direction">Artikel Terkait &rarr;</span>
+          <span class="nav-article-title">Benarkah 90 Persen Internet Indonesia Bisa Diputus Singapura dan Mengapa Kedaulatan Jaringan Kita Belum Tuntas</span>
+        </a>
+      </nav>
+
+    </main>
+
+    <!-- Footer (Matching semenitwasted layout) -->
+    <footer class="portfolio-footer">
+      <div class="footer-left">
+        <span class="footer-brand">semenitwasted</span>
+        <span class="footer-subtitle">Design · Icons · Illustration · Web</span>
+      </div>
+      <div class="footer-platforms" aria-label="Platform links">
+        <a href="https://www.linkedin.com/in/reionnyx/" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="LinkedIn">
+          <img src="../assets/linkedin.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+        <a href="https://stock.adobe.com/contributor/207802543/dicky" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Adobe Stock">
+          <img src="../assets/adobe-stock.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://www.canva.com/p/gambar-reion" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Canva">
+          <img src="../assets/canva.svg" alt="" width="24" height="24" class="footer-platform-icon" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://thenounproject.com/creator/ReionDesign/" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="The Noun Project">
+          <img src="../assets/noun-project.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+        <a href="https://www.flaticon.com/authors/reion" target="_blank" rel="noopener noreferrer"
+          class="footer-platform-card" aria-label="Flaticon">
+          <img src="../assets/flaticon.svg" alt="" width="24" height="24"
+            class="footer-platform-icon footer-platform-icon--monochrome" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Reading Progress Script -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('readingProgressBar');
+      if (!bar) return;
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0;
+      bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+
+</html>

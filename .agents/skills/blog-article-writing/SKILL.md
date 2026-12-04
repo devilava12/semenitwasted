@@ -1,7 +1,7 @@
 ---
 name: blog-article-writing
-description: Panduan komprehensif, arsitektur editorial dua fase, dan framework operasional Senior Semantic SEO Strategist & Senior Research-Based Content Writer untuk meriset, menyusun blueprint (content brief), menulis naskah penuh (high-signal & non-commodity content), dan mempublikasikan artikel blog untuk semenitwasted.
-version: 3.2.0
+description: Panduan komprehensif, arsitektur editorial dua fase, dan framework operasional Senior Semantic SEO Strategist & Senior Research-Based Content Writer untuk meriset, menyusun blueprint (content brief), menulis naskah penuh (high-signal, non-commodity, termasuk mode narasi sejarah ala Veritasium untuk topik pondasi), dan mempublikasikan artikel blog untuk semenitwasted.
+version: 3.3.0
 ---
 
 # SKILL: Arsitektur Editorial & Penulisan Artikel Blog High-Signal (semenitwasted)
@@ -13,6 +13,10 @@ Sistem editorial ini dibangun di atas perpaduan antara **Google Search Quality R
 Proses penulisan dibagi menjadi **dua fase operasional yang saling melengkapi**:
 - **FASE 1 — Strategic Blueprinting**: Menguraikan SERP, mendeteksi kejenuhan semantik, mengidentifikasi celah informasi, dan menghasilkan outline artikel yang superior (TABLE 1 s.d. TABLE 8).
 - **FASE 2 — Full Article Execution**: Mentransformasikan blueprint menjadi artikel utuh yang mendalam, manusiawi, memiliki opini tegas, bebas dari pola AI (*zero em dash, zero visual divider, anti-fluff*), dan terstruktur untuk menjawab tuntas kebutuhan pembaca.
+
+### Cabang Mode Narasi (*Disclosed Reference*)
+- **Mode Standar (Analitis / Komparatif / Panduan):** Berlaku default untuk tutorial teknis, komparasi *tools* (`X vs Y`), studi kasus UI/UX, dan audit praktis.
+- **Veritasium Narrative Mode (`references/veritasium-narrative-mode.md`):** **WAJIB BACA** saat menulis artikel **topik pondasi** (*"Apa itu..."*, konsep dasar internet/web/desain) atau **asal-usul krisis rekayasa** yang dibangun lewat alur ketegangan sejarah (*Cold Open & Human Stakes -> Dead Ends -> Breakthrough + ELI5/SVG -> Modern Echo*) berbasis sumber primer tanpa drama fiktif.
 
 ---
 
@@ -170,12 +174,13 @@ Selaras dengan evaluasi QRG Google Januari 2025:
 
 ### C. Aturan Rekayasa Judul (H1) & Subjudul (H2 & H3)
 
-1. **5 Pola Judul Utama (H1 — Title Psychology)**:
+1. **6 Pola Judul Utama (H1 — Title Psychology)**:
    - *Problem $\rightarrow$ Solution*: `Ringkasanmu Tidak Membantu Saat Belajar Ulang? Ini Cara Memperbaikinya`
    - *Unexpected Observation*: `Belajar Lebih Lama Tidak Selalu Membuat Materi Lebih Mudah Diingat`
    - *Reader Friction*: `Sudah Baca Banyak Jurnal Tapi Masih Bingung Menulis Bab Latar Belakang`
    - *Decision Support*: `Belajar Sendiri atau Menggunakan Mentor? Panduan Menentukan yang Cocok untuk Situasimu`
    - *Curiosity + Practical Anchor*: `Kenapa Sebagian Peneliti Pemula Selesai Lebih Cepat Tanpa Merasa Tertekan`
+   - *Historical Stakes / Origin Tension (Narrative Mode)*: `Kenapa Satu File Teks Manual Nyaris Melumpuhkan Internet, dan Bagaimana DNS Menyelamatkannya`
 2. **LARANGAN MUTLAK EM DASH (`—`)**: Dilarang keras menggunakan tanda em dash (`—`) pada seluruh level heading (`H1`, `H2`, `H3`).
 3. **BATASI TANDA TITIK DUA (`:`)**: Hindari memecah judul secara kaku (`Topik: Penjelasan Tambahan`).
 4. **LARANGAN KATA PENUTUP KLISE**: Dilarang menggunakan subjudul *Kesimpulan, Penutup, Conclusion, Final Thoughts, Closing*.
@@ -295,7 +300,7 @@ Sebelum menulis tiap seksi, penulis harus mengingat:
 - Apa *primary intent* yang ingin diselesaikan di seksi ini?
 - Keraguan tersembunyi (*hidden intent*) apa yang sedang ditenangkan?
 - Hasil nyata (*outcome*) apa yang didapat pembaca setelah membaca paragraf ini?
-- **Penerapan BLUF**: Jangan menyembunyikan kesimpulan di akhir paragraf. Nyatakan inti pesan di awal, lalu perkuat dengan latar belakang, analisis komparatif, dan detail implementasi.
+- **Penerapan BLUF**: Jangan menyembunyikan kesimpulan di akhir paragraf. Pada **Mode Standar**, nyatakan inti pesan di awal lalu perkuat dengan analisis. Pada **Veritasium Narrative Mode** (`references/veritasium-narrative-mode.md`), taruh jawaban definisi langsung (BLUF) di `.post-tldr-card` agar pembaca cepat langsung mendapat inti, sementara pembuka prosa masuk ke *Cold Open* krisis terdokumentasi yang mengikat cerita ke mekanisme teknisnya.
 
 ---
 
@@ -487,12 +492,13 @@ Gunakan bentuk baku di kolom sebelah kanan:
 
 #### A. Paragraf Pembuka (Introduction System & BLUF)
 - Ditulis **langsung di bawah judul H1** (DILARANG menambahkan `H2 Pendahuluan`).
-- Wajib memuat:
+- **Mode Standar** wajib memuat:
   1. **BLUF (Bottom Line Up Front)**: Jawaban inti atau kesimpulan terpenting dalam 1–2 kalimat pembuka.
   2. **Masalah Nyata (*Real Problem*)**: Gesekan atau kebingungan yang sedang dihadapi pembaca.
   3. **Urgensi (*Why It Matters*)**: Mengapa masalah ini penting untuk diatasi sekarang.
   4. **Konsekuensi (*Consequence if Ignored*)**: Dampak kerugian waktu, biaya, atau energi jika salah langkah.
   5. **Arah Solusi (*Hint of Solution*)**: Peta jalan solusi yang akan dibedah di artikel ini.
+- **Veritasium Narrative Mode** (`references/veritasium-narrative-mode.md`): Pisahkan secara sadar — `.post-tldr-card` menampung BLUF definisi langsung, sedangkan paragraf pembuka masuk ke *Cold Open* (momen krisis/ketakutan terdokumentasi sang tokoh + janji pertanyaan inti ke mekanisme solusi).
 - *Reaksi yang ditargetkan pada pembaca: "Ini jawaban yang saya butuhkan, dan artikel ini memahami masalah saya secara tepat."*
 
 #### B. Eksekusi Subjudul Utama (`H2`)
@@ -737,6 +743,8 @@ Execute the 10-Step Mandatory Analysis Framework and output:
 - EXECUTIVE SUMMARY (Max 8 lines)
 - QUALITY CHECK
 
+If the topic is a foundational explainer ("Apa itu...") or historical origin story, also read `references/veritasium-narrative-mode.md` and map TABLE 7 onto the 4-Act Veritasium Arc (Cold Open & Stakes -> Dead Ends -> Breakthrough & Mechanism -> Modern Echo & Negative Knowledge).
+
 Output pure markdown directly without styling scripts.
 ```
 
@@ -755,7 +763,7 @@ MANDATORY RULES:
 4. STRUCTURE TRIGGER RULE: Use structured formats (lists, step-by-step, or comparison tables) whenever explaining 3+ items, giving steps, providing recommendations, or comparing options.
 5. NO CLICHÉ AI PHRASES & BURSTINESS: Do NOT use "pada bagian ini", "selanjutnya", "dapat disimpulkan bahwa", "dengan demikian", "bagian ini akan membahas", "setelah memahami", "menyelami lebih dalam", "lanskap yang terus berkembang", "memainkan peran penting/krusial", "merupakan bukti nyata", "memanfaatkan potensi penuh". Vary sentence length dynamically. Avoid Rule of Three clichés.
 6. DECISIVE OPINION: Do NOT use false balance neutrality ("it depends on your needs"). Declare clear winners and situational recommendations.
-7. INTRODUCTION & BLUF: Write directly under H1. No "H2 Pendahuluan". Deliver direct answer (BLUF) in first 1-2 sentences, followed by problem, urgency, consequence, and solution hint.
+7. INTRODUCTION & BLUF: Write directly under H1. No "H2 Pendahuluan". In Standard Mode, deliver BLUF in first 1-2 sentences, followed by problem, urgency, consequence, and solution hint. In Veritasium Narrative Mode (`references/veritasium-narrative-mode.md`), put the instant BLUF definition inside `.post-tldr-card` and open the prose with a documented historical Cold Open (real human stakes/fear backed by primary sources, zero fictionalized inner monologues).
 8. CITATIONS & SOURCES: Mention sources naturally in prose. NO [1], [2] brackets. NO inline links in body prose. List clean references at the end.
 9. LINGUISTIC ACCURACY: Adhere to EYD Edisi V (italicize unabsorbed foreign terms; use standard KBBI spellings: analisis, sistem, praktik, efektivitas, hierarki, desain).
 10. HEADING HIERARCHY: Preserve strict hierarchy (H1 title, H2 major, H3 subsection). No heading level shifting.
