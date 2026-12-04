@@ -48,6 +48,7 @@ Cari dan perbaiki pola tulisan khas AI berikut:
   * *Galat* → `error` (mis. `pesan error`, `penanganan error`).
   * *Pranala* → `link` atau `tautan`.
   * *Jendela sembul* → `pop-up`.
+  * *Gim* → `game`.
   * *Bilah samping* → `sidebar`.
   * *Tajuk pembuka* → `hero section` (boleh diberi penjelasan singkat untuk pemula).
   * *Penulisan mikro* → `microcopy` atau `teks antarmuka`.
@@ -73,6 +74,8 @@ Cari dan perbaiki pola tulisan khas AI berikut:
 
 * **Verifikasi klaim:** Pisahkan fakta yang bisa diverifikasi, opini penulis, interpretasi, dan rekomendasi. Beri penanda atau konteks jika sebuah kesimpulan merupakan opini atau pengalaman terbatas.
 * **Periksa klaim spesifik:** Verifikasi nama orang/produk, tanggal, angka, fitur, versi software, kutipan, studi, kebijakan, dan klaim sebab-akibat. Untuk informasi yang cepat berubah atau berisiko tinggi, gunakan sumber primer/terpercaya yang terbaru jika akses riset tersedia.
+* **Verifikasi aritmetika & spesifikasi teknis:** Hitung ulang semua turunan angka (rentang tahun, konversi satuan seperti Mbps ke GB/jam, rasio kelipatan, selisih MHz) serta bedakan spesifikasi teknis berdekatan (misalnya pita frekuensi satelit C-band vs Ka-band, atau tanggal izin/SKLO vs tanggal rilis komersial).
+* **Satu dokumen per entri sitasi:** Setiap item di daftar `<ol class="post-references-list">` dan JSON-LD `citation` merujuk ke satu dokumen/halaman sumber yang utuh dengan urutan penulis pertama yang akurat (jangan menggabungkan dua dokumen terpisah ke satu nomor sitasi).
 * **Tautan referensi harus tepat:** Setiap sitasi harus menuju sumber yang benar-benar mendukung klaim terkait—idealnya halaman artikel, dokumentasi, paper, atau data spesifik, bukan sekadar homepage. Buka tautan bila memungkinkan dan pastikan judul/isi sumber cocok dengan klaim.
 * **Relevansi sumber:** Hapus atau ganti referensi yang tidak relevan, tidak dapat diverifikasi, rusak, atau tidak mendukung pernyataan yang ditempelinya. Jangan mempertahankan referensi hanya agar artikel terlihat ilmiah.
 * **Jumlah referensi fleksibel:** Hindari *name-dropping*. Untuk artikel reflektif ringan, satu atau dua referensi utama mungkin cukup; artikel teknis, komparatif, atau berbasis fakta boleh membutuhkan lebih banyak sumber yang relevan. Utamakan kecukupan bukti, bukan batas angka yang kaku.

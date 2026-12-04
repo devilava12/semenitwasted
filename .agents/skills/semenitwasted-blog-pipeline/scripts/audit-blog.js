@@ -78,7 +78,8 @@ const BANNED_AI_PHRASES = [
   { pattern: /\blokapasar\b/i, severity: 'WARN', label: 'Unfamiliar stiff translation ("lokapasar" -> use "marketplace")' },
   { pattern: /\bgalat\b/i, severity: 'WARN', label: 'Unfamiliar stiff translation ("galat" -> use "error")' },
   { pattern: /\bpranala\b/i, severity: 'WARN', label: 'Unfamiliar stiff translation ("pranala" -> use "link" or "tautan")' },
-  { pattern: /\bjendela sembul\b/i, severity: 'WARN', label: 'Unfamiliar stiff translation ("jendela sembul" -> use "pop-up")' }
+  { pattern: /\bjendela sembul\b/i, severity: 'WARN', label: 'Unfamiliar stiff translation ("jendela sembul" -> use "pop-up")' },
+  { pattern: /\bgim\b/i, severity: 'WARN', label: 'Unfamiliar stiff translation ("gim" -> use "game")' }
 ];
 
 const FORBIDDEN_HEADING_RE = /^(pendahuluan|kesimpulan|penutup|conclusion|final thoughts|closing|mengenal\b|memahami\b)/i;

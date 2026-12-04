@@ -83,3 +83,4 @@ Selalu gunakan CSS custom properties dari `blog.css` dengan nilai *fallback* aga
 - [ ] **Aksesibel & Responsif:** Memakai `viewBox` (tanpa ukuran piksel kaku), `role="img"`, `aria-labelledby`, `<title>`, `<desc>`, dan `<figcaption>`.
 - [ ] **Tanpa Panah Pemisah Tengah:** Panel *Before* dan *After* dipisahkan oleh ruang kosong simetris (`32px`) tanpa lingkaran/ikon panah di tengah.
 - [ ] **Teks Ringkas & Bebas Em Dash:** Seluruh label singkat dalam bahasa Indonesia alami, tidak saling tumpang tindih, dan 0 em dash (`—`).
+- [ ] **Batas Lebar Teks & Ruang Napas Margin (`>= 16px`):** Hitung perkiraan lebar tiap teks label/subjudul (`jumlahKarakter * fontSize * 0.58`) terhadap tepi dalam kartu atau pil status di sisi kanan; pastikan selalu tersisa ruang bebas minimal `16px` tanpa *overflow*, serta cocokkan jumlah objek yang disebut di `<desc>` dengan elemen nyata di SVG.

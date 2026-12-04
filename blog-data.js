@@ -17,6 +17,23 @@
 
   const BLOG_POSTS = [
     {
+      id: 'post-42',
+      slug: 'apa-itu-spectrum-crunch-dan-perkembangan-spektrum-frekuensi',
+      title: 'Kiamat Internet 2012, Frekuensi Radio Hampir Habis, Apa Itu Spectrum Crunch dan Bagaimana Nasibnya Kini',
+      date: '2026-12-05',
+      formattedDate: '5 Desember 2026',
+      readingTime: '30 min read',
+      category: 'frontend-code',
+      categoryLabel: 'Frontend & Code',
+      tags: ['Spectrum Crunch', 'Spektrum Frekuensi', 'Jaringan 5G', 'Infrastruktur Internet', 'Pemula'],
+      featured: false,
+      excerpt: 'Pahami apa itu spectrum crunch dan alasan sinyal lemot saat ramai. Simak krisis frekuensi 2012, teknologi penyelamat 5G, lelang 700 MHz RI, dan era 6 GHz.',
+      contentUrl: '/blog/apa-itu-spectrum-crunch-dan-perkembangan-spektrum-frekuensi',
+      coverImage: 'assets/blog/cover-apa-itu-spectrum-crunch-dan-perkembangan-spektrum-frekuensi.webp',
+      coverAlt: 'Selenia memegangi kepalanya dengan kedua tangan di depan laptop yang menampilkan peringatan gagal mengirim data pada 12 persen meski indikator sinyal dan Wi-Fi di sudut kanan atas tampak penuh, sementara kucingnya menatap panik di tepi meja dan layar menara pemancar radio menyala di aula blok voxel yang dipadati kerumunan.',
+      author: 'I Putu Dicky Adi Pranatha'
+    },
+    {
       id: 'post-41',
       slug: 'apa-itu-internet-dan-cara-kerja-packet-switching',
       title: 'Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching',
