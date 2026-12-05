@@ -10,6 +10,7 @@ description: "Picks the form that explains best and applies the house explanatio
 Use this style for the explanation requested. Keep it for later replies only when the user asks for an ongoing mode; a single ELI5 request does not change the session permanently.
 
 - Preserve exact identifiers, paths, commands, errors, numbers, and quoted source text. Explain around them.
+- Ground unfamiliar units or extreme scales on first mention (including in summaries/TL;DR): translate technical units like exabytes (`EB`), petabytes (`PB`), nanoseconds, or large bitrates into everyday units readers already picture (e.g., `1 EB = 1 million TB` or `1 billion GB`).
 - Avoid minimizers: simply, obviously, just, easy, of course, as you know.
 - No em dashes in authored prose; do not substitute a spaced hyphen. For promotional vocabulary and other machine tells, run `ghostwriter/references/tells.md`, the collection's one list; literal technical uses and quotations stay.
 - Use an analogy only when it clarifies the mechanism; identify its limit if that affects the answer. If an explanation did not land, change the framing instead of making the same analogy longer.

@@ -30,7 +30,7 @@
       excerpt: 'Pahami apa itu spectrum crunch dan alasan sinyal lemot saat ramai. Simak krisis frekuensi 2012, teknologi penyelamat 5G, lelang 700 MHz RI, dan era 6 GHz.',
       contentUrl: '/blog/apa-itu-spectrum-crunch-dan-perkembangan-spektrum-frekuensi',
       coverImage: 'assets/blog/cover-apa-itu-spectrum-crunch-dan-perkembangan-spektrum-frekuensi.webp',
-      coverAlt: 'Selenia memegangi kepalanya dengan kedua tangan di depan laptop yang menampilkan peringatan gagal mengirim data pada 12 persen meski indikator sinyal dan Wi-Fi di sudut kanan atas tampak penuh, sementara kucingnya menatap panik di tepi meja dan layar menara pemancar radio menyala di aula blok voxel yang dipadati kerumunan.',
+      coverAlt: 'Selenia memegangi kepalanya dengan kedua tangan di depan laptop yang menampilkan unggahan data tertahan di 23 persen dengan peringatan jaringan lambat dan padat meski indikator Full Signal tampak penuh, sementara kucingnya berseru di sisi kanan meja dan layar Radio Spectrum bertuliskan Near Capacity menyala di aula blok voxel yang dipadati kerumunan.',
       author: 'I Putu Dicky Adi Pranatha'
     },
     {

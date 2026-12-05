@@ -1202,6 +1202,10 @@ body {
 
 .cta-actions {
   flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 /* --- 21. FOOTER --- */

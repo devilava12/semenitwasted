@@ -58,6 +58,8 @@ Kekuatan narasi ala Veritasium lahir karena ketegangannya **sungguh pernah terja
 ## 5. Pola Judul, Ritme, dan Pacing Naratif
 
 - **Pola `H1` (*Historical Stakes / Origin Tension*):**
+  - **Kalibrasi emosi & urgensi (relate, bukan clickbait):** Samakan suhu emosi pada frasa pembuka `H1` dan `<title>` dengan tingkat kegentingan ancaman yang *sungguh dirasakan* pada masanya (mis. *"Kiamat Internet 2012, Frekuensi Radio Hampir Habis..."* jauh lebih menggugah daripada pembuka datar *"Saat Frekuensi Radio Hampir Habis..."*). Batas tegas anti-clickbait: setiap klaim genting di judul wajib dibayar tuntas dengan bukti, angka, atau krisis terdokumentasi di badan artikel—bukan janji kosong yang dilebih-lebihkan.
+  - `Kiamat Internet 2012, Frekuensi Radio Hampir Habis, Apa Itu Spectrum Crunch dan Bagaimana Nasibnya Kini`
   - `Kenapa Satu File Teks Manual Nyaris Melumpuhkan Internet, dan Bagaimana DNS Menyelamatkannya`
   - `Ketakutan Perang Dingin yang Melahirkan Internet dan Cara Kerja Packet Switching`
   - `Sepuluh Hari Krisis Linux yang Memaksa Linus Torvalds Menciptakan Git`

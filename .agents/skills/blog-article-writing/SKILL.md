@@ -181,10 +181,11 @@ Selaras dengan evaluasi QRG Google Januari 2025:
    - *Decision Support*: `Belajar Sendiri atau Menggunakan Mentor? Panduan Menentukan yang Cocok untuk Situasimu`
    - *Curiosity + Practical Anchor*: `Kenapa Sebagian Peneliti Pemula Selesai Lebih Cepat Tanpa Merasa Tertekan`
    - *Historical Stakes / Origin Tension (Narrative Mode)*: `Kenapa Satu File Teks Manual Nyaris Melumpuhkan Internet, dan Bagaimana DNS Menyelamatkannya`
-2. **LARANGAN MUTLAK EM DASH (`—`)**: Dilarang keras menggunakan tanda em dash (`—`) pada seluruh level heading (`H1`, `H2`, `H3`).
-3. **BATASI TANDA TITIK DUA (`:`)**: Hindari memecah judul secara kaku (`Topik: Penjelasan Tambahan`).
-4. **LARANGAN KATA PENUTUP KLISE**: Dilarang menggunakan subjudul *Kesimpulan, Penutup, Conclusion, Final Thoughts, Closing*.
-5. **H2 PENUTUP APLIKATIF WAJIB**: Subjudul terakhir wajib berupa `H2` yang merangkum pemahaman aplikatif secara elegan (*contoh: Melihat Gambaran Besar dan Memulai Langkah Pertama Hari Ini*).
+2. **KALIBRASI EMOSI & URGENSI PROPORSIONAL (ANTI-DATAR, ANTI-CLICKBAIT)**: Sesuaikan intensitas emosi pada `H1` dan `<title>` dengan tingkat kegentingan nyata persoalan yang dibahas agar langsung *relate* dan memicu rasa mendesak, namun jangan pernah menggelembungkan janji yang tidak dibuktikan oleh data/sumber di dalam artikel.
+3. **LARANGAN MUTLAK EM DASH (`—`)**: Dilarang keras menggunakan tanda em dash (`—`) pada seluruh level heading (`H1`, `H2`, `H3`).
+4. **BATASI TANDA TITIK DUA (`:`)**: Hindari memecah judul secara kaku (`Topik: Penjelasan Tambahan`).
+5. **LARANGAN KATA PENUTUP KLISE**: Dilarang menggunakan subjudul *Kesimpulan, Penutup, Conclusion, Final Thoughts, Closing*.
+6. **H2 PENUTUP APLIKATIF WAJIB**: Subjudul terakhir wajib berupa `H2` yang merangkum pemahaman aplikatif secara elegan (*contoh: Melihat Gambaran Besar dan Memulai Langkah Pertama Hari Ini*).
 
 ---
 
