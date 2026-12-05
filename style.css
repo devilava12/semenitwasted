@@ -1721,7 +1721,7 @@ button.bento-item {
 
 .footer-platforms {
   display: grid;
-  grid-template-columns: repeat(5, minmax(56px, 76px));
+  grid-template-columns: repeat(6, minmax(52px, 72px));
   gap: 12px;
 }
 
@@ -1828,7 +1828,7 @@ button.bento-item {
 
   .footer-platforms {
     width: 100%;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
   }
 

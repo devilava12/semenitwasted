@@ -69,6 +69,21 @@ const portfolioData = [
     ctaText: "Buka panduan brand"
   },
   {
+    id: "mr-jerem-transport",
+    title: "Mr. Jerem Transport — Brand Identity",
+    category: "Branding",
+    categories: ["Branding", "Web"],
+    categoryLabel: "Brand Identity · Logo Guideline",
+    description: "Perancangan logo emblem monoline dan panduan identitas visual tahun 2019–2020 untuk layanan transportasi wisata privat Mr. Jerem Transport di Ubud, Bali.",
+    span: "col-span-6",
+    tags: ["Branding", "Logo Guideline", "Bali Transport", "Emblem"],
+    urlText: "semenitwasted.com/portfolio/mr-jerem-transport",
+    previewType: "mr-jerem-brand-guide",
+    featured: false,
+    href: "/portfolio/mr-jerem-transport/",
+    ctaText: "Buka panduan brand"
+  },
+  {
     id: "web-tactile-studio",
     title: "Tactile Neumorphic Web Studio",
     category: "Web",
@@ -87,7 +102,7 @@ const portfolioData = [
     category: "Icons",
     categoryLabel: "Icon Design",
     description: "Structured vector icon set designed with 24px pixel grids, smooth curves, and microstock optimization.",
-    span: "col-span-3",
+    span: "col-span-4",
     tags: ["Icon Grid", "Vector Art"],
     urlText: "icons.semenitwasted.com",
     previewType: "icon-grid",
@@ -100,7 +115,7 @@ const portfolioData = [
     category: "Illustration",
     categoryLabel: "Character",
     description: "Original character universe and signature personal brand avatar in playful expressive vector illustrations.",
-    span: "col-span-3",
+    span: "col-span-4",
     tags: ["Character Art", "Mascot"],
     urlText: "art.semenitwasted.com/avatar",
     previewType: "character-avatar",
@@ -126,7 +141,7 @@ const portfolioData = [
     category: "Web",
     categoryLabel: "Featured Personal Work",
     description: "A flagship personal exploration fusing expressive character illustration with an interactive modular web canvas. Built to feel tactile, lively, and quietly premium.",
-    span: "col-span-8",
+    span: "col-span-6",
     tags: ["Featured", "Character + Web UI", "Interactive Canvas"],
     urlText: "showcase.semenitwasted.com/fusion",
     previewType: "featured-character",
@@ -152,7 +167,7 @@ const portfolioData = [
     category: "Personal",
     categoryLabel: "Personal",
     description: "Work-in-progress vector doodles, conceptual draft cards, and creative ideas.",
-    span: "col-span-3",
+    span: "col-span-6",
     tags: ["Drafts", "Vector Notes"],
     urlText: "archive.semenitwasted.com",
     previewType: "sketchbook-preview",
@@ -165,7 +180,7 @@ const portfolioData = [
     category: "Experiment",
     categoryLabel: "Experiment",
     description: "Conceptual ambient player card blending pastel vector graphics with tactile sound toggles.",
-    span: "col-span-3",
+    span: "col-span-6",
     tags: ["Ambient", "Sound & Vector"],
     urlText: "sound.semenitwasted.com",
     previewType: "audio-visual-preview",
@@ -197,6 +212,20 @@ function renderPreviewHTML(item) {
             <span class="daune-preview-dot daune-preview-dot--sage" title="#8BA97B Sage"></span>
             <span class="daune-preview-dot daune-preview-dot--earth" title="#8B6F56 Earth Brown"></span>
             <span class="daune-preview-dot daune-preview-dot--sand" title="#D9C9B3 Beige"></span>
+          </div>
+        </div>
+      `;
+      break;
+
+    case 'mr-jerem-brand-guide':
+      innerContent = `
+        <div class="preview-content preview-content--jerem">
+          <img src="portfolio/mr-jerem-transport/assets/mr-jerem-logo-sunset.webp" alt="Logo Mr. Jerem Transport varian Sunset Utama" class="jerem-preview-logo" loading="lazy" decoding="async" width="640" height="640">
+          <div class="jerem-preview-dots" aria-label="Palet warna resmi Mr. Jerem Transport">
+            <span class="jerem-preview-dot jerem-preview-dot--sunset" title="#F36B21 Bali Sunset Orange"></span>
+            <span class="jerem-preview-dot jerem-preview-dot--gold" title="#FFB31B Tropical Gold"></span>
+            <span class="jerem-preview-dot jerem-preview-dot--indigo" title="#362864 Deep Bali Indigo"></span>
+            <span class="jerem-preview-dot jerem-preview-dot--charcoal" title="#141416 Charcoal Ink"></span>
           </div>
         </div>
       `;
